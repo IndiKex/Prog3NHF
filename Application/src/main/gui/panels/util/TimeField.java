@@ -4,9 +4,15 @@ import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.time.LocalTime;
 
+/**
+ * Text field for typing a time in hh:mm format. Starts with the current time.
+ */
 public class TimeField extends TextField {
 	private LocalTime time = LocalTime.now();
 	
+	/**
+	 * Creates the field with the current time. When the focus is lost, the typed text is turned into a time.
+	 */
 	public TimeField() {
 		super(5);
 		
@@ -41,6 +47,9 @@ public class TimeField extends TextField {
 		});
 	}
 	
+	/**
+	 * @return the time in the field
+	 */
 	public LocalTime getTime() {
 		return time;
 	}

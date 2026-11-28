@@ -15,11 +15,18 @@ import javax.swing.border.EmptyBorder;
 import main.gui.Window;
 import main.gui.config.theme.Theme;
 
+/**
+ * Menu that opens its items to the side.
+ */
 public class SideMenu extends JMenu {
 	private Dimension menuSize = new Dimension(150, 50);
 	private JLabel textLabel;
 	private JLabel arrowLabel;
 	
+	/**
+	 * Creates the menu.
+	 * @param label the text of the menu
+	 */
 	public SideMenu(String label) {
 		super("");
 		
@@ -58,6 +65,9 @@ public class SideMenu extends JMenu {
 		
 	}
 	
+	/**
+	 * Refreshes the colors of the menu and its popup
+	 */
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -74,6 +84,10 @@ public class SideMenu extends JMenu {
 		this.getPopupMenu().setBorder(popupBorder);
 	}
 	
+	/**
+	 * Places the popup to the right of the menu.
+	 * @return the position of the popup
+	 */
 	@Override
 	protected Point getPopupMenuOrigin() {
 		return new Point(this.getWidth() + 3, 0);

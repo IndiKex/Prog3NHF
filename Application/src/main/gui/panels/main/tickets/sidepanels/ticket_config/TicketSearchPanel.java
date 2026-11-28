@@ -50,13 +50,26 @@ import main.util.FareCalculator;
 import main.util.FareCalculator.FareValidityLength;
 import main.util.StopNameSearch;
 
+/**
+ * Side panel for searching tickets and purchasing fares.
+ */
 public class TicketSearchPanel extends VisibleJPanel {
+	/**
+	 * Data of a ticket search.
+	 */
 	public static class SearchData {
 		public String startStopName;
 		public String destStopName;
 		public LocalDateTime startTime;
 		public int peopleNum;
 		
+		/**
+		 * Creates the search data.
+		 * @param startStopName name of the stop to start from
+		 * @param destStopName name of the stop to arrive to
+		 * @param startTime the earliest time of departure
+		 * @param peopleNum number of people the tickets are for
+		 */
 		public SearchData(String startStopName, String destStopName, LocalDateTime startTime, int peopleNum) {
 			this.startStopName = startStopName;
 			this.destStopName = destStopName;
@@ -65,15 +78,26 @@ public class TicketSearchPanel extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Document listener of a text field. Offers the names of the stops that are the closest to the typed text in a popup.
+	 */
 	private class StopSearchDocumentListener implements DocumentListener {
 		private TextField textField;
 		private JPopupMenu popup;
 		private boolean ignoreNextUpdate = false;
 		
+		/**
+		 * Creates the listener.
+		 * @param textField the text field to listen to
+		 */
 		public StopSearchDocumentListener(TextField textField) {
 			this.textField = textField;
 		}	
 		
+		/**
+		 * Runs when text is inserted into the text field.
+		 * @param e
+		 */
 		public void insertUpdate(DocumentEvent e) {
 			if (!ignoreNextUpdate) {
 				onTextChanged();
@@ -81,6 +105,10 @@ public class TicketSearchPanel extends VisibleJPanel {
 			ignoreNextUpdate = false;
 		}
 
+		/**
+		 * Runs when text is removed from the text field.
+		 * @param e
+		 */
 		public void removeUpdate(DocumentEvent e) {
 			if (!ignoreNextUpdate) {
 				onTextChanged();
@@ -88,6 +116,10 @@ public class TicketSearchPanel extends VisibleJPanel {
 			ignoreNextUpdate = false;
 		}
 
+		/**
+		 * Runs when the attributes of the text change.
+		 * @param e
+		 */
 		public void changedUpdate(DocumentEvent e) {
 			if (!ignoreNextUpdate) {
 				onTextChanged();
@@ -95,6 +127,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 			ignoreNextUpdate = false;
 		}
 		
+		/**
+		 * Shows a popup with the 10 stop names that are the closest to the text. Choosing one fills the text field with it.
+		 */
 		private void onTextChanged() {
 			String currentText = textField.getText();
 			List<String> res = StopNameSearch.search(currentText, stopNames);
@@ -126,6 +161,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 	}
 	
 	
+	/**
+	 * Types of the things that can be purchased on the panel.
+	 */
 	private enum TicketType {
 		TICKET,
 		FARE
@@ -175,6 +213,10 @@ public class TicketSearchPanel extends VisibleJPanel {
 	private SearchData searchData = new SearchData(null, null, null, -1);
 	private Runnable onSearchRunnable;
 	
+	/**
+	 * Creates the panel.
+	 * @param onSearchRunnable what function to run after a successful search
+	 */
 	public TicketSearchPanel(Runnable onSearchRunnable) {
 		this.onSearchRunnable = onSearchRunnable;
 		
@@ -186,6 +228,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 		initPanels();
 	}
 	
+	/**
+	 * Initializes the buttons that switch between the ticket and the fare panels.
+	 */
 	private void initPanels() {
 		this.setLayout(new BorderLayout());
 		
@@ -240,6 +285,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 		this.add(switchPanel, BorderLayout.CENTER);
 	}
 	
+	/**
+	 * Adds the panel for purchasing fares.
+	 */
 	private void addFarePanel() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -372,6 +420,10 @@ public class TicketSearchPanel extends VisibleJPanel {
 		refreshables.add(button);
 	}
 	
+	/**
+	 * Creates the validity lengths by their names in the current language.
+	 * @return the validity lengths by their names
+	 */
 	private Map<String, FareValidityLength> getFareValidityLengthMap() {
 		Map<String, FareValidityLength> res = new HashMap<>();
 		
@@ -382,6 +434,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 		return res;
 	}
 	
+	/**
+	 * Purchases a fare with the chosen data. Fails with an exception if nobody is logged in.
+	 */
 	private void handleFarePurchase() throws NoUsernameException {
 		String area = (String) areaBox.getSelectedItem();
 		LocalDate validityStart = validTimeButton.getDate();
@@ -397,8 +452,14 @@ public class TicketSearchPanel extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Exception that is thrown when nobody is logged in.
+	 */
 	private class NoUsernameException extends Exception {}
 	
+	/**
+	 * Updates the price of the fare to the chosen validity length.
+	 */
 	private void updateFarePrice() {
 		String validityLength = (String) validLengthBox.getSelectedItem();
 		Map<String, FareValidityLength> fareValidityLengthMap = getFareValidityLengthMap();
@@ -408,6 +469,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 	
 	
 	
+	/**
+	 * Adds the panel for searching tickets.
+	 */
 	private void addTicketPanel() {
 		JPanel ticketPanel = new InvisibleJPanel();
 		ticketPanel.setLayout(new BoxLayout(ticketPanel, BoxLayout.Y_AXIS));
@@ -507,6 +571,10 @@ public class TicketSearchPanel extends VisibleJPanel {
 		refreshables.add(searchButton);
 	}
 	
+	/**
+	 * Reads the data of the search from the fields.
+	 * Fails with an exception if a field is empty, a stop name does not exist or the number of people is not an integer.
+	 */
 	private void handleSearch() throws EmptyFieldException, PeopleFieldNotIntegerException, StopNameInvalidException {
 		if (startStopField.getText().isEmpty() || destStopField.getText().isEmpty() || peopleField.getText().isEmpty()) {
 			throw new EmptyFieldException();
@@ -530,10 +598,22 @@ public class TicketSearchPanel extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Exception that is thrown when a field is empty.
+	 */
 	private class EmptyFieldException extends Exception {}
+	/**
+	 * Exception that is thrown when a stop name does not exist.
+	 */
 	private class StopNameInvalidException extends Exception {}
+	/**
+	 * Exception that is thrown when the number of people is not an integer.
+	 */
 	private class PeopleFieldNotIntegerException extends Exception {}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the components of the panel.
+	 */
 	@Override
 	public void refreshColors() {
 		super.refreshColors();
@@ -546,6 +626,9 @@ public class TicketSearchPanel extends VisibleJPanel {
 		ticketWrongLabel.setForeground(theme.warningColor);
 	}
 
+	/**
+	 * @return the data of the last search
+	 */
 	public SearchData getSearchData() {
 		return searchData;
 	}

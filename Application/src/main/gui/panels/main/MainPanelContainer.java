@@ -15,12 +15,18 @@ import main.gui.panels.main.tickets.TicketsPanel;
 import main.gui.panels.util.InvisibleJPanel;
 import main.gui.panels.util.Refreshable;
 
+/**
+ * Container of the main panels. Shows one of them at a time.
+ */
 public class MainPanelContainer extends InvisibleJPanel implements Refreshable {
 	private List<JPanel> mainPanels;
 	
 	private MenuPanel menuPanel;
 	private MapPanel mapPanel;
 	
+	/**
+	 * Creates the container and the main panels: the map, the tickets and the menu.
+	 */
 	public MainPanelContainer() {
 		this.setLayout(new CardLayout());
 		
@@ -42,10 +48,17 @@ public class MainPanelContainer extends InvisibleJPanel implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Sets which side menu the menu panel shows.
+	 * @param sideMenu the side menu to show
+	 */
 	public void setMenuPanelEnumValue(MenuSideMenus sideMenu) {
 		menuPanel.setEnumValue(sideMenu);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of every main panel.
+	 */
 	public void refreshColors() {
 		for (JPanel mainPanel : mainPanels) {
 			Refreshable panel = (Refreshable)mainPanel;
@@ -53,11 +66,18 @@ public class MainPanelContainer extends InvisibleJPanel implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Shows a main panel.
+	 * @param panelID identifier of the panel to show
+	 */
 	public void switchPanel(MainPanels panelID) {
 		CardLayout cl = (CardLayout) this.getLayout();
 		cl.show(this, panelID.name());
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, refreshes the menu panel and recreates the tickets panel.
+	 */
 	@Override
 	public void refreshLanguage() {
 		menuPanel.refreshLanguage();

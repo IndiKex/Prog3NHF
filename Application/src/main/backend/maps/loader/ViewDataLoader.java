@@ -12,8 +12,8 @@ import main.backend.maps.view.ViewData;
  */
 public class ViewDataLoader {
 	/**
-	 * Loads the view data from a folder. Reads the border file of every subfolder.
-	 * @param dataFolder the folder of the border data folders
+	 * Loads the view data from a folder. Reads every border file in the folder.
+	 * @param dataFolder the folder of the border data files
 	 * @return the loaded view data
 	 */
 	public static ViewData loadViewData(File dataFolder) {
@@ -21,12 +21,14 @@ public class ViewDataLoader {
 		
 		File[] folders = dataFolder.listFiles();
 		for (int i = 0; i < folders.length; i++) {
-			File folder = folders[i];
-			if (!folder.isDirectory()) {
+			File file = folders[i];
+			if (file.isDirectory()) {
 				continue;
 			}
+			if (file.getName().contains("hatar")) {
+				borderDatas.add(BorderData.load(file));
+			}
 			
-			borderDatas.add(BorderData.load(new File(folder, "Hatar.geojson")));
 		}
 		
 		return new ViewData(borderDatas);

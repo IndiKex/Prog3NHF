@@ -28,6 +28,9 @@ import main.gui.config.theme.Theme;
 import main.gui.panels.util.TextButton;
 import main.gui.panels.util.VisibleJPanel;
 
+/**
+ * Side panel of the user menu for a logged in user. Shows the data of the user and the buttons for changing the password, deleting the profile and logging out.
+ */
 public class LoggedInUserMenuPanel extends VisibleJPanel {
 	private JPanel containPanel;
 	private JPanel labelPanel;
@@ -42,6 +45,10 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 	
 	private Runnable onLogoutFunction;
 	
+	/**
+	 * Creates the panel.
+	 * @param onLogoutFunction what function to run when the user logs out or deletes the profile
+	 */
 	public LoggedInUserMenuPanel(Runnable onLogoutFunction) {
 		this.setLayout(new BorderLayout());
 		this.setBorder(new EmptyBorder(120, 50, 20, 0)); // top, left, bottom, right
@@ -51,6 +58,9 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		initializePanels();
 	}
 	
+	/**
+	 * Initializes the panels of the labels, the icon and the buttons.
+	 */
 	public void initializePanels() {
 		containPanel = new JPanel();
 		containPanel.setOpaque(false);
@@ -82,6 +92,9 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		this.add(containPanel);
 	}
 	
+	/**
+	 * Adds the labels and the data of the user: the username, the date of birth, the ID number and the address.
+	 */
 	private void addLabels() {
 		List<String> infoNames = List.of("Username", "Born", "IDNum", "Address");
 		
@@ -111,6 +124,9 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Adds the icon of the user.
+	 */
 	private void addIcon() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -125,6 +141,9 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		
 	}
 	
+	/**
+	 * Adds the buttons of the panel.
+	 */
 	private void addButtons() {
 		buttonPanel = new JPanel();
 		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
@@ -149,6 +168,10 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		buttonPanel.add(logoutButton);
 	}
 	
+	/**
+	 * Initializes the button that deletes the profile.
+	 * @param buttonSize the size of the button
+	 */
 	public void initDeleteButton(Dimension buttonSize) {
 		Language lang = Window.getConfig().language;
 		
@@ -173,6 +196,10 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		});
 	}
 	
+	/**
+	 * Initializes the button that logs out.
+	 * @param buttonSize the size of the button
+	 */
 	public void initLogoutButton(Dimension buttonSize) {
 		Language lang = Window.getConfig().language;
 		
@@ -193,10 +220,17 @@ public class LoggedInUserMenuPanel extends VisibleJPanel {
 		});
 	}
 	
+	/**
+	 * Sends a request to delete the logged in user.
+	 * @return the answer to the request
+	 */
 	private UserDeleteAnswer sendDeleteRequest() {
 		return (UserDeleteAnswer) RequestSender.sendRequest(new UserDeleteRequest(RequestSender.username));
 	}
 	
+	/**
+	 * Implements the Refreshable refreshLanguage method, refreshes the labels and the buttons.
+	 */
 	@Override
 	public void refreshLanguage() {
 		labelPanel.removeAll();

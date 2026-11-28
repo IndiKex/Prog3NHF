@@ -29,12 +29,19 @@ import main.gui.panels.util.ProductListPanel;
 import main.gui.panels.util.TextButton;
 import main.gui.panels.util.WrongLabel;
 
+/**
+ * Side panel that lists the tickets found by a search. Every ticket has a button to purchase it.
+ */
 public class TicketListPanel extends ProductListPanel {
 	private List<TextButton> buttons = new ArrayList<>();
 	private List<JLabel> labels = new ArrayList<>();
 	TextButton returnButton;
 	private Runnable onReturnButtonRunnable;
 	
+	/**
+	 * Creates the panel.
+	 * @param onReturnButtonRunnable what function to run when the return button is pressed
+	 */
 	public TicketListPanel(Runnable onReturnButtonRunnable) {
 		this.onReturnButtonRunnable = onReturnButtonRunnable;
 		super();
@@ -58,6 +65,13 @@ public class TicketListPanel extends ProductListPanel {
 	}
 	
 	
+	/**
+	 * Lists the tickets for a search.
+	 * @param startStopName name of the stop to start from
+	 * @param destStopName name of the stop to arrive to
+	 * @param startTime the earliest time of departure
+	 * @param peopleNum number of people the tickets are for
+	 */
 	public void addDataPanels(String startStopName, String destStopName, LocalDateTime startTime, int peopleNum) {
 		TicketListAnswer answer = (TicketListAnswer) RequestSender.sendRequest(new TicketListRequest(startStopName, destStopName, startTime, peopleNum));
 		
@@ -116,15 +130,25 @@ public class TicketListPanel extends ProductListPanel {
 		}
 	}
 	
+	/**
+	 * Purchases a ticket. Fails with an exception if nobody is logged in.
+	 * @param ticketData the data of the ticket to purchase
+	 */
 	private void handlePurchase(TicketData ticketData) throws NoUsernameException {
 		TicketAddTicketAnswer answer = (TicketAddTicketAnswer) RequestSender.sendRequest(new TicketAddTicketRequest(RequestSender.username, ticketData));
 		if (!answer.successful)
 			throw new NoUsernameException();
 	}
 	
+	/**
+	 * Exception that is thrown when nobody is logged in.
+	 */
 	private class NoUsernameException extends Exception {}
 	
 	
+	/**
+	 * Refreshes the colors of the panel, the buttons and the labels
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		

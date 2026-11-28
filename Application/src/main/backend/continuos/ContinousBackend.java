@@ -58,8 +58,8 @@ public class ContinousBackend implements Backend {
 	 */
 	public void init() {
 		dbm.init();
-		mapModel = MapLoader.loadMap(new File("assets/MAVData/gtfsMavMenetrend"));
-		viewData = ViewDataLoader.loadViewData(new File("assets/MagyarorszagKozigazgatasiAdatok/OrszagMegyeAdatok"));
+		mapModel = MapLoader.loadMap(new File("assets/mav_data"));
+		viewData = ViewDataLoader.loadViewData(new File("assets/map_data"));
 	}
 	
 	/**

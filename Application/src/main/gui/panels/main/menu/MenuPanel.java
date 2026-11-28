@@ -13,6 +13,9 @@ import main.gui.panels.util.InvisibleJPanel;
 import main.gui.panels.util.Refreshable;
 import main.gui.panels.util.SidePanelContainer;
 
+/**
+ * Main panel of the menu. Holds the config panel and the side panels of the menu.
+ */
 public class MenuPanel extends InvisibleJPanel implements Refreshable {
 	MenuSideMenus sideMenu = MenuSideMenus.USER;
 	
@@ -20,6 +23,9 @@ public class MenuPanel extends InvisibleJPanel implements Refreshable {
 	
 	SidePanelContainer<MenuSideMenus> sidePanelContainer;
 	
+	/**
+	 * Creates the panel, the config panel and the side panels.
+	 */
 	public MenuPanel() {
 		this.setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
 		
@@ -44,11 +50,18 @@ public class MenuPanel extends InvisibleJPanel implements Refreshable {
 		
 	}
 	
+	/**
+	 * Switches to a side menu.
+	 * @param sideMenu the side menu to show
+	 */
 	public void setEnumValue(MenuSideMenus sideMenu) {
 		configPanel.setEnumValue(sideMenu);
 		updateSideMenu();
 	}
 	
+	/**
+	 * Switches the side panel to the one chosen on the config panel.
+	 */
 	private void updateSideMenu() {
 		if (configPanel.getEnumValue().equals(sideMenu)) {
 			return;
@@ -59,11 +72,17 @@ public class MenuPanel extends InvisibleJPanel implements Refreshable {
 		System.out.println("Menu panel changed to " + sideMenu.name());
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the config panel and the side panels.
+	 */
 	public void refreshColors() {
 		configPanel.refreshColors();
 		sidePanelContainer.refreshColors();
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, refreshes the config panel and the side panels.
+	 */
 	@Override
 	public void refreshLanguage() {
 		configPanel.refreshLanguage();

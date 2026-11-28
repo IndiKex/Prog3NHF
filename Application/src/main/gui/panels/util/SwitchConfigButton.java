@@ -17,6 +17,9 @@ import main.gui.Window;
 import main.gui.config.theme.Theme;
 
 
+/**
+ * Button of a config panel. Has an icon and a text, and it is highlighted when it is chosen.
+ */
 public class SwitchConfigButton extends JButton implements Refreshable {
 	private boolean chosen = false;
 	private ImageIcon baseIcon;
@@ -24,6 +27,13 @@ public class SwitchConfigButton extends JButton implements Refreshable {
 	private Dimension buttonSize;
 	private File iconFile;
 	
+	/**
+	 * Creates the button.
+	 * @param text the text of the button
+	 * @param iconFile the file of the icon
+	 * @param onClickFunction what function to run when the button is clicked
+	 * @param buttonSize the size of the button
+	 */
 	public SwitchConfigButton(String text, File iconFile, Runnable onClickFunction, Dimension buttonSize) {
 		this.buttonSize = buttonSize;
 		this.iconFile = iconFile;
@@ -70,6 +80,9 @@ public class SwitchConfigButton extends JButton implements Refreshable {
 		addHoverListener();
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, recolors the icons and the text.
+	 */
 	public void refreshColors() {
 		Dimension iconSize = new Dimension((int)(buttonSize.getHeight() * 0.8), (int)(buttonSize.getHeight() * 0.8));
 		
@@ -94,6 +107,10 @@ public class SwitchConfigButton extends JButton implements Refreshable {
 		this.setForeground(theme.textColor);
 	}
 	
+	/**
+	 * Sets the function to run when the button is clicked.
+	 * @param onClickFunction the function to run
+	 */
 	private void addClickFunction(Runnable onClickFunction) {
 		this.addActionListener(new ActionListener() {
 			@Override
@@ -103,6 +120,9 @@ public class SwitchConfigButton extends JButton implements Refreshable {
 		});
 	}
 	
+	/**
+	 * Adds the listener that makes the icon bigger when the mouse is over the button.
+	 */
 	private void addHoverListener() {
 		this.addMouseListener(new MouseAdapter() {
 			@Override
@@ -119,10 +139,17 @@ public class SwitchConfigButton extends JButton implements Refreshable {
 		});
 	}
 	
+	/**
+	 * Sets the chosen attribute of the object
+	 * @param chosen
+	 */
 	public void setChosen(boolean chosen) {
 		this.chosen = chosen;
 	}
 	
+	/**
+	 * Updates the icon and the gap of the button to show if it is chosen.
+	 */
 	public void updateChosen() {
 		if (chosen) {
 			this.setIcon(chosenIcon);
@@ -133,6 +160,9 @@ public class SwitchConfigButton extends JButton implements Refreshable {
 		}
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

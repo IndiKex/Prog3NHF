@@ -8,7 +8,14 @@ import main.gui.config.lang.Language;
 import main.gui.panels.main.tickets.TicketsSidePanels;
 import main.gui.panels.util.SwitchConfigPanel;
 
+/**
+ * Config panel of the tickets. Holds the buttons that choose the side panel.
+ */
 public class TicketsConfigPanel extends SwitchConfigPanel<TicketsSidePanels> {
+	/**
+	 * Creates the panel with the valid, invalid and purchase buttons.
+	 * @param onChooseFunction what function to run when a button is chosen
+	 */
 	public TicketsConfigPanel(Runnable onChooseFunction) {
 		Language lang = Window.getConfig().language;
 		List<String> buttonTexts = List.of(
@@ -32,6 +39,9 @@ public class TicketsConfigPanel extends SwitchConfigPanel<TicketsSidePanels> {
 		super(TicketsSidePanels.VALID, onChooseFunction, buttonTexts, iconFiles, buttonEnumValues);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshLanguage method, updates the texts of the buttons.
+	 */
 	@Override
 	public void refreshLanguage() {
 		Language lang = Window.getConfig().language;

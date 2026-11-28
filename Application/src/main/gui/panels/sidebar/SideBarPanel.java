@@ -9,6 +9,9 @@ import main.gui.Window;
 import main.gui.enums.MainPanels;
 import main.gui.panels.util.VisibleJPanel;
 
+/**
+ * Sidebar of the window. Holds the buttons that switch the main panels.
+ */
 public class SideBarPanel extends VisibleJPanel {
 	Window window;
 	ButtonPanel buttonPanel;
@@ -17,6 +20,10 @@ public class SideBarPanel extends VisibleJPanel {
 	
 	private Dimension panelSize = new Dimension(60,720);
 	
+	/**
+	 * Creates the sidebar.
+	 * @param window the window the sidebar belongs to
+	 */
 	public SideBarPanel(Window window) {
 		this.window = window;
 		
@@ -27,11 +34,17 @@ public class SideBarPanel extends VisibleJPanel {
 		initializeButtons();
 	}
 	
+	/**
+	 * Refreshes the colors of the sidebar and its buttons
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		buttonPanel.refreshColors();
 	}
 	
+	/**
+	 * Initializes the buttons of the map, the tickets and the menu.
+	 */
 	private void initializeButtons() {
 		buttonPanel = new ButtonPanel(window, new Dimension(60, 200));
 		List<File> iconPaths = List.of(
@@ -48,24 +61,40 @@ public class SideBarPanel extends VisibleJPanel {
 		this.add(buttonPanel);
 	}
 	
+	/**
+	 * @return chosenPanel attribute of the object
+	 */
 	public MainPanels getChosenPanel() {
 		return chosenPanel;
 	}
 	
+	/**
+	 * Sets the chosenPanel attribute of the object
+	 * @param panel
+	 */
 	public void setChosenPanel(MainPanels panel) {
 		chosenPanel = panel;
 	}
 	
+	/**
+	 * @return the fixed size of the panel
+	 */
 	@Override
 	public Dimension getPreferredSize() {
 		return panelSize;
 	}
 	
+	/**
+	 * @return the fixed size of the panel
+	 */
 	@Override
 	public Dimension getMinimumSize() {
 		return panelSize;
 	}
 	
+	/**
+	 * @return the fixed size of the panel
+	 */
 	@Override
 	public Dimension getMaximumSize() {
 		return panelSize;

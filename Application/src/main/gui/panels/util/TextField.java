@@ -11,15 +11,25 @@ import javax.swing.border.Border;
 import main.gui.Window;
 import main.gui.config.theme.Theme;
 
+/**
+ * Text field with a placeholder text. The placeholder is shown while the field is empty and does not have focus.
+ */
 public class TextField extends JTextField implements Refreshable {
 	private String placeholder = "";
 	private boolean usesPlaceholder = true;
 	boolean changingColor = false;
 	
+	/**
+	 * @return changingColor attribute of the object
+	 */
 	public boolean isChangingColor() {
 		return changingColor;
 	}
 
+	/**
+	 * Creates the text field.
+	 * @param n the number of columns of the field
+	 */
 	public TextField(int n) {
 		super(n);
 		
@@ -31,6 +41,10 @@ public class TextField extends JTextField implements Refreshable {
 		addListener();
 	}
 	
+	/**
+	 * Gets the text of the field.
+	 * @return the text, empty if the placeholder is shown
+	 */
 	public String getText() {
 		if (usesPlaceholder || super.getText().isEmpty()) {
 			return "";
@@ -38,17 +52,28 @@ public class TextField extends JTextField implements Refreshable {
 		return super.getText();
 	}
 	
+	/**
+	 * Sets the text of the field.
+	 * @param s the new text
+	 */
 	public void setText(String s) {
 		super.setText(s);
 		usesPlaceholder = s.isEmpty() || s.equals(placeholder);
 		updateForeground();
 	}
 	
+	/**
+	 * Sets the placeholder text.
+	 * @param placeholder the text to show while the field is empty
+	 */
 	public void setPlaceholderText(String placeholder) {
 		this.placeholder = placeholder;
 		updateForeground();
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method
+	 */
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -60,6 +85,9 @@ public class TextField extends JTextField implements Refreshable {
 		
 	}
 	
+	/**
+	 * Sets the color of the text, the placeholder has a different color.
+	 */
 	private void updateForegroundColors() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -70,6 +98,9 @@ public class TextField extends JTextField implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Updates the color of the text and the shown text to match if the placeholder is shown.
+	 */
 	private void updateForeground() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -85,6 +116,9 @@ public class TextField extends JTextField implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Adds the focus listener that shows and hides the placeholder.
+	 */
 	private void addListener() {
 		this.addFocusListener(new FocusListener() {
 			@Override
@@ -105,6 +139,9 @@ public class TextField extends JTextField implements Refreshable {
 		});
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

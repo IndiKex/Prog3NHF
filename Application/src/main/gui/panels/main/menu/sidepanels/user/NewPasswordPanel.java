@@ -22,12 +22,19 @@ import main.gui.panels.util.TextButton;
 import main.gui.panels.util.TextField;
 import main.gui.panels.util.WrongLabel;
 
+/**
+ * Panel for changing the password. Pressing the button shows the text field, pressing it again changes the password.
+ */
 public class NewPasswordPanel extends InvisibleJPanel implements Refreshable {
 	private JButton passwordButton;
 	private TextField passwordTextfield;
 	private JLabel wrongLabel;
 	private boolean pressed = false;
 	
+	/**
+	 * Creates the panel.
+	 * @param buttonSize the size of the button
+	 */
 	public NewPasswordPanel(Dimension buttonSize) {
 		this.setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
 		this.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -67,6 +74,9 @@ public class NewPasswordPanel extends InvisibleJPanel implements Refreshable {
 		updatePasswordTextfield();
 	}
 	
+	/**
+	 * Shows or hides the text field of the password depending on the button being pressed.
+	 */
 	private void updatePasswordTextfield() {
 		if (pressed) {
 			passwordTextfield.setVisible(true);
@@ -79,6 +89,9 @@ public class NewPasswordPanel extends InvisibleJPanel implements Refreshable {
 		repaint();
 	}
 	
+	/**
+	 * Adds the listener to the button.
+	 */
 	private void addListener() {
 		passwordButton.addActionListener(new ActionListener() {
 			@Override
@@ -101,18 +114,29 @@ public class NewPasswordPanel extends InvisibleJPanel implements Refreshable {
 		});
 	}
 	
+	/**
+	 * Shows the warning of an empty field.
+	 * @param e the exception that happened
+	 */
 	private void handleError(EmptyFieldException e) {
 		Language lang = Window.getConfig().language;
 		wrongLabel.setText(lang.get("menuSideUserNewPasswordWarningEmptyField"));
 		wrongLabel.setVisible(true);
 	}
 	
+	/**
+	 * Shows the warning of the new password being the same as the old.
+	 * @param e the exception that happened
+	 */
 	private void handleError(SamePasswordException e) {
 		Language lang = Window.getConfig().language;
 		wrongLabel.setText(lang.get("menuSideUserNewPasswordWarningSamePassword"));
 		wrongLabel.setVisible(true);
 	}
 	
+	/**
+	 * Tries to change the password. Fails with an exception if the field is empty or the new password is the same as the old.
+	 */
 	private void handleChangePassword() throws SamePasswordException, EmptyFieldException {
 		if (passwordTextfield.getText().isEmpty()) {
 			throw new EmptyFieldException();
@@ -124,20 +148,36 @@ public class NewPasswordPanel extends InvisibleJPanel implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Sends a password change request with the new password.
+	 * @return the answer to the request
+	 */
 	private UserChangePasswordAnswer sendRequest() {
 		String newPassword = passwordTextfield.getText();
 		
 		return (UserChangePasswordAnswer) RequestSender.sendRequest(new UserChangePasswordRequest(RequestSender.username, newPassword));
 	}
 	
+	/**
+	 * Exception that is thrown when the new password is the same as the old.
+	 */
 	private class SamePasswordException extends Exception {}
+	/**
+	 * Exception that is thrown when the field is empty.
+	 */
 	private class EmptyFieldException extends Exception {}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshColors() {
 		
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, updates the texts and hides the warning.
+	 */
 	@Override
 	public void refreshLanguage() {
 		Language lang = Window.getConfig().language;

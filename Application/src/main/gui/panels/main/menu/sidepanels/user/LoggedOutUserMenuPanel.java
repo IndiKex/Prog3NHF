@@ -18,6 +18,9 @@ import main.gui.config.lang.Language;
 import main.gui.panels.util.TextButton;
 import main.gui.panels.util.VisibleJPanel;
 
+/**
+ * Side panel of the user menu when nobody is logged in. The user can switch between the login and the signup panels.
+ */
 public class LoggedOutUserMenuPanel extends VisibleJPanel {
 	private JPanel buttonPanel;
 	private JPanel dataPanel;
@@ -33,6 +36,10 @@ public class LoggedOutUserMenuPanel extends VisibleJPanel {
 	
 	private Runnable onLoginFunction;
 
+	/**
+	 * Creates the panel.
+	 * @param onLoginFunction what function to run when the user logged in or signed up
+	 */
 	public LoggedOutUserMenuPanel(Runnable onLoginFunction) {
 		this.onLoginFunction = onLoginFunction;
 		
@@ -42,11 +49,17 @@ public class LoggedOutUserMenuPanel extends VisibleJPanel {
 		addPanels();
 	}
 	
+	/**
+	 * Adds the panels, the buttons and the login and signup panels.
+	 */
 	private void addPanels() {
 		addButtonPanel();
 		addDataPanel();
 	}
 	
+	/**
+	 * Adds the panel of the buttons that switch between login and signup.
+	 */
 	private void addButtonPanel() {
 		buttonPanel = new JPanel();
 		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
@@ -70,6 +83,10 @@ public class LoggedOutUserMenuPanel extends VisibleJPanel {
 		this.add(buttonPanel, BorderLayout.NORTH);
 	}
 	
+	/**
+	 * Initializes the button that shows the login panel.
+	 * @param buttonSize the size of the button
+	 */
 	private void initLoginButton(Dimension buttonSize) {
 		Language lang = Window.getConfig().language;
 		
@@ -91,6 +108,10 @@ public class LoggedOutUserMenuPanel extends VisibleJPanel {
 		});
 	}
 	
+	/**
+	 * Initializes the button that shows the signup panel.
+	 * @param buttonSize the size of the button
+	 */
 	private void initSignupButton(Dimension buttonSize) {
 		Language lang = Window.getConfig().language;
 		
@@ -112,6 +133,9 @@ public class LoggedOutUserMenuPanel extends VisibleJPanel {
 		});
 	}
 	
+	/**
+	 * Adds the panel that holds the login and the signup panels.
+	 */
 	private void addDataPanel() {
 		dataPanel = new JPanel();
 		dataPanel.setLayout(new CardLayout());
@@ -126,14 +150,23 @@ public class LoggedOutUserMenuPanel extends VisibleJPanel {
 		this.add(dataPanel);
 	}
 	
+	/**
+	 * Initializes the login panel.
+	 */
 	private void initLoginPanel() {
 		loginPanel = new LoginPanel(onLoginFunction);
 	}
 	
+	/**
+	 * Initializes the signup panel.
+	 */
 	private void initSignupPanel() {
 		signupPanel = new SignupPanel(onLoginFunction);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshLanguage method, updates the texts and the sizes of the buttons.
+	 */
 	@Override
 	public void refreshLanguage() {
 		Language lang = Window.getConfig().language;

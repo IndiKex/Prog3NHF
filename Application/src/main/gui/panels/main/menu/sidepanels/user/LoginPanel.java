@@ -21,6 +21,9 @@ import main.gui.panels.util.TextButton;
 import main.gui.panels.util.TextField;
 import main.gui.panels.util.WrongLabel;
 
+/**
+ * Panel for logging in.
+ */
 public class LoginPanel extends JPanel {
 	private JButton loginButton;
 	private TextField usernameField;
@@ -30,6 +33,10 @@ public class LoginPanel extends JPanel {
 	
 	private Runnable onLoginFunction;
 	
+	/**
+	 * Creates the panel.
+	 * @param onLoginFunction what function to run when the login was successful
+	 */
 	public LoginPanel(Runnable onLoginFunction) {
 		this.onLoginFunction = onLoginFunction;
 		
@@ -62,6 +69,9 @@ public class LoginPanel extends JPanel {
 		this.add(buttonPanel);
 	}
 	
+	/**
+	 * Initializes the panel of the login button and the warning label.
+	 */
 	private void initButtonPanel() {
 		Theme theme = Window.getConfig().theme;
 		Language lang = Window.getConfig().language;
@@ -89,6 +99,9 @@ public class LoginPanel extends JPanel {
 		buttonPanel.add(wrongLabel);
 	}
 	
+	/**
+	 * Adds the listener to the login button.
+	 */
 	private void addListener() {
 		loginButton.addActionListener(new ActionListener() {
 			@Override
@@ -105,18 +118,29 @@ public class LoginPanel extends JPanel {
 		});
 	}
 	
+	/**
+	 * Shows the warning of wrong authentication data.
+	 * @param e the exception that happened
+	 */
 	private void handleError(LoginException e) {
 		Language lang = Window.getConfig().language;
 		wrongLabel.setText(lang.get("menuSideUserLoginWarningWrongAuthData"));
 		wrongLabel.setVisible(true);
 	}
 	
+	/**
+	 * Shows the warning of empty fields.
+	 * @param e the exception that happened
+	 */
 	private void handleError(EmptyFieldException e) {
 		Language lang = Window.getConfig().language;
 		wrongLabel.setText(lang.get("menuSideUserLoginWarningEmptyFields"));
 		wrongLabel.setVisible(true);
 	}
 	
+	/**
+	 * Tries to log in with the given data. Fails with an exception if a field is empty or the data is wrong. Runs the login function on success.
+	 */
 	private void handleLogin() throws LoginException, EmptyFieldException {
 		if (usernameField.getText().isEmpty() || passwordField.getText().isEmpty()) {
 			throw new EmptyFieldException();
@@ -131,6 +155,10 @@ public class LoginPanel extends JPanel {
 		onLoginFunction.run();
 	}
 	
+	/**
+	 * Sends an authentication request with the given data.
+	 * @return the answer to the request
+	 */
 	private UserAuthAnswer sendRequest(){
 		String username = this.usernameField.getText();
 		String password = this.passwordField.getText();
@@ -138,6 +166,12 @@ public class LoginPanel extends JPanel {
 		return (UserAuthAnswer)RequestSender.sendRequest(new UserAuthRequest(username, password));
 	}
 	
+	/**
+	 * Exception that is thrown when the authentication data is wrong.
+	 */
 	private class LoginException extends Exception {}
+	/**
+	 * Exception that is thrown when a field is empty.
+	 */
 	private class EmptyFieldException extends Exception {}
 }

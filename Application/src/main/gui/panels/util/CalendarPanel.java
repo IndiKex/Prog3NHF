@@ -32,11 +32,21 @@ import main.gui.Window;
 import main.gui.config.lang.Language;
 import main.gui.config.theme.Theme;
 
+/**
+ * Panel that shows a month of a calendar. The user can choose a day, and change the month and the year.
+ */
 public class CalendarPanel extends JPanel implements Refreshable {
+	/**
+	 * Table model of the days of a month. It holds whole weeks, so it has days of the neighbouring months too.
+	 */
 	private class MonthTableModel extends AbstractTableModel {
 		private List<LocalDate> dates;
 		private List<String> columnNames;
 		
+		/**
+		 * Creates the model.
+		 * @param dates the days to hold, 7 in every row
+		 */
 		public MonthTableModel(List<LocalDate> dates) {
 			this.dates = dates;
 			Language lang = Window.getConfig().language;
@@ -51,55 +61,93 @@ public class CalendarPanel extends JPanel implements Refreshable {
 			);
 		}
 		
+		/**
+		 * Gets the date of a cell.
+		 * @param rowIndex the row of the cell
+		 * @param colIndex the column of the cell
+		 * @return the date of the cell
+		 */
 		public LocalDate getDateAt(int rowIndex, int colIndex) {
 			return dates.get(rowIndex * 7 + colIndex);
 		}
 
+		/**
+		 * Implements the TableModel getRowCount method.
+		 * @return number of weeks in the table
+		 */
 		@Override
 		public int getRowCount() {
 			return dates.size() / 7;
 		}
 
+		/**
+		 * Implements the TableModel getColumnCount method.
+		 * @return number of days in a week
+		 */
 		@Override
 		public int getColumnCount() {
 			return 7;
 		}
 
+		/**
+		 * Implements the TableModel getValueAt method.
+		 * @param rowIndex the row of the cell
+		 * @param columnIndex the column of the cell
+		 * @return the day of the month of the cell
+		 */
 		@Override
 		public Object getValueAt(int rowIndex, int columnIndex) {
 			return dates.get(rowIndex * 7 + columnIndex).getDayOfMonth();
 		}
 
+		/**
+		 * Implements the TableModel getColumnName method.
+		 * @param col the column
+		 * @return the name of the day of the week
+		 */
 		@Override
         public String getColumnName(int col) {
             return columnNames.get(col);
         }
 		
+		/**
+		 * Implements the TableModel getColumnClass method.
+		 * @param columnIndex the column
+		 * @return the class of the data of the column
+		 */
 		@Override
 		public Class getColumnClass(int columnIndex) {
 			return Integer.class;
 		}
 	}
 	
+	/**
+	 * Renderer of the cells of the table. Greys out the days of the neighbouring months and marks the current day.
+	 */
 	private class DayTableCellRenderer extends JLabel implements TableCellRenderer {
 
 		private TableCellRenderer renderer;
 
+		/**
+		 * Creates the renderer.
+		 * @param defRenderer the renderer that creates the component of the cell
+		 */
 		public DayTableCellRenderer(TableCellRenderer defRenderer) {
 			this.renderer = defRenderer;
 		}
    	 
-	   	public Component getTableCellRendererComponent(JTable table,
-	   		Object value, boolean isSelected, boolean hasFocus,
-	   		int row, int column) {
-			Component component = renderer.getTableCellRendererComponent(
-			table, value, isSelected, hasFocus, row, column);
-			// Kikeressük az éppen megjelenítendő hallgatót a külső,
-			// StudentFrame osztály data tagváltozójából,
-			// megállapítjuk, hogy bukásra áll-e vagy sem,
-			// és ez alapján átállítjuk a komponens háttérszínét:
-			// component.setBackground(...)
-			
+	   	/**
+	   	 * Implements the TableCellRenderer getTableCellRendererComponent method.
+	   	 * @param table the table of the cell
+	   	 * @param value the day of the month
+	   	 * @param isSelected if the cell is selected
+	   	 * @param hasFocus if the cell has focus
+	   	 * @param row the row of the cell
+	   	 * @param column the column of the cell
+	   	 * @return the component that draws the cell
+	   	 */
+	   	public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+			Component component = renderer.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 			
 			Theme theme = Window.getConfig().theme;
 			Font font = new Font("Arial", Font.PLAIN, 15);
@@ -124,7 +172,14 @@ public class CalendarPanel extends JPanel implements Refreshable {
 	   	}
 	 }
 	
+	/**
+	 * Listener of the clicks on the days of the calendar.
+	 */
 	public static interface CalendarDateListener {
+		/**
+		 * Runs when a day is clicked.
+		 * @param date the day that was clicked
+		 */
 		public void onCalendarDateClicked(LocalDate date);
 	}
 	
@@ -135,6 +190,11 @@ public class CalendarPanel extends JPanel implements Refreshable {
 	
 	private CalendarDateListener calendarDateListener;
 	
+	/**
+	 * Creates the calendar.
+	 * @param currentDate a day of the month to show
+	 * @param calendarDateListener what to do when a day is clicked
+	 */
 	public CalendarPanel(LocalDate currentDate, CalendarDateListener calendarDateListener) {
 		this.currentDate = currentDate;
 		this.calendarDateListener = calendarDateListener;
@@ -153,10 +213,17 @@ public class CalendarPanel extends JPanel implements Refreshable {
 		updateLabels();
 	}
 	
+	/**
+	 * Creates a calendar that shows the current month.
+	 * @param calendarDateListener what to do when a day is clicked
+	 */
 	public CalendarPanel(CalendarDateListener calendarDateListener) {
 		this(LocalDate.now(), calendarDateListener);
 	}
 	
+	/**
+	 * Initializes the table of the days of the month.
+	 */
 	private void initTable() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -213,6 +280,11 @@ public class CalendarPanel extends JPanel implements Refreshable {
 		lowerPanel.repaint();
 	}
 	
+	/**
+	 * Calculates the days to show: the days of the month, with the days of the neighbouring months that fill the weeks.
+	 * The weeks start with Monday.
+	 * @return the list of days
+	 */
 	private List<LocalDate> calculateMonthDates() {
 		ArrayList<LocalDate> dates = new ArrayList<>();
 		
@@ -241,6 +313,9 @@ public class CalendarPanel extends JPanel implements Refreshable {
 		return dates;
 	}
 	
+	/**
+	 * Initializes the panels of the buttons, the year and the month.
+	 */
 	private void initPanels() {
 		Theme theme = Window.getConfig().theme;
 		
@@ -318,6 +393,9 @@ public class CalendarPanel extends JPanel implements Refreshable {
 		this.add(lowerPanel, BorderLayout.CENTER);
 	}
 	
+	/**
+	 * Sets the year to the one typed in the year field. Keeps the year if the text is not a number.
+	 */
 	private void adjustYearLabel() {
 		String text = yearLabel.getText();
 		int sigma = currentDate.getYear();
@@ -330,18 +408,27 @@ public class CalendarPanel extends JPanel implements Refreshable {
 		initTable();
 	}
 	
+	/**
+	 * Updates the labels of the year and the month.
+	 */
 	private void updateLabels() {
 		Language lang = Window.getConfig().language;
 		yearLabel.setText(Integer.toString(currentDate.getYear()));
 		monthLabel.setText(lang.get(currentDate.getMonth()));
 	}
 
+	/**
+	 * Implements the Refreshable refreshColors method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshColors() {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

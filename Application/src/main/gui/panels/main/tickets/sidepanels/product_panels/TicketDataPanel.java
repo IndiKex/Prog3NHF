@@ -23,6 +23,9 @@ import main.gui.panels.util.InvisibleJPanel;
 import main.gui.panels.util.Refreshable;
 import main.gui.panels.util.VisibleJLabel;
 
+/**
+ * Panel that shows the data of a ticket as a card.
+ */
 public class TicketDataPanel extends ProductDataPanel implements Refreshable {
 	private Dimension size = new Dimension(400, 200);
 	private List<Refreshable> refreshables = new ArrayList<>();
@@ -37,6 +40,15 @@ public class TicketDataPanel extends ProductDataPanel implements Refreshable {
 	int secondPad = 50;
 	int thirdPad = 20;
 	
+	/**
+	 * Creates the panel.
+	 * @param trainID the ID of the train
+	 * @param departureStopName name of the stop of the departure
+	 * @param arrivalStopName name of the stop of the arrival
+	 * @param departureTime time of the departure
+	 * @param arrivalTime time of the arrival
+	 * @param price the price of the ticket, it is not shown if it is negative
+	 */
 	public TicketDataPanel(String trainID, String departureStopName, String arrivalStopName, LocalDateTime departureTime, LocalDateTime arrivalTime, int price) {
 		this.setMaximumSize(size);
 		this.setMinimumSize(size);
@@ -111,6 +123,9 @@ public class TicketDataPanel extends ProductDataPanel implements Refreshable {
 		this.setOpaque(false);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the labels.
+	 */
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
 		this.setBackground(theme.baseColor);
@@ -120,6 +135,10 @@ public class TicketDataPanel extends ProductDataPanel implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Paints the card of the panel: the shadow, the body, the border and the line between the stops.
+	 * @param g
+	 */
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -162,6 +181,9 @@ public class TicketDataPanel extends ProductDataPanel implements Refreshable {
 		
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

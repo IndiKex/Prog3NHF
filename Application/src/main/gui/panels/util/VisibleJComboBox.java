@@ -22,6 +22,9 @@ import javax.swing.plaf.basic.ComboPopup;
 import main.gui.Window;
 import main.gui.config.theme.Theme;
 
+/**
+ * Combo box with the colors of the theme.
+ */
 public class VisibleJComboBox<E> extends JComboBox<E> implements Refreshable {
 	private Color background;
 	private Color foreground;
@@ -30,6 +33,10 @@ public class VisibleJComboBox<E> extends JComboBox<E> implements Refreshable {
 	private Color scrollThumb;
 	private Color scrollTrack;
 	
+	/**
+	 * Creates the combo box.
+	 * @param objList the items of the combo box
+	 */
 	public VisibleJComboBox(E[] objList) {
 		super(objList);
 
@@ -41,6 +48,9 @@ public class VisibleJComboBox<E> extends JComboBox<E> implements Refreshable {
 		refreshColors();
 	}
 
+	/**
+	 * Implements the Refreshable refreshColors method
+	 */
 	@Override
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
@@ -132,6 +142,9 @@ public class VisibleJComboBox<E> extends JComboBox<E> implements Refreshable {
         });
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

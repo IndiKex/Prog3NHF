@@ -29,8 +29,18 @@ import main.gui.Window;
 import main.gui.config.theme.Theme;
 import main.gui.panels.util.VisibleJLabel;
 
+/**
+ * Canvas that draws the map: the borders and the stops. The map can be moved by dragging and zoomed with the mouse wheel.
+ */
 public class MapCanvas extends JPanel {
+	/**
+	 * Popup that shows the name of a stop.
+	 */
 	private class StopNamePopup extends JPopupMenu {
+		/**
+		 * Creates the popup.
+		 * @param stopName the name to show
+		 */
 		public StopNamePopup(String stopName) {
 			Theme theme = Window.getConfig().theme;
 			
@@ -42,17 +52,34 @@ public class MapCanvas extends JPanel {
 			this.add(stopNamePanel, BorderLayout.CENTER);
 		}
 		
+		/**
+		 * Shows the popup next to a stop.
+		 * @param invoker the component the popup is shown on
+		 * @param center the center of the stop on the screen
+		 * @param r the radius of the stop on the screen
+		 */
 		public void show(Component invoker, Point center, int r) {
 			Point pos = calculatePosition(center, r);
 			this.show(invoker, pos.x, pos.y);
 		}
 		
+		/**
+		 * Calculates the position of the popup, below the stop.
+		 * @param center the center of the stop on the screen
+		 * @param r the radius of the stop on the screen
+		 * @return the position of the popup
+		 */
 		private Point calculatePosition(Point center, int r) {
 			int x = (int)(center.x + r*0.2);
 			int y = (int)(center.y + r*2);
 			return new Point(x, y);
 		}
 		
+		/**
+		 * Creates the panel that shows the name.
+		 * @param stopName the name to show
+		 * @return the created panel
+		 */
 		private JPanel getStopNamePanel(String stopName) {
 			Theme theme = Window.getConfig().theme;
 			
@@ -82,6 +109,9 @@ public class MapCanvas extends JPanel {
 	private StopNamePopup popup;
 	private MouseMotionListener stopPopupListener;
 	
+	/**
+	 * Creates the canvas that shows the starting part of the map, and adds the mouse listeners.
+	 */
 	public MapCanvas() {
 		boundCoordinates = new Rectangle(161138, 485853, 67839, 28482);
 		exactX = boundCoordinates.x;
@@ -92,6 +122,9 @@ public class MapCanvas extends JPanel {
 		initDrivers();
 	}
 
+	/**
+	 * Adds the mouse listeners. Dragging moves the map, the mouse wheel zooms in and out around the position of the mouse.
+	 */
 	private void initDrivers() {
 		MouseAdapter mouseHandler = new MouseAdapter() {
 			@Override
@@ -146,10 +179,17 @@ public class MapCanvas extends JPanel {
 		addMouseWheelListener(mouseHandler);
 	}
 
+	/**
+	 * Updates the visible part of the map from the exact position and size.
+	 */
 	private void updateBounds() {
 		boundCoordinates.setBounds((int)exactX, (int)exactY, Integer.max(1, (int)exactWidth), Integer.max(1, (int)exactHeight));
 	}
 	
+	/**
+	 * Paints the borders and the stops.
+	 * @param g
+	 */
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -164,6 +204,10 @@ public class MapCanvas extends JPanel {
 		
 	}
 	
+	/**
+	 * Draws the stops that are in the visible part of the map, and sets the popup to show the name of the stop the mouse is over.
+	 * @param g
+	 */
 	public void paintStops(Graphics g) {
 		Theme theme = Window.getConfig().theme;
 		
@@ -204,15 +248,28 @@ public class MapCanvas extends JPanel {
 		this.addMouseMotionListener(stopPopupListener);
 	}
 	
+	/**
+	 * Hides the popup of the stop name.
+	 */
 	private void hideStopPopup() {
 		if (popup != null) popup.setVisible(false);
 	}
 	
+	/**
+	 * Shows the popup of a stop name.
+	 * @param center the center of the stop on the screen
+	 * @param r the radius of the stop on the screen
+	 * @param stopName the name to show
+	 */
 	private void createStopPopup(Point center, int r, String stopName) {
 		popup = new StopNamePopup(stopName);
 		popup.show(this, center, r);
 	}
 	
+	/**
+	 * Draws the borders that are in the visible part of the map.
+	 * @param g
+	 */
 	public void paintBorder(Graphics g) {
 		Theme theme = Window.getConfig().theme;
 
@@ -238,14 +295,34 @@ public class MapCanvas extends JPanel {
 		
 	}
 	
+	/**
+	 * Checks if a point is inside a circle.
+	 * @param center the center of the circle
+	 * @param r the radius of the circle
+	 * @param point the point to check
+	 * @return true if the point is inside the circle
+	 */
 	public static boolean inCircle(Point center, int r, Point point) {
 		return center.distance(point) <= r;
 	}
 	
+	/**
+	 * Checks if a point is inside a rectangle. The y of the rectangle is its top.
+	 * @param rect the rectangle
+	 * @param point the point to check
+	 * @return true if the point is inside the rectangle
+	 */
 	public static boolean inRectangle(Rectangle rect, Point point) {
 		return (rect.x <= point.x && point.x <= rect.x + rect.width) && (rect.y - rect.height <= point.y && point.y <= rect.y);
 	}
 	
+	/**
+	 * Converts a position on the map to a position on the screen.
+	 * @param boundCoordinates the visible part of the map
+	 * @param screenSize the size of the screen
+	 * @param mapCoordinates the position on the map
+	 * @return the position on the screen
+	 */
 	public static Point map2ScreenCoordinate(Rectangle boundCoordinates, Dimension screenSize, Point mapCoordinates) {
 		float ratioX = (float)screenSize.width / boundCoordinates.width;
 		float ratioY = (float)screenSize.height / boundCoordinates.height;

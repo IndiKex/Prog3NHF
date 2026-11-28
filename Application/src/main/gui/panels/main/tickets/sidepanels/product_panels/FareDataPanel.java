@@ -26,6 +26,9 @@ import main.gui.panels.util.VisibleJLabel;
 import main.util.FareCalculator;
 import main.util.FareCalculator.FareValidityLength;
 
+/**
+ * Panel that shows the data of a fare as a card.
+ */
 public class FareDataPanel extends ProductDataPanel implements Refreshable {
 	private Dimension size = new Dimension(400, 200);
 	private List<Refreshable> refreshables = new ArrayList<>();
@@ -33,6 +36,13 @@ public class FareDataPanel extends ProductDataPanel implements Refreshable {
 	private int shadowSize = 20;
 	private int cornerRad = 20;
 	
+	/**
+	 * Creates the panel.
+	 * @param area the area the fare is valid in
+	 * @param validityStart the day the validity starts on
+	 * @param validityLength the length of the validity
+	 * @param price the price of the fare, it is not shown if it is negative
+	 */
 	public FareDataPanel(String area, LocalDate validityStart, FareValidityLength validityLength, int price) {
 		this.setMaximumSize(size);
 		this.setMinimumSize(size);
@@ -80,6 +90,9 @@ public class FareDataPanel extends ProductDataPanel implements Refreshable {
 		this.setBackground(theme.baseColor);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the labels.
+	 */
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
 		this.setBackground(theme.baseColor);
@@ -89,6 +102,10 @@ public class FareDataPanel extends ProductDataPanel implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Paints the card of the panel: the shadow, the body and the border.
+	 * @param g
+	 */
 	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -119,6 +136,9 @@ public class FareDataPanel extends ProductDataPanel implements Refreshable {
 		g2d.drawRoundRect(shadowSize, 0, width, height, cornerRad, cornerRad);
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

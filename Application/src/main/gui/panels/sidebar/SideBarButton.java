@@ -13,10 +13,19 @@ import main.gui.Window;
 import main.gui.config.theme.Theme;
 
 
+/**
+ * Button of the sidebar with an icon. The icon gets bigger when the mouse is over it.
+ */
 public class SideBarButton extends JButton {
 	private File iconFile;
 	private int buttonSize;
 	
+	/**
+	 * Creates the button.
+	 * @param iconFile the file of the icon
+	 * @param onClickFunction what function to run when the button is clicked
+	 * @param buttonSize the size of the button
+	 */
 	public SideBarButton(File iconFile, Runnable onClickFunction, int buttonSize) {
 		this.buttonSize = buttonSize;
 		this.iconFile = iconFile;
@@ -48,6 +57,9 @@ public class SideBarButton extends JButton {
 		addClickFunction(onClickFunction);
 	}
 	
+	/**
+	 * Refreshes the colors of the icons.
+	 */
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
 		ImageIcon baseIcon = Theme.recolorIcon(new ImageIcon(iconFile.getPath()), theme.buttonColor);
@@ -64,6 +76,10 @@ public class SideBarButton extends JButton {
 		this.setPressedIcon(clickResized);
 	}
 	
+	/**
+	 * Sets the function to run when the button is clicked.
+	 * @param onClickFunction the function to run
+	 */
 	private void addClickFunction(Runnable onClickFunction) {
 		this.addActionListener(new ActionListener() {
 			@Override

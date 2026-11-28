@@ -7,6 +7,9 @@ import java.io.Serializable;
 import main.gui.config.lang.Language;
 import main.gui.config.theme.Theme;
 
+/**
+ * Holds the configuration of the application: the theme and the language. It is saved when the application closes.
+ */
 public class Config implements Serializable {
 	public static final File dataFolder = new File("data");
 	public static final File configFolder = new File(dataFolder, "configs");
@@ -14,6 +17,9 @@ public class Config implements Serializable {
 	public Theme theme;
 	public Language language;
 	
+	/**
+	 * Creates the default configuration. Loads the dark theme and the Hungarian language, creates the data folders if they do not exist.
+	 */
 	public Config() {
 		try {
 			if (!dataFolder.exists()) {
@@ -29,6 +35,4 @@ public class Config implements Serializable {
 			e.printStackTrace();
 		}
 	}
-	
-	// TODO
 }

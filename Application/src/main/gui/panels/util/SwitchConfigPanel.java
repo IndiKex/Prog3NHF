@@ -11,6 +11,9 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+/**
+ * Config panel that holds buttons, one of which is chosen. The buttons are identified by the values of an enum.
+ */
 public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 	private E enumValue;
 	
@@ -24,6 +27,14 @@ public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 	private List<File> iconFiles;
 	private List<E> buttonEnumValues;
 	
+	/**
+	 * Creates the panel.
+	 * @param initEnumValue the value that is chosen at the start
+	 * @param onChooseFunction what function to run when a button is chosen
+	 * @param buttonTexts the texts of the buttons
+	 * @param iconFiles the files of the icons of the buttons
+	 * @param buttonEnumValues the values that belong to the buttons
+	 */
 	public SwitchConfigPanel(E initEnumValue, Runnable onChooseFunction, List<String> buttonTexts, List<File> iconFiles, List<E> buttonEnumValues) {
 		this.onChooseFunction = onChooseFunction;
 		this.buttonTexts = buttonTexts;
@@ -40,6 +51,9 @@ public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 		initializeButtons();
 	}
 	
+	/**
+	 * Initializes the panel of the buttons.
+	 */
 	private void initializeButtons() {
 		buttonPanel = new JPanel();
 		
@@ -69,6 +83,14 @@ public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 		this.add(buttonPanel);
 	}
 	
+	/**
+	 * Adds the buttons to the panel, evenly spread.
+	 * @param buttonPanelSize the size of the panel of the buttons
+	 * @param buttonSize the size of a button
+	 * @param buttonTexts the texts of the buttons
+	 * @param iconFiles the files of the icons of the buttons
+	 * @param onClickFunctions what functions to run when the buttons are clicked
+	 */
 	private void addButtons(Dimension buttonPanelSize, Dimension buttonSize, List<String> buttonTexts, List<File> iconFiles, List<Runnable> onClickFunctions) {
 		buttons = new ArrayList<>();
 		
@@ -88,6 +110,9 @@ public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Shows only the button of the chosen value as chosen.
+	 */
 	private void updateButtons() {
 		for (SwitchConfigButton button : buttons) {
 			if (buttons.get(buttonEnumValues.indexOf(enumValue)) == button) {
@@ -100,15 +125,25 @@ public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Sets the chosen value and updates the buttons.
+	 * @param sideMenu the value to choose
+	 */
 	public void setEnumValue(E sideMenu) {
 		this.enumValue = sideMenu;
 		updateButtons();
 	}
 	
+	/**
+	 * @return the chosen value
+	 */
 	public E getEnumValue() {
 		return enumValue;
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the buttons.
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		
@@ -118,10 +153,17 @@ public class SwitchConfigPanel<E extends Enum<E>> extends VisibleJPanel {
 		}
 	}
 	
+	/**
+	 * Sets the texts of the buttons. They are shown after the language is refreshed.
+	 * @param buttonTexts the new texts of the buttons
+	 */
 	public void setButtonTexts(List<String> buttonTexts) {
 		this.buttonTexts = buttonTexts;
 	}
 	
+	/**
+	 * Implements the Refreshable refreshLanguage method, updates the texts of the buttons.
+	 */
 	@Override
 	public void refreshLanguage() {
 		for (int i = 0; i < buttons.size(); i++) {

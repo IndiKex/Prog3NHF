@@ -18,10 +18,16 @@ import main.gui.config.theme.Theme;
 import main.gui.panels.util.Refreshable;
 import main.gui.panels.util.VisibleJPanel;
 
+/**
+ * Side panel with information about the application.
+ */
 public class AboutSidePanel extends VisibleJPanel implements Refreshable {
 	private JPanel labelPanel;
 	private JPanel infoPanel;
 	
+	/**
+	 * Creates the panel.
+	 */
 	public AboutSidePanel() {
 		this.setLayout(new BorderLayout());
 		this.setBorder(new EmptyBorder(240, 50, 0, 0)); // top, left, bottom, right
@@ -29,6 +35,9 @@ public class AboutSidePanel extends VisibleJPanel implements Refreshable {
 		initializePanels();
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, recreates the labels.
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		this.remove(labelPanel);
@@ -36,6 +45,9 @@ public class AboutSidePanel extends VisibleJPanel implements Refreshable {
 		initializePanels();
 	}
 	
+	/**
+	 * Initializes the panels of the labels and the information.
+	 */
 	public void initializePanels() {
 		labelPanel = new JPanel();
 		labelPanel.setLayout(new BoxLayout(labelPanel, BoxLayout.Y_AXIS));
@@ -55,6 +67,9 @@ public class AboutSidePanel extends VisibleJPanel implements Refreshable {
 		this.add(infoPanel, BorderLayout.CENTER);
 	}
 	
+	/**
+	 * Adds the labels and their information: the creator, the version, the release and the GitHub page.
+	 */
 	public void addLabels() {
 		List<String> infoNames = List.of("Creator", "Version", "Release", "GitHub");
 		
@@ -81,6 +96,9 @@ public class AboutSidePanel extends VisibleJPanel implements Refreshable {
 		}
 	}
 	
+	/**
+	 * Implements the Refreshable refreshLanguage method, recreates the labels.
+	 */
 	@Override
 	public void refreshLanguage() {
 		labelPanel.removeAll();

@@ -13,6 +13,9 @@ import javax.swing.JScrollPane;
 
 import main.gui.panels.main.tickets.sidepanels.product_panels.ProductDataPanel;
 
+/**
+ * Panel that lists the data panels of products in a scroll pane.
+ */
 public class ProductListPanel extends VisibleJPanel implements Refreshable {
 	private List<ProductDataPanel> dataPanels = new ArrayList<>();
 	private JPanel dataHolderPanel;
@@ -21,32 +24,57 @@ public class ProductListPanel extends VisibleJPanel implements Refreshable {
 	protected VisibleJLabel emptyListText;
 	private JPanel emptyListTextPanel;
 	
+	/**
+	 * Creates the panel.
+	 */
 	public ProductListPanel() {
 		initPanels();
 	}
 	
+	/**
+	 * Removes everything from the list.
+	 */
 	protected void clearPanel() {
 		dataHolderPanel.removeAll();
 	}
 	
+	/**
+	 * Adds a panel to the list.
+	 * @param panel the panel to add
+	 */
 	protected void addToDataHolderPanel(JPanel panel) {
 		dataHolderPanel.add(panel);
 	}
 	
+	/**
+	 * Adds the data panel of a product to the list.
+	 * @param dataPanel the panel to add
+	 */
 	protected void addProductDataPanel(ProductDataPanel dataPanel) {
 		dataHolderPanel.add(dataPanel);
 		dataPanels.add(dataPanel);
 	}
 	
+	/**
+	 * Adds the data panel of a product to a panel that holds it. The holder panel has to be added to the list separately.
+	 * @param holderPanel the panel that holds the data panel
+	 * @param dataPanel the panel to add
+	 */
 	protected void addProductDataPanel(JPanel holderPanel, ProductDataPanel dataPanel) {
 		holderPanel.add(dataPanel);
 		dataPanels.add(dataPanel);
 	}
 	
+	/**
+	 * Adds the text that is shown for an empty list.
+	 */
 	protected void addEmptyListText() {
 		dataHolderPanel.add(emptyListTextPanel);
 	}
 	
+	/**
+	 * Initializes the scroll pane and the panel of the empty list text.
+	 */
 	private void initPanels() {
 		dataHolderPanel = new InvisibleJPanel();
 		dataHolderPanel.setLayout(new BoxLayout(dataHolderPanel, BoxLayout.Y_AXIS));
@@ -67,6 +95,9 @@ public class ProductListPanel extends VisibleJPanel implements Refreshable {
 		emptyListTextPanel.add(emptyListText);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the data panels and the empty list text.
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		

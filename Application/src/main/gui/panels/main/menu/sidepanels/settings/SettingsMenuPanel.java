@@ -17,6 +17,9 @@ import main.gui.config.lang.Language;
 import main.gui.panels.util.Refreshable;
 import main.gui.panels.util.VisibleJPanel;
 
+/**
+ * Side panel of the settings. Holds the menus for choosing the theme and the language.
+ */
 public class SettingsMenuPanel extends VisibleJPanel implements Refreshable {
 	JPanel buttonPanel;
 	JMenuBar menuBar;
@@ -25,6 +28,9 @@ public class SettingsMenuPanel extends VisibleJPanel implements Refreshable {
 	SettingsThemeMenu settingsThemeMenu;
 	SettingsLanguageMenu settingsLanguageMenu;
 	
+	/**
+	 * Creates the panel.
+	 */
 	public SettingsMenuPanel() {
 		this.setBorder(new EmptyBorder(220, 35, 0, 0)); // top, left, bottom, right
 		this.setLayout(new BorderLayout());
@@ -32,6 +38,9 @@ public class SettingsMenuPanel extends VisibleJPanel implements Refreshable {
 		initializeButtonPanel();
 	}
 	
+	/**
+	 * Initializes the panel of the menu bar.
+	 */
 	private void initializeButtonPanel() {
 		buttonPanel = new JPanel();
 		buttonPanel.setOpaque(false);
@@ -41,6 +50,9 @@ public class SettingsMenuPanel extends VisibleJPanel implements Refreshable {
 		this.add(buttonPanel, BorderLayout.WEST);
 	}
 	
+	/**
+	 * Initializes the menu bar and its menus.
+	 */
 	private void initializeMenuBar() {
 		menuBar = new JMenuBar();
 		menuBar.setLayout(new BoxLayout(menuBar, BoxLayout.Y_AXIS));
@@ -65,6 +77,11 @@ public class SettingsMenuPanel extends VisibleJPanel implements Refreshable {
 		buttonPanel.add(menuBar);
 	}
 	
+	/**
+	 * Adds the menus to the menu bar.
+	 * @param menuLabels the labels of the menus
+	 * @param menusItemLabels the labels of the items of the menus
+	 */
 	private void addMenus(List<String> menuLabels, List<List<String>> menusItemLabels) {
 		menus = new ArrayList<>();
 
@@ -83,6 +100,9 @@ public class SettingsMenuPanel extends VisibleJPanel implements Refreshable {
 		
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the menus.
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		settingsThemeMenu.refreshColors();

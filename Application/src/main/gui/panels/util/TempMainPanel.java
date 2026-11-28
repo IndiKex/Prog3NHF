@@ -8,10 +8,17 @@ import javax.swing.JLabel;
 import main.gui.Window;
 import main.gui.config.theme.Theme;
 
+/**
+ * Temporary main panel that shows a text.
+ */
 public class TempMainPanel extends VisibleJPanel implements Refreshable {
 	public String text;
 	private JLabel label;
 	
+	/**
+	 * Creates the panel.
+	 * @param text the text to show
+	 */
 	public TempMainPanel(String text) {
 		this.text = text;
 		
@@ -28,6 +35,9 @@ public class TempMainPanel extends VisibleJPanel implements Refreshable {
 		this.add(label);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the color of the text.
+	 */
 	public void refreshColors() {
 		super.refreshColors();
 		Theme theme = Window.getConfig().theme;

@@ -12,6 +12,9 @@ import java.io.Serializable;
 
 import javax.swing.ImageIcon;
 
+/**
+ * Holds the colors of a theme. Has static methods to recolor and resize icons.
+ */
 public class Theme implements Serializable {
 	//public Color baseColor = new Color(10, 8, 102); 		// Background of the panel
 	public Color baseColor = new Color(32, 32, 32);
@@ -33,6 +36,9 @@ public class Theme implements Serializable {
 	public Color calendarNowColor = secondaryColor;
 	
 	
+	/**
+	 * Updates the colors that are derived from the colors that were loaded.
+	 */
 	private void updateDerivedColors() {
 		gradientSecondColor = baseColor.darker();
 		
@@ -49,6 +55,13 @@ public class Theme implements Serializable {
 		calendarNowColor = warningColor;
 	}
 	
+	/**
+	 * Blends two colors.
+	 * @param c1 the first color
+	 * @param c2 the second color
+	 * @param ratio how much of the second color is in the result, between 0 and 1
+	 * @return the blended color
+	 */
 	public static Color blend(Color c1, Color c2, float ratio) {
 	    float inv = 1.0f - ratio;
 	    int r = (int)(c1.getRed() * inv + c2.getRed() * ratio);
@@ -57,10 +70,22 @@ public class Theme implements Serializable {
 	    return new Color(r, g, b);
 	}
 	
+	/**
+	 * Checks if a color is almost black.
+	 * @param color the color to check
+	 * @return true if the color is dark
+	 */
 	private boolean isDark(Color color) {
 		return color.getRed() < 20 && color.getBlue() < 20 && color.getGreen() < 20;
 	}
 	
+	/**
+	 * Loads a theme from a file.
+	 * Every line holds a color as three comma separated values, the part of a line after a # is a comment.
+	 * The colors are in order: base, secondary, text, placeholder text and warning.
+	 * @param themeFile the file to load from
+	 * @return the loaded theme
+	 */
 	public static Theme load(File themeFile) throws IOException {
 		Theme theme = new Theme();
 		BufferedReader br = new BufferedReader(new FileReader(themeFile));
@@ -87,6 +112,12 @@ public class Theme implements Serializable {
 		return theme;
 	}
 	
+	/**
+	 * Sets a color of a theme by the position of the color in the theme file.
+	 * @param theme the theme to change
+	 * @param i position of the color in the file
+	 * @param color the new color
+	 */
 	private static void setThemeColors(Theme theme, int i, Color color) {
 		switch(i) {
 		case 0 -> theme.baseColor = color;
@@ -97,6 +128,11 @@ public class Theme implements Serializable {
 		}
 	}
 	
+	/**
+	 * Removes the comment from a line of a theme file.
+	 * @param line the line to process
+	 * @return the line without the part after the #
+	 */
 	private static String preprocessLine(String line) {
 		String res = "";
 		
@@ -112,6 +148,11 @@ public class Theme implements Serializable {
 		return line;
 	}
 	
+	/**
+	 * Parses a color from a line of a theme file.
+	 * @param line three comma separated color values
+	 * @return the parsed color
+	 */
 	private static Color parseLine(String line) throws IOException {
 		int red = -1;
 		int blue = -1;
@@ -129,6 +170,12 @@ public class Theme implements Serializable {
 		return new Color(red, blue, green);
 	}
 	
+	/**
+	 * Recolors an icon. The black pixels of the icon get the new color, every other pixel becomes transparent.
+	 * @param originalIcon the icon to recolor
+	 * @param newColor the new color of the icon
+	 * @return the recolored icon
+	 */
 	public static ImageIcon recolorIcon(ImageIcon originalIcon, Color newColor) {
 		Image img = originalIcon.getImage();
 		
@@ -164,6 +211,15 @@ public class Theme implements Serializable {
 		
 	}
 	
+	/**
+	 * Draws an icon on a transparent canvas of a fixed size.
+	 * @param originalIcon the icon to draw
+	 * @param offsetX horizontal position of the icon on the canvas
+	 * @param offsetY vertical position of the icon on the canvas
+	 * @param fixWidth width of the canvas
+	 * @param fixHeight height of the canvas
+	 * @return the icon of the canvas
+	 */
 	public static ImageIcon drawOnFixCanvas(ImageIcon originalIcon, int offsetX, int offsetY, int fixWidth, int fixHeight) {
 		Image iconImage = originalIcon.getImage();
 		
@@ -177,6 +233,13 @@ public class Theme implements Serializable {
 		
 	}
 	
+	/**
+	 * Resizes an icon.
+	 * @param originalIcon the icon to resize
+	 * @param x the new width
+	 * @param y the new height
+	 * @return the resized icon
+	 */
 	public static ImageIcon resizeIcon(ImageIcon originalIcon, int x, int y) {
 		Image iconImage = originalIcon.getImage();
 		

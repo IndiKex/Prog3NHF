@@ -10,7 +10,14 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
 import main.gui.Window;
 import main.gui.config.theme.Theme;
 
+/**
+ * Scroll pane with the colors of the theme.
+ */
 public class VisibleJScrollPane extends JScrollPane implements Refreshable {
+	/**
+	 * Creates the scroll pane.
+	 * @param panel the panel that is scrolled
+	 */
 	public VisibleJScrollPane(JPanel panel) {
 		super(panel);
 		
@@ -24,6 +31,9 @@ public class VisibleJScrollPane extends JScrollPane implements Refreshable {
 		refreshColors();
 	}
 
+	/**
+	 * Implements the Refreshable refreshColors method, recolors the scroll bar.
+	 */
 	@Override
 	public void refreshColors() {
 		Theme theme = Window.getConfig().theme;
@@ -52,6 +62,9 @@ public class VisibleJScrollPane extends JScrollPane implements Refreshable {
 		});
 	}
 
+	/**
+	 * Implements the Refreshable refreshLanguage method, there is nothing to refresh.
+	 */
 	@Override
 	public void refreshLanguage() {
 		// TODO Auto-generated method stub

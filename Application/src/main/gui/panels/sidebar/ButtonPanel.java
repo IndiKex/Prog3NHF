@@ -11,11 +11,19 @@ import javax.swing.BoxLayout;
 import main.gui.Window;
 import main.gui.panels.util.InvisibleJPanel;
 
+/**
+ * Panel that holds the buttons of the sidebar.
+ */
 public class ButtonPanel extends InvisibleJPanel {
 	Dimension preferredSize;
 	
 	private List<SideBarButton> buttons = new ArrayList<>();
 	
+	/**
+	 * Creates the panel.
+	 * @param window the window of the sidebar
+	 * @param preferredSize the preferred size of the panel
+	 */
 	public ButtonPanel(Window window, Dimension preferredSize) {
 		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 		this.preferredSize = preferredSize;
@@ -23,12 +31,20 @@ public class ButtonPanel extends InvisibleJPanel {
 		this.setOpaque(false);
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method, refreshes the colors of the buttons.
+	 */
 	public void refreshColors() {
 		for (SideBarButton button : buttons) {
 			button.refreshColors();
 		}
 	}
 	
+	/**
+	 * Adds buttons to the panel, evenly spread.
+	 * @param paths the files of the icons of the buttons
+	 * @param onClickFunctions what functions to run when the buttons are clicked
+	 */
 	public void addButtons(List<File> paths, List<Runnable> onClickFunctions) {
 		int buttonSize = (int)(preferredSize.width * 0.8);
 		
@@ -47,6 +63,9 @@ public class ButtonPanel extends InvisibleJPanel {
 		}
 	}
 	
+	/**
+	 * @return the preferred size of the panel
+	 */
 	@Override
 	public Dimension getPreferredSize() {
 		return preferredSize;
