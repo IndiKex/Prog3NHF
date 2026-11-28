@@ -48,8 +48,18 @@ import main.comm.request.UserRegistRequest;
 import main.util.FareCalculator;
 import main.util.FareCalculator.FareValidityLength;
 
+/**
+ * Executes every request and sends an answer back.
+ */
 public class RequestHandler {
 	
+	/**
+	 * Executes a map stop data request.
+	 * Collects the position and the name of every stop.
+	 * The positions are scaled by 10000 and turned to integers.
+	 * @param request
+	 * @return an answer with the positions and the names of the stops
+	 */
 	public MapStopDataAnswer handleRequest(MapStopDataRequest request) {
 		MapModel mapModel = ContinousBackend.get_instance().getMapModel();
 		ArrayList<Point> points = new ArrayList<>();
@@ -67,6 +77,11 @@ public class RequestHandler {
 		return new MapStopDataAnswer(true, true, points, names);
 	}
 	
+	/**
+	 * Executes a map border points request. Reduces the points of every border for the bounding box of the request.
+	 * @param request the request holding the bounding box
+	 * @return an answer with the reduced border points
+	 */
 	public MapBorderPointsAnswer handleRequest(MapBorderPointsRequest request) {
 		ViewData viewData = ContinousBackend.get_instance().getViewData();
 		List<List<Point>> points = new ArrayList<>();
@@ -78,6 +93,11 @@ public class RequestHandler {
 		return new MapBorderPointsAnswer(true, true, points);
 	}
 	
+	/**
+	 * Executes a stop name request.
+	 * @param request
+	 * @return an answer with the names of every stop
+	 */
 	public StopNameAnswer handleRequest(StopNameRequest request) {
 		MapModel mapModel = ContinousBackend.get_instance().getMapModel();
 		List<Stop> stops = mapModel.getStations();
@@ -92,6 +112,11 @@ public class RequestHandler {
 		return new StopNameAnswer(true, true, res);
 	}
 	
+	/**
+	 * Executes a fare purchase request. Saves the fare for the user in the fare database. Fails if there is no username.
+	 * @param request the request holding the username and the fare
+	 * @return an answer that tells if the fare was saved
+	 */
 	public TicketAddFareAnswer handleRequest(TicketAddFareRequest request) {
 		if (request.username == null) {
 			return new TicketAddFareAnswer(true, false);
@@ -115,6 +140,11 @@ public class RequestHandler {
 		return new TicketAddFareAnswer(true, true);
 	}
 	
+	/**
+	 * Executes a ticket purchase request. Saves the ticket for the user in the ticket database. Fails if there is no username.
+	 * @param request the request holding the username and the ticket
+	 * @return an answer that tells if the ticket was saved
+	 */
 	public TicketAddTicketAnswer handleRequest(TicketAddTicketRequest request) {
 		if (request.username == null) {
 			return new TicketAddTicketAnswer(true, false);
@@ -138,6 +168,12 @@ public class RequestHandler {
 		return new TicketAddTicketAnswer(true, true);
 	}
 	
+	/**
+	 * Executes a valid product list request.
+	 * Collects the tickets of the user that have not arrived yet and the fares that are still valid.
+	 * @param request the request holding the username
+	 * @return an answer with the valid tickets and fares of the user
+	 */
 	public TicketValidListAnswer handleRequest(TicketValidListRequest request) {
 		DataBaseManager dbm = DataBaseManager.get_instance();
 		Database ticketBase = dbm.getDatabase("ticket");
@@ -181,6 +217,12 @@ public class RequestHandler {
 		return new TicketValidListAnswer(true, true, resTickets, resFares);
 	}
 	
+	/**
+	 * Executes an invalid product list request.
+	 * Collects the tickets of the user that already arrived and the fares that are not valid anymore.
+	 * @param request the request holding the username
+	 * @return an answer with the invalid tickets and fares of the user
+	 */
 	public TicketInvalidListAnswer handleRequest(TicketInvalidListRequest request) {
 		DataBaseManager dbm = DataBaseManager.get_instance();
 		Database ticketBase = dbm.getDatabase("ticket");
@@ -223,6 +265,14 @@ public class RequestHandler {
 		return new TicketInvalidListAnswer(true, true, resTickets, resFares);
 	}
 	
+	/**
+	 * Executes a ticket list request.
+	 * Searches the routes between two stops for two days at most, and lists 10 tickets at most.
+	 * The price is multiplied by the number of people.
+	 * Fails if any of the stops does not exist.
+	 * @param request the request holding the stop names, the start time and the number of people
+	 * @return an answer with the found tickets
+	 */
 	public TicketListAnswer handleRequest(TicketListRequest request) {
 		MapModel mapModel = ContinousBackend.get_instance().getMapModel();
 		
@@ -253,6 +303,11 @@ public class RequestHandler {
 		return new TicketListAnswer(true, true, data.subList(0, Integer.min(data.size(), 10)));
 	}
 	
+	/**
+	 * Executes a user delete request. Fails if the user does not exist.
+	 * @param request the request holding the username
+	 * @return an answer that tells if the user was deleted
+	 */
 	public UserDeleteAnswer handleRequest(UserDeleteRequest request) {
 		
 		DataBaseManager dbm = DataBaseManager.get_instance();
@@ -266,6 +321,12 @@ public class RequestHandler {
 		}
 	}
 	
+	/**
+	 * Executes a password change request.
+	 * Fails if the user does not exist or the new password is the same as the old one.
+	 * @param request the request holding the username and the new password
+	 * @return an answer that tells if the password was changed
+	 */
 	public UserChangePasswordAnswer handleRequest(UserChangePasswordRequest request) {
 		
 		DataBaseManager dbm = DataBaseManager.get_instance();
@@ -290,6 +351,12 @@ public class RequestHandler {
 		}
 	}
 	
+	/**
+	 * Executes a user authentication request.
+	 * Fails if the user does not exist or the password is wrong.
+	 * @param request the request holding the username and the password
+	 * @return an answer that tells if the authentication was successful, and holds the username
+	 */
 	public UserAuthAnswer handleRequest(UserAuthRequest request) {
 		
 		DataBaseManager dbm = DataBaseManager.get_instance();
@@ -308,6 +375,11 @@ public class RequestHandler {
 		}
 	}
 	
+	/**
+	 * Executes a user data request. Fails if the user does not exist.
+	 * @param request the request holding the username
+	 * @return an answer with the data of the user
+	 */
 	public UserDataAnswer handleRequest(UserDataRequest request) {
 		
 		DataBaseManager dbm = DataBaseManager.get_instance();
@@ -322,6 +394,11 @@ public class RequestHandler {
 		}
 	}
 	
+	/**
+	 * Executes a registration request. Fails if the username is already taken.
+	 * @param request the request holding the data of the new user
+	 * @return an answer that tells if the user was registered, and holds the username
+	 */
 	public UserRegistAnswer handleRequest(UserRegistRequest request) {
 		DataBaseManager dbm = DataBaseManager.get_instance();
 		Database userBase = dbm.getDatabase("user");

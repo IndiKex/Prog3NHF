@@ -11,13 +11,24 @@ import javax.json.JsonArray;
 import javax.json.JsonObject;
 import javax.json.JsonReader;
 
+/**
+ * Reads data from GeoJSON files.
+ */
 public class GeoJsonReader {
 	private File sourceFile;
 	
+	/**
+	 * Creates a reader.
+	 * @param sourceFile the GeoJSON file to read
+	 */
 	public GeoJsonReader(File sourceFile) {
 		this.sourceFile = sourceFile;
 	}
 	
+	/**
+	 * Reads the points of the first shape in the file. The coordinates are scaled by 10000 and truncated to integers.
+	 * @return the list of points, may be empty or incomplete if the file cannot be read
+	 */
 	public List<Point> readPoints() {
 		List<Point> res = new ArrayList<>();
 		

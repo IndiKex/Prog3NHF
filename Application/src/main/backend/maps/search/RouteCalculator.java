@@ -9,7 +9,18 @@ import main.backend.maps.model.Stop;
 import main.backend.maps.model.StopTime;
 import main.backend.maps.model.Trip;
 
+/**
+ * Static class for calculating routes between stops.
+ */
 public class RouteCalculator {
+	/**
+	 * Searches the trips that go from a stop to another and depart after the given time.
+	 * @param mapModel the map to search in
+	 * @param firstStop the stop to start from
+	 * @param lastStop the stop to arrive to
+	 * @param startTime the earliest time of departure
+	 * @return the found routes ordered by their departure
+	 */
 	public static List<SearchRoute> calculateRoute(MapModel mapModel, Stop firstStop, Stop lastStop, LocalDateTime startTime) {
 		List<SearchRoute> usefulSearchRoutes = new ArrayList<>();
 		
@@ -74,6 +85,10 @@ public class RouteCalculator {
 		return usefulSearchRoutes;
 	}
 	
+	/**
+	 * Orders the routes by their departure, the earliest first.
+	 * @param searchRoutes the list to order
+	 */
 	private static void orderSearchRoutesByDeparture(List<SearchRoute> searchRoutes) {
 		for (int i = 0; i < searchRoutes.size(); i++) {
 			for (int j = 0; j < searchRoutes.size() - 1 - i; j++) {

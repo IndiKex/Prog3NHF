@@ -10,6 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Base class of the databases. Holds the records in memory as lists of strings, finds them by the value of their key field, and saves itself into a file by serialization.
+ */
 public class AbstractDatabase implements Database, Serializable {
 	private List<List<String>> data = new ArrayList<>();
 	private Map<String, Integer> cache = new HashMap<>();
@@ -18,12 +21,21 @@ public class AbstractDatabase implements Database, Serializable {
 	
 	protected File dataFile;
 	
+	/**
+	 * Creates a database.
+	 * @param fieldNames names of the fields of a record
+	 * @param keyField index of the field that identifies a record
+	 * @param dataFile the file the database is saved to
+	 */
 	public AbstractDatabase(List<String> fieldNames, int keyField, File dataFile) {
 		this.fieldNames = fieldNames;
 		this.keyField = keyField;
 		this.dataFile = dataFile;
 	}
 	
+	/**
+	 * Initializes the database, creates the data file if it does not exist.
+	 */
 	public void init() {
 		try {
 			if (!dataFile.exists()) {
@@ -34,6 +46,9 @@ public class AbstractDatabase implements Database, Serializable {
 		}
 	}
 	
+	/**
+	 * Closes the database, writes it into the data file.
+	 */
 	public void close() {
 		try {
 			if (!dataFile.exists()) {
@@ -47,6 +62,10 @@ public class AbstractDatabase implements Database, Serializable {
 		}
 	}
 	
+	/**
+	 * Adds a new record to the database. Fails with an exception if the key of the record is already in the database.
+	 * @param record values of the fields of the record
+	 */
 	public void addRecord(List<String> record) throws KeyExistsException {
 		String key = record.get(keyField);
 		Integer id = cache.get(key);
@@ -58,6 +77,11 @@ public class AbstractDatabase implements Database, Serializable {
 		cache.put(key, data.size() - 1);
 	}
 	
+	/**
+	 * Gets a record from the database. Fails with an exception if the key is not in the database.
+	 * @param key value of the key field of the record
+	 * @return the record
+	 */
 	public List<String> getRecord(String key) throws KeyNotExistsException {
 		Integer id = cache.get(key);
 		if (id == null) {
@@ -67,6 +91,11 @@ public class AbstractDatabase implements Database, Serializable {
 		return data.get(id);
 	}
 	
+	/**
+	 * Replaces a record in the database. Fails with an exception if the key is not in the database.
+	 * @param key value of the key field of the record
+	 * @param newRecord values of the fields of the new record
+	 */
 	public void changeRecord(String key, List<String> newRecord) throws KeyNotExistsException {
 		Integer id = cache.get(key);
 		if (id == null) {
@@ -76,6 +105,10 @@ public class AbstractDatabase implements Database, Serializable {
 		data.set(id, newRecord);
 	}
 
+	/**
+	 * Deletes a record from the database. Fails with an exception if the key is not in the database.
+	 * @param key value of the key field of the record
+	 */
 	public void deleteRecord(String key) throws KeyNotExistsException {
 		Integer id = cache.get(key);
 		if (id == null) {
@@ -85,6 +118,11 @@ public class AbstractDatabase implements Database, Serializable {
 		cache.put(key, null);
 	}
 	
+	/**
+	 * Gets the index of a field.
+	 * @param fieldName name of the field
+	 * @return index of the field in a record, -1 if there is no such field
+	 */
 	public int getFieldID(String fieldName) {
 		return fieldNames.indexOf(fieldName);
 	}

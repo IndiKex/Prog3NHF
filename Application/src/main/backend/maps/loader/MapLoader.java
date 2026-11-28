@@ -18,7 +18,15 @@ import main.backend.maps.model.Trip;
 import main.io.csvparser.CSVParser;
 import main.io.csvparser.Container;
 
+/**
+ * Static class for loading the map model from GTFS files.
+ */
 public class MapLoader {
+	/**
+	 * Loads the map model from the GTFS files of a folder. Reads the stops, the train routes, the services, the trips and the stop times.
+	 * @param dataFolder the folder of the GTFS files
+	 * @return the loaded map model
+	 */
 	public static MapModel loadMap(File dataFolder) {
 		List<Stop> stops = new ArrayList<>();
 		List<Trip> trips = new ArrayList<>();
@@ -33,6 +41,11 @@ public class MapLoader {
 		return new MapModel(stops, trips, trainRoutes);
 	}
 	
+	/**
+	 * Parses a boolean from GTFS data.
+	 * @param s the text to parse
+	 * @return true if the text is 1, false otherwise
+	 */
 	private static boolean parseBoolean(String s) {
 		if (s.equals("1"))
 			return true;
@@ -40,6 +53,11 @@ public class MapLoader {
 			return false;
 	}
 	
+	/**
+	 * Loads the services from the calendar file.
+	 * @param dataFolder the folder of the GTFS files
+	 * @return the services by their IDs
+	 */
 	private static Map<String, Service> loadServices(File dataFolder) {
 		Map<String, Service> serviceMap = new HashMap<>();
 		
@@ -65,6 +83,12 @@ public class MapLoader {
 		return serviceMap;
 	}
 	
+	/**
+	 * Loads the stop times from the stop times file and adds them to their stops and trips.
+	 * @param dataFolder the folder of the GTFS files
+	 * @param stopMap the stops by their IDs
+	 * @param tripMap the trips by their IDs
+	 */
 	private static void loadStopTimes(File dataFolder, Map<String, Stop> stopMap, Map<String, Trip> tripMap) {
 		CSVParser.parse(new File(dataFolder, "stop_times.txt"), new Container() {
 
@@ -89,6 +113,12 @@ public class MapLoader {
 		});
 	}
 	
+	/**
+	 * Loads the stops from the stops file.
+	 * @param dataFolder the folder of the GTFS files
+	 * @param stops the list the loaded stops are added to
+	 * @return the stops by their IDs
+	 */
 	private static Map<String, Stop> loadStops(File dataFolder, List<Stop> stops) {
 		Map<String, Stop> stopMap = new HashMap<>();
 		
@@ -118,6 +148,14 @@ public class MapLoader {
 		return stopMap;
 	}
 	
+	/**
+	 * Loads the trips from the trips file and adds them to their train routes.
+	 * @param dataFolder the folder of the GTFS files
+	 * @param trips the list the loaded trips are added to
+	 * @param trainRoutes the train routes by their IDs
+	 * @param serviceMap the services by their IDs
+	 * @return the trips by their IDs
+	 */
 	private static Map<String, Trip> loadTrips(File dataFolder, List<Trip> trips, Map<String, TrainRoute> trainRoutes, Map<String, Service> serviceMap) {
 		Map<String, Trip> tripMap = new HashMap<>();
 		
@@ -147,6 +185,12 @@ public class MapLoader {
 		return tripMap;
 	}
 	
+	/**
+	 * Loads the train routes from the routes file.
+	 * @param dataFolder the folder of the GTFS files
+	 * @param trainRoutes the list the loaded train routes are added to
+	 * @return the train routes by their IDs
+	 */
 	private static Map<String, TrainRoute> loadTrainRoutes(File dataFolder, List<TrainRoute> trainRoutes) {
 		Map<String, TrainRoute> trainRouteMap = new HashMap<>();
 		
@@ -183,6 +227,11 @@ public class MapLoader {
 		return trainRouteMap;
 	}
 	
+	/**
+	 * Parses a color from a hexadecimal text.
+	 * @param colorHex six digit hexadecimal color code
+	 * @return the color, null if the text is not six characters long
+	 */
 	private static Color parseColor(String colorHex) {
 		if (colorHex.length() != 6)
 			return null;

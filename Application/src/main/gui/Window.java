@@ -20,8 +20,12 @@ import main.gui.panels.main.MainPanelContainer;
 import main.gui.panels.main.menu.MenuSideMenus;
 import main.gui.panels.sidebar.SideBarPanel;
 import main.gui.panels.util.InvisibleJPanel;
+import main.gui.panels.util.Refreshable;
 
-public class Window implements GUI {
+/**
+ * Class that implements the GUI interface.
+ */
+public class Window implements GUI, Refreshable {
 	private static Window _instance;
 	
 	private MainPanels currentMainPanelID = MainPanels.MAP;
@@ -33,10 +37,16 @@ public class Window implements GUI {
 	
 	private JFrame mainFrame;
 	
+	/**
+	 * @return currently active Config class of the Window class
+	 */
 	public static Config getConfig() {
 		return config;
 	}
 	
+	/**
+	 * Implements the Refreshable refreshColors method
+	 */
 	public void refreshColors() {
 		mainFrame.setBackground(config.theme.gradientSecondColor);
 		mainFrame.getContentPane().setBackground(config.theme.gradientSecondColor);
@@ -44,6 +54,9 @@ public class Window implements GUI {
 		mainPanelContainer.refreshColors();
 	}
 	
+	/**
+	 * Implements the Refreshable refreshLanguage method
+	 */
 	public void refreshLanguage() {
 		mainPanelContainerHolder.removeAll();
 		this.initializeMainPanels();
@@ -52,12 +65,18 @@ public class Window implements GUI {
 		mainPanelContainerHolder.repaint();
 	}
 	
+	/**
+	 * @return the only working window in the whole a program
+	 */
 	public static Window get_instance() {
 		if (_instance == null)
 			_instance = new Window();
 		return _instance;
 	}
 	
+	/**
+	 * Initializes the window, reads the config file and initializes panels.
+	 */
 	public void initialize(Backend backend, Runnable onExitFunction) {
 		try {
 			if (Config.configFile.exists()) {
@@ -86,10 +105,16 @@ public class Window implements GUI {
 		refreshColors();
 	}
 	
+	/**
+	 * Starts the window, shows the frame
+	 */
 	public void start() {
 		mainFrame.setVisible(true);
 	}
 	
+	/**
+	 * Closes the program, saves config file.
+	 */
 	public void close() {
 		try {
 			ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(Config.configFile));
@@ -100,7 +125,10 @@ public class Window implements GUI {
 		}
 	}
 	
-	
+	/**
+	 * Sets the given function to run when the window closes.
+	 * @param onExitFunction the function to run
+	 */
 	private void addFunctionToClose(Runnable onExitFunction) {
 		mainFrame.addWindowListener(new WindowAdapter() {
 			@Override
@@ -111,6 +139,9 @@ public class Window implements GUI {
 		});
 	}
 	
+	/**
+	 * Initializes the panels recirsively. Sidebar panel, then main panels.
+	 */
 	private void initializePanels() {
 		initializeSideBarPanel();
 		
@@ -120,6 +151,9 @@ public class Window implements GUI {
 		mainFrame.add(mainPanelContainerHolder, BorderLayout.CENTER);
 	}
 	
+	/**
+	 * Initializes the sidebar panel.
+	 */
 	private void initializeSideBarPanel() {
 		sideBarPanel = new SideBarPanel(this);
 		sideBarPanel.setChosenPanel(currentMainPanelID);
@@ -127,12 +161,18 @@ public class Window implements GUI {
 		
 	}
 	
+	/**
+	 * Initializes the main panel container.
+	 */
 	private void initializeMainPanels() {
 		mainPanelContainer = new MainPanelContainer();
 		mainPanelContainer.switchPanel(currentMainPanelID);
 		mainPanelContainerHolder.add(mainPanelContainer);
 	}
 	
+	/**
+	 * Switches the main panel to the chosen one.
+	 */
 	public void updateMainPanels() {
 		if (currentMainPanelID.equals(sideBarPanel.getChosenPanel())) {
 			return;
