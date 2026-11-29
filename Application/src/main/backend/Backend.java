@@ -19,7 +19,7 @@ public interface Backend {
 	
 	/**
 	 * Executes the request and sends an answer back.
-	 * @param request
+	 * @param request request the backend should execute
 	 * @return an answer for the requester
 	 */
 	public Answer postRequest(Request request);

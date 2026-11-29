@@ -7,6 +7,7 @@ import java.util.List;
  */
 public interface ProductData {
 	/**
+	 * Get the data of the product
 	 * @return the data of the product as strings
 	 */
 	public List<String> getData();

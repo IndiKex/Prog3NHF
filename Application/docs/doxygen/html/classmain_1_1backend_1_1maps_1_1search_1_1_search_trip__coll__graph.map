@@ -1,0 +1,9 @@
+<map id="main.backend.maps.search.SearchTrip" name="main.backend.maps.search.SearchTrip">
+<area shape="rect" id="Node000001" title=" " alt="" coords="101,1072,275,1307"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1backend_1_1maps_1_1model_1_1_trip.html" title=" " alt="" coords="92,739,284,1000"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,997,191,1056,185,1054,187,1002"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1backend_1_1maps_1_1model_1_1_service.html" title=" " alt="" coords="5,5,176,667"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="151,664,164,722,159,722,151,669"/>
+<area shape="rect" id="Node000004" href="$classmain_1_1backend_1_1maps_1_1model_1_1_train_route.html" title=" " alt="" coords="200,176,371,496"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="259,493,221,715,220,722,215,721,216,714,257,498"/>
+</map>

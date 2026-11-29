@@ -23,6 +23,7 @@ public class ContinousBackend implements Backend {
 	private ViewData viewData;
 	
 	/**
+	 * Gets only instance of the class in the program
 	 * @return the only instance of the class that can exist in the program
 	 */
 	public static ContinousBackend get_instance() {
@@ -32,6 +33,7 @@ public class ContinousBackend implements Backend {
 	}
 	
 	/**
+	 * Gets map model
 	 * @return mapModel attribute of the object
 	 */
 	public MapModel getMapModel() {
@@ -40,7 +42,7 @@ public class ContinousBackend implements Backend {
 	
 	/**
 	 * Sets the mapModel attribute of the object
-	 * @param mapModel
+	 * @param mapModel value to set mapModel attribute to
 	 */
 	public void setMapModel(MapModel mapModel) {
 		this.mapModel = mapModel;
@@ -77,6 +79,7 @@ public class ContinousBackend implements Backend {
 	}
 
 	/**
+	 * Gets view data
 	 * @return viewData attribute of the object
 	 */
 	public ViewData getViewData() {
@@ -85,7 +88,7 @@ public class ContinousBackend implements Backend {
 
 	/**
 	 * Sets the viewData attribute of the object
-	 * @param viewData
+	 * @param viewData value to set viewData attribute to
 	 */
 	public void setViewData(ViewData viewData) {
 		this.viewData = viewData;

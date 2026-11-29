@@ -1,0 +1,11 @@
+<map id="main.gui.config.Config" name="main.gui.config.Config">
+<area shape="rect" id="Node000001" title=" " alt="" coords="103,692,244,804"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="135,5,213,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,71,95,94,72,125,42,195,22,257,11,314,9,369,15,424,28,482,72,619,91,657,118,692,113,693,87,660,67,621,22,484,9,425,3,369,5,313,16,255,37,193,67,123,91,91,124,66"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1gui_1_1config_1_1theme_1_1_theme.html" title=" " alt="" coords="82,124,265,620"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="174,87,176,124,171,124,173,92"/>
+<area shape="rect" id="Node000004" href="$classmain_1_1gui_1_1config_1_1lang_1_1_language.html" title=" " alt="" coords="290,284,476,460"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="224,71,254,95,280,122,306,161,327,202,361,284,355,284,323,204,301,163,276,126,251,99,225,76"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,618,176,676,171,674,172,622"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="355,458,322,540,280,621,237,681,233,678,276,619,318,538,352,462"/>
+</map>

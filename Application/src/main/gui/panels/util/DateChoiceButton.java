@@ -21,6 +21,7 @@ public class DateChoiceButton extends TextButton {
 	}
 	
 	/**
+	 * Get the chosen date
 	 * @return the chosen date
 	 */
 	public LocalDate getDate() {

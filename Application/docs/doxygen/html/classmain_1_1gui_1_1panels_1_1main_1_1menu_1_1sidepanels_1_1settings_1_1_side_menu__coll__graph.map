@@ -1,0 +1,5 @@
+<map id="main.gui.panels.main.menu.sidepanels.settings.SideMenu" name="main.gui.panels.main.menu.sidepanels.settings.SideMenu">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,123,295,293"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="125,5,175,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,87,153,124,148,122,149,92"/>
+</map>

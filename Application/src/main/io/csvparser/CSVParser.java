@@ -33,6 +33,7 @@ public class CSVParser {
 				i++;
 			}
 			
+			br.close();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -101,6 +102,7 @@ public class CSVParser {
 					res.addAll(fields);
 				}
 			});
+			br.close();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

@@ -1,0 +1,141 @@
+\doxysection{main.\+gui.\+config.\+lang.\+Language Class Reference}
+\hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language}{}\label{classmain_1_1gui_1_1config_1_1lang_1_1_language}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+
+
+Inheritance diagram for main.\+gui.\+config.\+lang.\+Language:
+% FIG 0
+
+
+Collaboration diagram for main.\+gui.\+config.\+lang.\+Language:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+String \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_ab883eaf9f0a08cad35f33808cf7e001a}{get}} (String data\+ID)
+\item 
+String \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_a2d0f21d7849b0d8bc3592fdbd17dedb6}{get}} (Month month)
+\item 
+String \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_ac0ae7eaee38413b9a8da7af9bed2d033}{get}} (Day\+Of\+Week day\+Of\+Week)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language}{Language}} \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_aa1a66c7ddfb55e6a332228505abb6d4a}{load}} (File language\+File)  throws IOException 
+\item 
+static String\+[$\,$] \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_a052a89d81651e4e0ca58582f714a65dd}{parse\+Data\+Line}} (String line)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Map$<$ String, String $>$ \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_a60f96ad75b8080ab0c46ddebe86e2036}{data}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static boolean \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language_a9c6d0c7feb36ba0297da59233032e9db}{contains}} (String s, char c)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A language of the gui. Holds the texts by their IDs. 
+
+\label{classmain_1_1gui_1_1config_1_1lang_1_1_language_doc-func-members}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_a9c6d0c7feb36ba0297da59233032e9db}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!contains@{contains}}
+\index{contains@{contains}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_a9c6d0c7feb36ba0297da59233032e9db} 
+boolean main.\+gui.\+config.\+lang.\+Language.\+contains (\begin{DoxyParamCaption}\item[{String}]{s}{, }\item[{char}]{c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Checks if a text contains a character. 
+\begin{DoxyParams}{Parameters}
+{\em s} & the text \\
+\hline
+{\em c} & the character \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the text contains the character 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_ac0ae7eaee38413b9a8da7af9bed2d033}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!get@{get}}
+\index{get@{get}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_ac0ae7eaee38413b9a8da7af9bed2d033} 
+String main.\+gui.\+config.\+lang.\+Language.\+get (\begin{DoxyParamCaption}\item[{Day\+Of\+Week}]{day\+Of\+Week}{}\end{DoxyParamCaption})}
+
+Gets the name of a day of the week. 
+\begin{DoxyParams}{Parameters}
+{\em day\+Of\+Week} & the day of the week \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the name of the day in the language 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_a2d0f21d7849b0d8bc3592fdbd17dedb6}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!get@{get}}
+\index{get@{get}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_a2d0f21d7849b0d8bc3592fdbd17dedb6} 
+String main.\+gui.\+config.\+lang.\+Language.\+get (\begin{DoxyParamCaption}\item[{Month}]{month}{}\end{DoxyParamCaption})}
+
+Gets the name of a month. 
+\begin{DoxyParams}{Parameters}
+{\em month} & the month \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the name of the month in the language 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_ab883eaf9f0a08cad35f33808cf7e001a}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!get@{get}}
+\index{get@{get}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_ab883eaf9f0a08cad35f33808cf7e001a} 
+String main.\+gui.\+config.\+lang.\+Language.\+get (\begin{DoxyParamCaption}\item[{String}]{data\+ID}{}\end{DoxyParamCaption})}
+
+Gets a text by its ID. 
+\begin{DoxyParams}{Parameters}
+{\em data\+ID} & the ID of the text \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the text, null if there is no text with that ID 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_aa1a66c7ddfb55e6a332228505abb6d4a}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!load@{load}}
+\index{load@{load}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_aa1a66c7ddfb55e6a332228505abb6d4a} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language}{Language}} main.\+gui.\+config.\+lang.\+Language.\+load (\begin{DoxyParamCaption}\item[{File}]{language\+File}{}\end{DoxyParamCaption}) throws IOException\hspace{0.3cm}{\ttfamily [static]}}
+
+Loads a language from a file. Every line of the file holds an ID and a text. 
+\begin{DoxyParams}{Parameters}
+{\em language\+File} & the file to load from \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the loaded language 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_a052a89d81651e4e0ca58582f714a65dd}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!parseDataLine@{parseDataLine}}
+\index{parseDataLine@{parseDataLine}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{parseDataLine()}{parseDataLine()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_a052a89d81651e4e0ca58582f714a65dd} 
+String\+[$\,$]\+ main.\+gui.\+config.\+lang.\+Language.\+parse\+Data\+Line (\begin{DoxyParamCaption}\item[{String}]{line}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Parses a line of a language file. 
+\begin{DoxyParams}{Parameters}
+{\em line} & the line to parse \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+an array of the ID and the text 
+\end{DoxyReturn}
+
+
+\label{classmain_1_1gui_1_1config_1_1lang_1_1_language_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1config_1_1lang_1_1_language_a60f96ad75b8080ab0c46ddebe86e2036}\index{main.gui.config.lang.Language@{main.gui.config.lang.Language}!data@{data}}
+\index{data@{data}!main.gui.config.lang.Language@{main.gui.config.lang.Language}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1lang_1_1_language_a60f96ad75b8080ab0c46ddebe86e2036} 
+Map$<$String, String$>$ main.\+gui.\+config.\+lang.\+Language.\+data}
+

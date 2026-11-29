@@ -1,0 +1,138 @@
+\doxysection{main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager Class Reference}
+\hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager}{}\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+
+
+Collaboration diagram for main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6}{Data\+Base\+Manager}} ()
+\item 
+\doxymbox{\hyperlink{interfacemain_1_1backend_1_1continuos_1_1dbm_1_1_database}{Database}} \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a886563c399e9c1df7de11e8783c8e320}{get\+Database}} (String database\+Name)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_ab402b86fce2d99170e80a2bec561ca25}{init}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_ad2911d094114ebe200b119fbdd47e4db}{close}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6}{Data\+Base\+Manager}} \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a121a213fea992b34a2991c3db8805f0c}{get\+\_\+instance}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a545e7a33f7e96bf98b387a0b9b0ccfe3}{init\+User\+Database}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a5430670c29612707a682455f38f64cc3}{init\+Ticket\+Database}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a3b7807e359cb3330b997abedb5a23051}{init\+Fare\+Database}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+File \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a944f57282b7bf64a69bfc4b73ca2ca2a}{data\+Folder}} = new File("{}data"{})
+\item 
+Map$<$ String, \doxymbox{\hyperlink{interfacemain_1_1backend_1_1continuos_1_1dbm_1_1_database}{Database}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a462dc83fc5a9ba725e789360cf223a73}{databases}} = new Hash\+Map$<$$>$()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6}{Data\+Base\+Manager}} \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a886467d68527723e4c5beea5c82392fd}{\+\_\+instance}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages the databases of the program. Loads them from files, gives them out by name and writes them back when the program closes. 
+
+\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_doc-constructors}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!DataBaseManager@{DataBaseManager}}
+\index{DataBaseManager@{DataBaseManager}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{DataBaseManager()}{DataBaseManager()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6} 
+main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+Data\+Base\+Manager (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Creates the manager and loads the user, the ticket and the fare databases. 
+
+\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_doc-func-members}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_ad2911d094114ebe200b119fbdd47e4db}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!close@{close}}
+\index{close@{close}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_ad2911d094114ebe200b119fbdd47e4db} 
+void main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+close (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Closes every database, writes them into their files. \Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a121a213fea992b34a2991c3db8805f0c}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!get\_instance@{get\_instance}}
+\index{get\_instance@{get\_instance}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{get\_instance()}{get\_instance()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a121a213fea992b34a2991c3db8805f0c} 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6}{Data\+Base\+Manager}} main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+get\+\_\+instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Gets the only instance of the class in the program \begin{DoxyReturn}{Returns}
+the only instance of the class that can exist in the program 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a886563c399e9c1df7de11e8783c8e320}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!getDatabase@{getDatabase}}
+\index{getDatabase@{getDatabase}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{getDatabase()}{getDatabase()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a886563c399e9c1df7de11e8783c8e320} 
+\doxymbox{\hyperlink{interfacemain_1_1backend_1_1continuos_1_1dbm_1_1_database}{Database}} main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+get\+Database (\begin{DoxyParamCaption}\item[{String}]{database\+Name}{}\end{DoxyParamCaption})}
+
+Gets a database by its name. 
+\begin{DoxyParams}{Parameters}
+{\em database\+Name} & name of the database: user, ticket or fare \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the database, null if there is no database with that name 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_ab402b86fce2d99170e80a2bec561ca25}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!init@{init}}
+\index{init@{init}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_ab402b86fce2d99170e80a2bec561ca25} 
+void main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Initializes every database, creates the data folder if it does not exist. \Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a3b7807e359cb3330b997abedb5a23051}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!initFareDatabase@{initFareDatabase}}
+\index{initFareDatabase@{initFareDatabase}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{initFareDatabase()}{initFareDatabase()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a3b7807e359cb3330b997abedb5a23051} 
+void main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+init\+Fare\+Database (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Loads the fare database from its file. Creates an empty database if the file cannot be read. \Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a5430670c29612707a682455f38f64cc3}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!initTicketDatabase@{initTicketDatabase}}
+\index{initTicketDatabase@{initTicketDatabase}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{initTicketDatabase()}{initTicketDatabase()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a5430670c29612707a682455f38f64cc3} 
+void main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+init\+Ticket\+Database (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Loads the ticket database from its file. Creates an empty database if the file cannot be read. \Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a545e7a33f7e96bf98b387a0b9b0ccfe3}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!initUserDatabase@{initUserDatabase}}
+\index{initUserDatabase@{initUserDatabase}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{initUserDatabase()}{initUserDatabase()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a545e7a33f7e96bf98b387a0b9b0ccfe3} 
+void main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+init\+User\+Database (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Loads the user database from its file. Creates an empty database if the file cannot be read. 
+
+\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_doc-variable-members}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a886467d68527723e4c5beea5c82392fd}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!\_instance@{\_instance}}
+\index{\_instance@{\_instance}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{\_instance}{\_instance}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a886467d68527723e4c5beea5c82392fd} 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a227f64b0cc6cfd5d69cd42837f1a82e6}{Data\+Base\+Manager}} main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+\_\+instance\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a462dc83fc5a9ba725e789360cf223a73}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!databases@{databases}}
+\index{databases@{databases}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{databases}{databases}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a462dc83fc5a9ba725e789360cf223a73} 
+Map$<$String, \doxymbox{\hyperlink{interfacemain_1_1backend_1_1continuos_1_1dbm_1_1_database}{Database}}$>$ main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+databases = new Hash\+Map$<$$>$()\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a944f57282b7bf64a69bfc4b73ca2ca2a}\index{main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}!dataFolder@{dataFolder}}
+\index{dataFolder@{dataFolder}!main.backend.continuos.dbm.DataBaseManager@{main.backend.continuos.dbm.DataBaseManager}}
+\doxysubsubsection{\texorpdfstring{dataFolder}{dataFolder}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_data_base_manager_a944f57282b7bf64a69bfc4b73ca2ca2a} 
+File main.\+backend.\+continuos.\+dbm.\+Data\+Base\+Manager.\+data\+Folder = new File("{}data"{})\hspace{0.3cm}{\ttfamily [private]}}
+

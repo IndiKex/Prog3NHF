@@ -1,0 +1,302 @@
+\doxysection{main.\+gui.\+config.\+theme.\+Theme Class Reference}
+\hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{}\label{classmain_1_1gui_1_1config_1_1theme_1_1_theme}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+
+
+Inheritance diagram for main.\+gui.\+config.\+theme.\+Theme:
+% FIG 0
+
+
+Collaboration diagram for main.\+gui.\+config.\+theme.\+Theme:
+% FIG 1
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aaa14b3588e2553466670594e37d57e56}{blend}} (Color c1, Color c2, float ratio)
+\item 
+static \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{Theme}} \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aa9ae59842120ec12fcbf625722420371}{load}} (File theme\+File)  throws IOException 
+\item 
+static Image\+Icon \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a8df7ae6a5ce4c4f8f422fdfc0199dc3c}{recolor\+Icon}} (Image\+Icon original\+Icon, Color new\+Color)
+\item 
+static Image\+Icon \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_abff979c89ef250874fbce532fa3a29a8}{draw\+On\+Fix\+Canvas}} (Image\+Icon original\+Icon, int offsetX, int offsetY, int fix\+Width, int fix\+Height)
+\item 
+static Image\+Icon \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aafdafd36eaaa3f5ea58697472273c79d}{resize\+Icon}} (Image\+Icon original\+Icon, int x, int y)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a550c39ac115a7b92c397785103783954}{base\+Color}} = new Color(32, 32, 32)
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aadf97ef305a237e53b49a8a5aa390740}{gradient\+Second\+Color}} = base\+Color.\+darker()
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc}{secondary\+Color}} = new Color(230, 200, 48)
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5b0b9e1b23400c80ac434528d29aaa6b}{button\+Color}} = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc}{secondary\+Color}}
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a04a4b74bf5b131f44824112727f57479}{button\+Hover\+Color}} = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5b0b9e1b23400c80ac434528d29aaa6b}{button\+Color}}
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_adcd3b9bbb36b6168be10c21448a0dfba}{button\+Click\+Color}} = button\+Color.\+darker()
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a4488ca25d80c8dfc041c7efd7b6b855b}{text\+Color}} = Color.\+WHITE
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9a3ab36d31acd46a4e9e687ccac61ef0}{placeholder\+Text\+Color}} = Color.\+LIGHT\+\_\+\+GRAY
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a123b7de29b14f99c267412ccc3c62cb1}{warning\+Color}} = Color.\+RED
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a491d0b713c754491c96bd17b8d80c654}{calendar\+Date\+Color}} = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a4488ca25d80c8dfc041c7efd7b6b855b}{text\+Color}}
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a69f21ed0cdfc46edfde9eb2c3f3655bd}{calendar\+Greyed\+Color}} = text\+Color.\+darker()
+\item 
+Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5f03ff9d772ab38665b70e3e6c9e08e6}{calendar\+Now\+Color}} = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc}{secondary\+Color}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aa2e2c4e4bf4789f78d75e92ba197896e}{update\+Derived\+Colors}} ()
+\item 
+boolean \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a65cb4699a653d6248d65cf8333f7f892}{is\+Dark}} (Color color)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_abafd39162d6fe08e70d0a97a02378119}{set\+Theme\+Colors}} (\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{Theme}} theme, int i, Color color)
+\item 
+static String \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a40efe86d0bc46285d9284ebc5e1d215c}{preprocess\+Line}} (String line)
+\item 
+static Color \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a991f1b8298c2f2858b1e831840e04d7d}{parse\+Line}} (String line)  throws IOException 
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Holds the colors of a theme. Has static methods to recolor and resize icons. 
+
+\label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_doc-func-members}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aaa14b3588e2553466670594e37d57e56}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!blend@{blend}}
+\index{blend@{blend}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{blend()}{blend()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aaa14b3588e2553466670594e37d57e56} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+blend (\begin{DoxyParamCaption}\item[{Color}]{c1}{, }\item[{Color}]{c2}{, }\item[{float}]{ratio}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Blends two colors. 
+\begin{DoxyParams}{Parameters}
+{\em c1} & the first color \\
+\hline
+{\em c2} & the second color \\
+\hline
+{\em ratio} & how much of the second color is in the result, between 0 and 1 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the blended color 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_abff979c89ef250874fbce532fa3a29a8}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!drawOnFixCanvas@{drawOnFixCanvas}}
+\index{drawOnFixCanvas@{drawOnFixCanvas}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{drawOnFixCanvas()}{drawOnFixCanvas()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_abff979c89ef250874fbce532fa3a29a8} 
+Image\+Icon main.\+gui.\+config.\+theme.\+Theme.\+draw\+On\+Fix\+Canvas (\begin{DoxyParamCaption}\item[{Image\+Icon}]{original\+Icon}{, }\item[{int}]{offsetX}{, }\item[{int}]{offsetY}{, }\item[{int}]{fix\+Width}{, }\item[{int}]{fix\+Height}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Draws an icon on a transparent canvas of a fixed size. 
+\begin{DoxyParams}{Parameters}
+{\em original\+Icon} & the icon to draw \\
+\hline
+{\em offsetX} & horizontal position of the icon on the canvas \\
+\hline
+{\em offsetY} & vertical position of the icon on the canvas \\
+\hline
+{\em fix\+Width} & width of the canvas \\
+\hline
+{\em fix\+Height} & height of the canvas \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the icon of the canvas 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a65cb4699a653d6248d65cf8333f7f892}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!isDark@{isDark}}
+\index{isDark@{isDark}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{isDark()}{isDark()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a65cb4699a653d6248d65cf8333f7f892} 
+boolean main.\+gui.\+config.\+theme.\+Theme.\+is\+Dark (\begin{DoxyParamCaption}\item[{Color}]{color}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Checks if a color is almost black. 
+\begin{DoxyParams}{Parameters}
+{\em color} & the color to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the color is dark 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aa9ae59842120ec12fcbf625722420371}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!load@{load}}
+\index{load@{load}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aa9ae59842120ec12fcbf625722420371} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{Theme}} main.\+gui.\+config.\+theme.\+Theme.\+load (\begin{DoxyParamCaption}\item[{File}]{theme\+File}{}\end{DoxyParamCaption}) throws IOException\hspace{0.3cm}{\ttfamily [static]}}
+
+Loads a theme from a file. Every line holds a color as three comma separated values, the part of a line after a \# is a comment. The colors are in order: base, secondary, text, placeholder text and warning. 
+\begin{DoxyParams}{Parameters}
+{\em theme\+File} & the file to load from \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the loaded theme 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a991f1b8298c2f2858b1e831840e04d7d}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!parseLine@{parseLine}}
+\index{parseLine@{parseLine}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{parseLine()}{parseLine()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a991f1b8298c2f2858b1e831840e04d7d} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+parse\+Line (\begin{DoxyParamCaption}\item[{String}]{line}{}\end{DoxyParamCaption}) throws IOException\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Parses a color from a line of a theme file. 
+\begin{DoxyParams}{Parameters}
+{\em line} & three comma separated color values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the parsed color 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a40efe86d0bc46285d9284ebc5e1d215c}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!preprocessLine@{preprocessLine}}
+\index{preprocessLine@{preprocessLine}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{preprocessLine()}{preprocessLine()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a40efe86d0bc46285d9284ebc5e1d215c} 
+String main.\+gui.\+config.\+theme.\+Theme.\+preprocess\+Line (\begin{DoxyParamCaption}\item[{String}]{line}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Removes the comment from a line of a theme file. 
+\begin{DoxyParams}{Parameters}
+{\em line} & the line to process \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the line without the part after the \# 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a8df7ae6a5ce4c4f8f422fdfc0199dc3c}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!recolorIcon@{recolorIcon}}
+\index{recolorIcon@{recolorIcon}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{recolorIcon()}{recolorIcon()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a8df7ae6a5ce4c4f8f422fdfc0199dc3c} 
+Image\+Icon main.\+gui.\+config.\+theme.\+Theme.\+recolor\+Icon (\begin{DoxyParamCaption}\item[{Image\+Icon}]{original\+Icon}{, }\item[{Color}]{new\+Color}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Recolors an icon. The black pixels of the icon get the new color, every other pixel becomes transparent. 
+\begin{DoxyParams}{Parameters}
+{\em original\+Icon} & the icon to recolor \\
+\hline
+{\em new\+Color} & the new color of the icon \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the recolored icon 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aafdafd36eaaa3f5ea58697472273c79d}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!resizeIcon@{resizeIcon}}
+\index{resizeIcon@{resizeIcon}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{resizeIcon()}{resizeIcon()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aafdafd36eaaa3f5ea58697472273c79d} 
+Image\+Icon main.\+gui.\+config.\+theme.\+Theme.\+resize\+Icon (\begin{DoxyParamCaption}\item[{Image\+Icon}]{original\+Icon}{, }\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Resizes an icon. 
+\begin{DoxyParams}{Parameters}
+{\em original\+Icon} & the icon to resize \\
+\hline
+{\em x} & the new width \\
+\hline
+{\em y} & the new height \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the resized icon 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_abafd39162d6fe08e70d0a97a02378119}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!setThemeColors@{setThemeColors}}
+\index{setThemeColors@{setThemeColors}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{setThemeColors()}{setThemeColors()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_abafd39162d6fe08e70d0a97a02378119} 
+void main.\+gui.\+config.\+theme.\+Theme.\+set\+Theme\+Colors (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{Theme}}}]{theme}{, }\item[{int}]{i}{, }\item[{Color}]{color}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Sets a color of a theme by the position of the color in the theme file. 
+\begin{DoxyParams}{Parameters}
+{\em theme} & the theme to change \\
+\hline
+{\em i} & position of the color in the file \\
+\hline
+{\em color} & the new color \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aa2e2c4e4bf4789f78d75e92ba197896e}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!updateDerivedColors@{updateDerivedColors}}
+\index{updateDerivedColors@{updateDerivedColors}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{updateDerivedColors()}{updateDerivedColors()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aa2e2c4e4bf4789f78d75e92ba197896e} 
+void main.\+gui.\+config.\+theme.\+Theme.\+update\+Derived\+Colors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Updates the colors that are derived from the colors that were loaded. 
+
+\label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a550c39ac115a7b92c397785103783954}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!baseColor@{baseColor}}
+\index{baseColor@{baseColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{baseColor}{baseColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a550c39ac115a7b92c397785103783954} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+base\+Color = new Color(32, 32, 32)}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_adcd3b9bbb36b6168be10c21448a0dfba}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!buttonClickColor@{buttonClickColor}}
+\index{buttonClickColor@{buttonClickColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{buttonClickColor}{buttonClickColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_adcd3b9bbb36b6168be10c21448a0dfba} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+button\+Click\+Color = button\+Color.\+darker()}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5b0b9e1b23400c80ac434528d29aaa6b}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!buttonColor@{buttonColor}}
+\index{buttonColor@{buttonColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{buttonColor}{buttonColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5b0b9e1b23400c80ac434528d29aaa6b} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+button\+Color = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc}{secondary\+Color}}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a04a4b74bf5b131f44824112727f57479}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!buttonHoverColor@{buttonHoverColor}}
+\index{buttonHoverColor@{buttonHoverColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{buttonHoverColor}{buttonHoverColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a04a4b74bf5b131f44824112727f57479} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+button\+Hover\+Color = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5b0b9e1b23400c80ac434528d29aaa6b}{button\+Color}}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a491d0b713c754491c96bd17b8d80c654}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!calendarDateColor@{calendarDateColor}}
+\index{calendarDateColor@{calendarDateColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{calendarDateColor}{calendarDateColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a491d0b713c754491c96bd17b8d80c654} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+calendar\+Date\+Color = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a4488ca25d80c8dfc041c7efd7b6b855b}{text\+Color}}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a69f21ed0cdfc46edfde9eb2c3f3655bd}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!calendarGreyedColor@{calendarGreyedColor}}
+\index{calendarGreyedColor@{calendarGreyedColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{calendarGreyedColor}{calendarGreyedColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a69f21ed0cdfc46edfde9eb2c3f3655bd} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+calendar\+Greyed\+Color = text\+Color.\+darker()}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5f03ff9d772ab38665b70e3e6c9e08e6}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!calendarNowColor@{calendarNowColor}}
+\index{calendarNowColor@{calendarNowColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{calendarNowColor}{calendarNowColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a5f03ff9d772ab38665b70e3e6c9e08e6} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+calendar\+Now\+Color = \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc}{secondary\+Color}}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aadf97ef305a237e53b49a8a5aa390740}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!gradientSecondColor@{gradientSecondColor}}
+\index{gradientSecondColor@{gradientSecondColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{gradientSecondColor}{gradientSecondColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_aadf97ef305a237e53b49a8a5aa390740} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+gradient\+Second\+Color = base\+Color.\+darker()}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9a3ab36d31acd46a4e9e687ccac61ef0}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!placeholderTextColor@{placeholderTextColor}}
+\index{placeholderTextColor@{placeholderTextColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{placeholderTextColor}{placeholderTextColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9a3ab36d31acd46a4e9e687ccac61ef0} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+placeholder\+Text\+Color = Color.\+LIGHT\+\_\+\+GRAY}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!secondaryColor@{secondaryColor}}
+\index{secondaryColor@{secondaryColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{secondaryColor}{secondaryColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a9f4bef09f718888ed4b97df60364d4bc} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+secondary\+Color = new Color(230, 200, 48)}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a4488ca25d80c8dfc041c7efd7b6b855b}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!textColor@{textColor}}
+\index{textColor@{textColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{textColor}{textColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a4488ca25d80c8dfc041c7efd7b6b855b} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+text\+Color = Color.\+WHITE}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a123b7de29b14f99c267412ccc3c62cb1}\index{main.gui.config.theme.Theme@{main.gui.config.theme.Theme}!warningColor@{warningColor}}
+\index{warningColor@{warningColor}!main.gui.config.theme.Theme@{main.gui.config.theme.Theme}}
+\doxysubsubsection{\texorpdfstring{warningColor}{warningColor}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1theme_1_1_theme_a123b7de29b14f99c267412ccc3c62cb1} 
+Color main.\+gui.\+config.\+theme.\+Theme.\+warning\+Color = Color.\+RED}
+

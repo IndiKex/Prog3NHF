@@ -1,0 +1,75 @@
+\doxysection{main.\+backend.\+Backend Interface Reference}
+\hypertarget{interfacemain_1_1backend_1_1_backend}{}\label{interfacemain_1_1backend_1_1_backend}\index{main.backend.Backend@{main.backend.Backend}}
+
+
+Inheritance diagram for main.\+backend.\+Backend:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=241pt]{interfacemain_1_1backend_1_1_backend__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for main.\+backend.\+Backend:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{interfacemain_1_1backend_1_1_backend__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{interfacemain_1_1backend_1_1_backend_a3898b68a5c42bed39aa8fff44cd164de}{init}} ()
+\item 
+void \doxymbox{\hyperlink{interfacemain_1_1backend_1_1_backend_acf07f01efba8c1d4e6598d82b0c468ac}{close}} ()
+\item 
+\doxymbox{\hyperlink{interfacemain_1_1comm_1_1asnwer_1_1_answer}{Answer}} \doxymbox{\hyperlink{interfacemain_1_1backend_1_1_backend_aa8bbe48680aa73f310a0072d81ce0a57}{post\+Request}} (\doxymbox{\hyperlink{interfacemain_1_1comm_1_1request_1_1_request}{Request}} request)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface the backend provides for the outside 
+
+\label{interfacemain_1_1backend_1_1_backend_doc-func-members}
+\Hypertarget{interfacemain_1_1backend_1_1_backend_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{interfacemain_1_1backend_1_1_backend_acf07f01efba8c1d4e6598d82b0c468ac}\index{main.backend.Backend@{main.backend.Backend}!close@{close}}
+\index{close@{close}!main.backend.Backend@{main.backend.Backend}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily \label{interfacemain_1_1backend_1_1_backend_acf07f01efba8c1d4e6598d82b0c468ac} 
+void main.\+backend.\+Backend.\+close (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Closes the backend, destroys objects. 
+
+Implemented in \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1_continous_backend_a12359d8cbc10aa9bb271549e972e537f}{main.\+backend.\+continuos.\+Continous\+Backend}}.
+
+\Hypertarget{interfacemain_1_1backend_1_1_backend_a3898b68a5c42bed39aa8fff44cd164de}\index{main.backend.Backend@{main.backend.Backend}!init@{init}}
+\index{init@{init}!main.backend.Backend@{main.backend.Backend}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{interfacemain_1_1backend_1_1_backend_a3898b68a5c42bed39aa8fff44cd164de} 
+void main.\+backend.\+Backend.\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Initializes the backend, loads objects. 
+
+Implemented in \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1_continous_backend_a3c9540c409f96d3826caccd167f1fb05}{main.\+backend.\+continuos.\+Continous\+Backend}}.
+
+\Hypertarget{interfacemain_1_1backend_1_1_backend_aa8bbe48680aa73f310a0072d81ce0a57}\index{main.backend.Backend@{main.backend.Backend}!postRequest@{postRequest}}
+\index{postRequest@{postRequest}!main.backend.Backend@{main.backend.Backend}}
+\doxysubsubsection{\texorpdfstring{postRequest()}{postRequest()}}
+{\footnotesize\ttfamily \label{interfacemain_1_1backend_1_1_backend_aa8bbe48680aa73f310a0072d81ce0a57} 
+\doxymbox{\hyperlink{interfacemain_1_1comm_1_1asnwer_1_1_answer}{Answer}} main.\+backend.\+Backend.\+post\+Request (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{interfacemain_1_1comm_1_1request_1_1_request}{Request}}}]{request}{}\end{DoxyParamCaption})}
+
+Executes the request and sends an answer back. 
+\begin{DoxyParams}{Parameters}
+{\em request} & request the backend should execute \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+an answer for the requester 
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1_continous_backend_ade8ccc2c2b648265ee818d581831918f}{main.\+backend.\+continuos.\+Continous\+Backend}}.
+

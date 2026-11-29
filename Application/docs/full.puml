@@ -1,0 +1,1631 @@
+@startuml MAVEnd
+' ============================================================
+'  Class diagram of the MAVEnd application
+'  - simple getters / setters are left out
+'  - javax.swing / java.* base types are shown as <<external>>
+'  - "asnwer" is the (misspelled) real package name of the code
+' ============================================================
+set separator none
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam classFontSize 12
+skinparam class {
+  BackgroundColor<<external>> #EEEEEE
+  BorderColor<<external>> #999999
+  FontColor<<external>> #555555
+}
+hide empty members
+
+' ------------------------------------------------------------
+'  External types
+' ------------------------------------------------------------
+package "java / javax (external)" {
+  interface Serializable <<external>>
+  interface Runnable <<external>>
+  class Exception <<external>>
+  class JFrame <<external>>
+  class JPanel <<external>>
+  class JButton <<external>>
+  class JLabel <<external>>
+  class JTextField <<external>>
+  class "JComboBox<E>" as JComboBox <<external>>
+  class JScrollPane <<external>>
+  class JPopupMenu <<external>>
+  class JMenu <<external>>
+  class JMenuItem <<external>>
+  class AbstractAction <<external>>
+  class AbstractTableModel <<external>>
+  interface TableCellRenderer <<external>>
+  interface DocumentListener <<external>>
+}
+
+' ============================================================
+'  main
+' ============================================================
+package main {
+  class MAVApplication {
+    + {static} main(args : String[])
+  }
+
+  class Program {
+    ~ gui : GUI
+    ~ backend : Backend
+    + runProgram()
+    - initialize()
+    - run()
+    - close()
+  }
+}
+
+' ============================================================
+'  main.backend
+' ============================================================
+package main.backend {
+  interface Backend {
+    + init()
+    + close()
+    + postRequest(request : Request) : Answer
+  }
+}
+
+package main.backend.continuos {
+  class ContinousBackend {
+    - {static} _instance : ContinousBackend
+    - requestHandler : RequestHandler
+    - dbm : DataBaseManager
+    - mapModel : MapModel
+    - viewData : ViewData
+    - ContinousBackend()
+    + {static} get_instance() : ContinousBackend
+    + init()
+    + close()
+    + postRequest(request : Request) : Answer
+  }
+
+  class RequestHandler {
+    + handleRequest(request : MapStopDataRequest) : MapStopDataAnswer
+    + handleRequest(request : MapBorderPointsRequest) : MapBorderPointsAnswer
+    + handleRequest(request : StopNameRequest) : StopNameAnswer
+    + handleRequest(request : TicketAddFareRequest) : TicketAddFareAnswer
+    + handleRequest(request : TicketAddTicketRequest) : TicketAddTicketAnswer
+    + handleRequest(request : TicketValidListRequest) : TicketValidListAnswer
+    + handleRequest(request : TicketInvalidListRequest) : TicketInvalidListAnswer
+    + handleRequest(request : TicketListRequest) : TicketListAnswer
+    + handleRequest(request : UserDeleteRequest) : UserDeleteAnswer
+    + handleRequest(request : UserChangePasswordRequest) : UserChangePasswordAnswer
+    + handleRequest(request : UserAuthRequest) : UserAuthAnswer
+    + handleRequest(request : UserDataRequest) : UserDataAnswer
+    + handleRequest(request : UserRegistRequest) : UserRegistAnswer
+  }
+}
+
+package main.backend.continuos.dbm {
+  interface Database {
+    + init()
+    + close()
+    + addRecord(record : List<String>)
+    + getRecord(key : String) : List<String>
+    + changeRecord(key : String, newRecord : List<String>)
+    + deleteRecord(key : String)
+    + getFieldID(fieldName : String) : int
+  }
+  class "Database.KeyExistsException" as KeyExistsException
+  class "Database.KeyNotExistsException" as KeyNotExistsException
+
+  class AbstractDatabase {
+    - data : List<List<String>>
+    - cache : Map<String, Integer>
+    # fieldNames : List<String>
+    # keyField : int
+    # dataFile : File
+    + AbstractDatabase(fieldNames : List<String>, keyField : int, dataFile : File)
+    + init()
+    + close()
+    + addRecord(record : List<String>)
+    + getRecord(key : String) : List<String>
+    + changeRecord(key : String, newRecord : List<String>)
+    + deleteRecord(key : String)
+    + getFieldID(fieldName : String) : int
+  }
+
+  class FareDatabase {
+    + FareDatabase(dataFile : File)
+  }
+  class TicketDatabase {
+    - fieldNames : List<String>
+    - keyField : int
+    + TicketDatabase(dataFile : File)
+  }
+  class UserDatabase {
+    - fieldNames : List<String>
+    - keyField : int
+    + UserDatabase(dataFile : File)
+  }
+
+  class DataBaseManager {
+    - {static} _instance : DataBaseManager
+    - dataFolder : File
+    - databases : Map<String, Database>
+    + DataBaseManager()
+    + {static} get_instance() : DataBaseManager
+    - initUserDatabase()
+    - initTicketDatabase()
+    - initFareDatabase()
+    + getDatabase(databaseName : String) : Database
+    + init()
+    + close()
+  }
+
+  class GeoJsonReader {
+    - sourceFile : File
+    + GeoJsonReader(sourceFile : File)
+    + readPoints() : List<Point>
+  }
+}
+
+package main.backend.maps.data {
+  class BorderData {
+    - points : List<Point>
+    - bounds : Rectangle
+    - BorderData()
+    + {static} load(file : File) : BorderData
+    + optimizePoints(boundingBox : Rectangle) : List<Point>
+    + calculateBounds()
+    - contains(rect : Rectangle, point : Point) : boolean
+    - intersects(rect1 : Rectangle, rect2 : Rectangle) : boolean
+    - intersectsX(rect1 : Rectangle, rect2 : Rectangle) : boolean
+    - intersectsY(rect1 : Rectangle, rect2 : Rectangle) : boolean
+  }
+}
+
+package main.backend.maps.loader {
+  class MapLoader {
+    + {static} loadMap(dataFolder : File) : MapModel
+    - {static} parseBoolean(s : String) : boolean
+    - {static} loadServices(dataFolder : File) : Map<String, Service>
+    - {static} loadStopTimes(dataFolder : File, stopMap : Map<String, Stop>, tripMap : Map<String, Trip>)
+    - {static} loadStops(dataFolder : File, stops : List<Stop>) : Map<String, Stop>
+    - {static} loadTrips(dataFolder : File, trips : List<Trip>, trainRoutes : Map<String, TrainRoute>, serviceMap : Map<String, Service>) : Map<String, Trip>
+    - {static} loadTrainRoutes(dataFolder : File, trainRoutes : List<TrainRoute>) : Map<String, TrainRoute>
+    - {static} parseColor(colorHex : String) : Color
+  }
+  class ViewDataLoader {
+    + {static} loadViewData(dataFolder : File) : ViewData
+  }
+}
+
+package main.backend.maps.model {
+  class Coord {
+    - latitude : float
+    - longitude : float
+    + Coord(longitude : float, latitude : float)
+    + toString() : String
+  }
+
+  class MapModel {
+    - stations : List<Stop>
+    - lines : List<Trip>
+    - trainRoutes : List<TrainRoute>
+    + MapModel(stations : List<Stop>, lines : List<Trip>, trainRoutes : List<TrainRoute>)
+    + getStopFromName(stopName : String) : Stop
+  }
+
+  class Service {
+    - monday : boolean
+    - tuesday : boolean
+    - wednesday : boolean
+    - thursday : boolean
+    - friday : boolean
+    - saturday : boolean
+    - sunday : boolean
+    - startDate : LocalDate
+    - endDate : LocalDate
+    + Service(monday, tuesday, wednesday, thursday, friday, saturday, sunday : boolean, startDate : LocalDate, endDate : LocalDate)
+    + isDayOfWeek(dayOfWeek : DayOfWeek) : boolean
+  }
+
+  class Stop {
+    - name : String
+    - coord : Coord
+    - stopTimes : List<StopTime>
+    + Stop(name : String, coord : Coord, stopTimes : List<StopTime>)
+    + toString() : String
+  }
+
+  class StopTime {
+    - stop : Stop
+    - trip : Trip
+    - arrivalTime : int
+    - departureTime : int
+    - sequenceId : int
+    + StopTime(stop : Stop, trip : Trip, arrivalTime : int, departureTime : int, sequenceID : int)
+    + {static} parseTime(s : String) : int
+    + calculateArrivalTime(baseDay : LocalDate) : LocalDateTime
+    + calculateDepartureTime(baseDay : LocalDate) : LocalDateTime
+  }
+
+  class TrainRoute {
+    - name : String
+    - type : int
+    - color : Color
+    - trips : List<Trip>
+    + TrainRoute(name : String, type : int, color : Color, trips : List<Trip>)
+  }
+
+  class Trip {
+    - name : String
+    - service : Service
+    - trainRoute : TrainRoute
+    - stopTimes : List<StopTime>
+    + Trip(name : String, service : Service, trainRoute : TrainRoute, stopTimes : List<StopTime>)
+  }
+}
+
+package main.backend.maps.search {
+  class RouteCalculator {
+    + {static} calculateRoute(mapModel : MapModel, firstStop : Stop, lastStop : Stop, startTime : LocalDateTime) : List<SearchRoute>
+    - {static} orderSearchRoutesByDeparture(searchRoutes : List<SearchRoute>)
+  }
+  class SearchRoute {
+    - startDate : LocalDate
+    - stops : List<Stop>
+    - searchTrips : List<SearchTrip>
+    + SearchRoute(startDate : LocalDate, stops : List<Stop>, searchTrips : List<SearchTrip>)
+    + calculatePrice() : int
+    + getFirstStop() : Stop
+    + getLastStop() : Stop
+    + getFirstTime() : LocalDateTime
+    + getLastTime() : LocalDateTime
+  }
+  class SearchTrip {
+    - trip : Trip
+    - firstStopID : int
+    - lastStopID : int
+    + SearchTrip(trip : Trip, firstStop : int, lastStop : int)
+  }
+}
+
+package main.backend.maps.view {
+  class MapView {
+    - mapModel : MapModel
+    - viewData : ViewData
+    + MapView(mapModel : MapModel, viewData : ViewData)
+  }
+  class ViewData {
+    + borderDatas : List<BorderData>
+    + ViewData(borderDatas : List<BorderData>)
+  }
+}
+
+' ============================================================
+'  main.comm
+' ============================================================
+package main.comm.request {
+  interface Request {
+    + accept(handler : RequestHandler) : Answer
+  }
+  abstract class MapPointsRequest {
+    + boundingBox : Rectangle
+    + MapPointsRequest(boundingBox : Rectangle)
+  }
+  class MapBorderPointsRequest {
+    + MapBorderPointsRequest(boundingBox : Rectangle)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class MapStopDataRequest {
+    + MapStopDataRequest(boundingBox : Rectangle)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class StopNameRequest {
+    + accept(handler : RequestHandler) : Answer
+  }
+  class TicketAddFareRequest {
+    + username : String
+    + fareData : FareData
+    + TicketAddFareRequest(username : String, fareData : FareData)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class TicketAddTicketRequest {
+    + username : String
+    + ticketData : TicketData
+    + TicketAddTicketRequest(username : String, ticketData : TicketData)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class TicketInvalidListRequest {
+    + username : String
+    + TicketInvalidListRequest(username : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class TicketValidListRequest {
+    + username : String
+    + TicketValidListRequest(username : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class TicketListRequest {
+    + startStopName : String
+    + destStopName : String
+    + startTime : LocalDateTime
+    + peopleNum : int
+    + TicketListRequest(startStopName : String, destStopName : String, startTime : LocalDateTime, peopleNum : int)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class UserAuthRequest {
+    + username : String
+    + password : String
+    + UserAuthRequest(username : String, password : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class UserChangePasswordRequest {
+    + username : String
+    + password : String
+    + UserChangePasswordRequest(username : String, password : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class UserDataRequest {
+    + username : String
+    + UserDataRequest(username : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class UserDeleteRequest {
+    + username : String
+    + UserDeleteRequest(username : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+  class UserRegistRequest {
+    + username : String
+    + password : String
+    + dateOfBirth : String
+    + IDNumber : String
+    + address : String
+    + UserRegistRequest(username, password, dateOfBirth, IDNumber, address : String)
+    + accept(handler : RequestHandler) : Answer
+  }
+}
+
+package main.comm.asnwer {
+  interface Answer
+  abstract class MapPointsAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + points : List<List<Point>>
+    + MapPointsAnswer(recieved : boolean, successful : boolean, points : List<List<Point>>)
+  }
+  class MapBorderPointsAnswer {
+    + MapBorderPointsAnswer(recieved : boolean, successful : boolean, points : List<List<Point>>)
+  }
+  class MapStopDataAnswer {
+    + names : List<String>
+    + MapStopDataAnswer(recieved : boolean, successful : boolean, points : List<Point>, names : List<String>)
+  }
+  class StopNameAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + stopNames : List<String>
+    + StopNameAnswer(recieved : boolean, successful : boolean, stopNames : List<String>)
+  }
+  class TicketAddFareAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + TicketAddFareAnswer(recieved : boolean, successful : boolean)
+  }
+  class TicketAddTicketAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + TicketAddTicketAnswer(recieved : boolean, successful : boolean)
+  }
+  class TicketInvalidListAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + ticketDatas : List<TicketData>
+    + fareDatas : List<FareData>
+    + TicketInvalidListAnswer(recieved : boolean, successful : boolean, ticketDatas : List<TicketData>, fareDatas : List<FareData>)
+  }
+  class TicketValidListAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + ticketDatas : List<TicketData>
+    + fareDatas : List<FareData>
+    + TicketValidListAnswer(recieved : boolean, successful : boolean, ticketDatas : List<TicketData>, fareDatas : List<FareData>)
+  }
+  class TicketListAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + data : List<TicketData>
+    + TicketListAnswer(recieved : boolean, successful : boolean, data : List<TicketData>)
+  }
+  class UserAuthAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + username : String
+    + UserAuthAnswer(recieved : boolean, successful : boolean, username : String)
+  }
+  class UserChangePasswordAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + UserChangePasswordAnswer(recieved : boolean, successful : boolean)
+  }
+  class UserDataAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + username : String
+    + dateOfBirth : String
+    + IDNumber : String
+    + address : String
+    + UserDataAnswer(recieved : boolean, successful : boolean, username : String, dateOfBirth : String, IDNumber : String, address : String)
+  }
+  class UserDeleteAnswer {
+    + recieved : boolean
+    + successful : boolean
+    + UserDeleteAnswer(recieved : boolean, successful : boolean)
+  }
+  class UserRegistAnswer {
+    + successful : boolean
+    + recieved : boolean
+    + username : String
+    + UserRegistAnswer(recieved : boolean, successful : boolean, username : String)
+  }
+}
+
+package main.comm.products {
+  interface ProductData {
+    + getData() : List<String>
+  }
+  class FareData {
+    - area : String
+    - validityDate : LocalDate
+    - validityLength : String
+    - price : int
+    + FareData(area : String, validityDate : LocalDate, validityLength : String, price : int)
+    + getData() : List<String>
+  }
+  class TicketData {
+    - ticketID : String
+    - departureStopName : String
+    - arrivalStopName : String
+    - departureTime : LocalDateTime
+    - arrivalTime : LocalDateTime
+    - price : int
+    + TicketData(ticketID : String, departureStopName : String, arrivalStopName : String, departureTime : LocalDateTime, arrivalTime : LocalDateTime, price : int)
+    + getData() : List<String>
+  }
+}
+
+' ============================================================
+'  main.io / main.util
+' ============================================================
+package main.io.csvparser {
+  interface Container {
+    + addRow(data : List<String>)
+    + addFields(fields : List<String>)
+  }
+  class CSVParser {
+    + {static} parse(sourceFile : File, tableContainer : Container)
+    + {static} parseLine(sourceFile : File, lineID : int) : List<String>
+    + {static} getFieldNames(sourceFile : File) : List<String>
+    - {static} parseFieldLine(fieldLine : String, tableContainer : Container)
+    - {static} parseDataLine(dataLine : String, lineIdx : int, rowLength : int, tableContainer : Container)
+  }
+}
+
+package main.util {
+  class FareCalculator {
+    + {static} calculate(validityStart : LocalDate, validityLength : FareValidityLength) : LocalDate
+    + {static} priceCalculator(validityLength : FareValidityLength) : int
+  }
+  enum "FareCalculator.FareValidityLength" as FareValidityLength {
+    TWOWEEKS
+    ONEMONTH
+    ONEYEAR
+  }
+  class StopNameSearch {
+    - {static} countMatchingLetters(base : String, compare : String) : int
+    + {static} search(currentName : String, stopNames : List<String>) : List<String>
+  }
+}
+
+' ============================================================
+'  main.gui
+' ============================================================
+package main.gui {
+  interface GUI {
+    + initialize(backend : Backend, onExitFunction : Runnable)
+    + start()
+    + close()
+  }
+  class Window {
+    - {static} _instance : Window
+    - {static} config : Config
+    - currentMainPanelID : MainPanels
+    - sideBarPanel : SideBarPanel
+    - mainPanelContainerHolder : JPanel
+    - mainPanelContainer : MainPanelContainer
+    - mainFrame : JFrame
+    + {static} get_instance() : Window
+    + {static} getConfig() : Config
+    + initialize(backend : Backend, onExitFunction : Runnable)
+    + start()
+    + close()
+    + updateMainPanels()
+    + refreshColors()
+    + refreshLanguage()
+    - addFunctionToClose(onExitFunction : Runnable)
+    - initializePanels()
+    - initializeSideBarPanel()
+    - initializeMainPanels()
+  }
+  class RequestSender {
+    + {static} backend : Backend
+    + {static} username : String
+    + {static} sendRequest(request : Request) : Answer
+  }
+}
+
+package main.gui.enums {
+  enum MainPanels {
+    MAP
+    TICKET
+    MENU
+  }
+}
+
+package main.gui.config {
+  class Config {
+    + {static} dataFolder : File
+    + {static} configFolder : File
+    + {static} configFile : File
+    + theme : Theme
+    + language : Language
+    + Config()
+  }
+}
+
+package main.gui.config.lang {
+  class Language {
+    + data : Map<String, String>
+    + {static} load(languageFile : File) : Language
+    + {static} parseDataLine(line : String) : String[]
+    - {static} contains(s : String, c : char) : boolean
+    + get(dataID : String) : String
+    + get(month : Month) : String
+    + get(dayOfWeek : DayOfWeek) : String
+  }
+}
+
+package main.gui.config.theme {
+  class Theme {
+    + baseColor : Color
+    + gradientSecondColor : Color
+    + secondaryColor : Color
+    + buttonColor : Color
+    + buttonHoverColor : Color
+    + buttonClickColor : Color
+    + textColor : Color
+    + placeholderTextColor : Color
+    + warningColor : Color
+    + calendarDateColor : Color
+    + calendarGreyedColor : Color
+    + calendarNowColor : Color
+    + {static} load(themeFile : File) : Theme
+    + {static} blend(c1 : Color, c2 : Color, ratio : float) : Color
+    + {static} recolorIcon(originalIcon : ImageIcon, newColor : Color) : ImageIcon
+    + {static} drawOnFixCanvas(originalIcon : ImageIcon, offsetX : int, offsetY : int, fixWidth : int, fixHeight : int) : ImageIcon
+    + {static} resizeIcon(originalIcon : ImageIcon, x : int, y : int) : ImageIcon
+    - updateDerivedColors()
+    - isDark(color : Color) : boolean
+    - {static} setThemeColors(theme : Theme, i : int, color : Color)
+    - {static} preprocessLine(line : String) : String
+    - {static} parseLine(line : String) : Color
+  }
+}
+
+' ------------------------------------------------------------
+'  main.gui.panels.util
+' ------------------------------------------------------------
+package main.gui.panels.util {
+  interface Refreshable {
+    + refreshColors()
+    + refreshLanguage()
+  }
+
+  class InvisibleJPanel {
+    + InvisibleJPanel()
+  }
+  class VisibleJPanel {
+    - theme : Theme
+    + VisibleJPanel()
+    + refreshColors()
+    # paintComponent(g : Graphics)
+    + refreshLanguage()
+  }
+  class TempMainPanel {
+    + text : String
+    - label : JLabel
+    + TempMainPanel(text : String)
+    + refreshColors()
+  }
+
+  class TextButton {
+    + TextButton()
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class DateChoiceButton {
+    - date : LocalDate
+    + DateChoiceButton()
+    + getDate() : LocalDate
+  }
+  class VisibleJLabel {
+    + VisibleJLabel(text : String)
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class WrongLabel {
+    + WrongLabel(text : String)
+  }
+  class TextField {
+    - placeholder : String
+    - usesPlaceholder : boolean
+    ~ changingColor : boolean
+    + TextField(n : int)
+    + isChangingColor() : boolean
+    + getText() : String
+    + setText(s : String)
+    + setPlaceholderText(placeholder : String)
+    + refreshColors()
+    + refreshLanguage()
+    - updateForegroundColors()
+    - updateForeground()
+    - addListener()
+  }
+  class TimeField {
+    - time : LocalTime
+    + TimeField()
+    + getTime() : LocalTime
+  }
+  class "VisibleJComboBox<E>" as VisibleJComboBox {
+    - background : Color
+    - foreground : Color
+    - arrowBackground : Color
+    - arrowColor : Color
+    - scrollThumb : Color
+    - scrollTrack : Color
+    + VisibleJComboBox(objList : E[])
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class VisibleJScrollPane {
+    + VisibleJScrollPane(panel : JPanel)
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class SearchPopup {
+    + SearchPopup()
+    + add(item : JMenuItem) : JMenuItem
+    + refreshColors()
+    + refreshLanguage()
+  }
+
+  class "SidePanelContainer<E extends Enum<E>>" as SidePanelContainer {
+    - panels : List<JPanel>
+    + SidePanelContainer(panels : List<JPanel>, panelEnumIDs : List<E>)
+    + switchPanel(enumID : E)
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class "SwitchConfigPanel<E extends Enum<E>>" as SwitchConfigPanel {
+    - enumValue : E
+    - panelSize : Dimension
+    - buttonPanel : JPanel
+    - buttons : List<SwitchConfigButton>
+    - onChooseFunction : Runnable
+    - buttonTexts : List<String>
+    - iconFiles : List<File>
+    - buttonEnumValues : List<E>
+    + SwitchConfigPanel(initEnumValue : E, onChooseFunction : Runnable, buttonTexts : List<String>, iconFiles : List<File>, buttonEnumValues : List<E>)
+    + setEnumValue(sideMenu : E)
+    + getEnumValue() : E
+    + setButtonTexts(buttonTexts : List<String>)
+    + refreshColors()
+    + refreshLanguage()
+    - initializeButtons()
+    - addButtons(buttonPanelSize : Dimension, buttonSize : Dimension, buttonTexts : List<String>, iconFiles : List<File>, onClickFunctions : List<Runnable>)
+    - updateButtons()
+  }
+  class SwitchConfigButton {
+    - chosen : boolean
+    - baseIcon : ImageIcon
+    - chosenIcon : ImageIcon
+    - buttonSize : Dimension
+    - iconFile : File
+    + SwitchConfigButton(text : String, iconFile : File, onClickFunction : Runnable, buttonSize : Dimension)
+    + setChosen(chosen : boolean)
+    + updateChosen()
+    + refreshColors()
+    + refreshLanguage()
+    - addClickFunction(onClickFunction : Runnable)
+    - addHoverListener()
+  }
+
+  class ProductListPanel {
+    - dataPanels : List<ProductDataPanel>
+    - dataHolderPanel : JPanel
+    - scrollPane : JScrollPane
+    # emptyListText : VisibleJLabel
+    - emptyListTextPanel : JPanel
+    + ProductListPanel()
+    # clearPanel()
+    # addToDataHolderPanel(panel : JPanel)
+    # addProductDataPanel(dataPanel : ProductDataPanel)
+    # addProductDataPanel(holderPanel : JPanel, dataPanel : ProductDataPanel)
+    # addEmptyListText()
+    - initPanels()
+    + refreshColors()
+  }
+
+  class CalendarPanel {
+    - lowerPanel : JPanel
+    - currentDate : LocalDate
+    - yearLabel : TextField
+    - monthLabel : VisibleJLabel
+    - calendarDateListener : CalendarDateListener
+    + CalendarPanel(currentDate : LocalDate, calendarDateListener : CalendarDateListener)
+    + CalendarPanel(calendarDateListener : CalendarDateListener)
+    - initTable()
+    - calculateMonthDates() : List<LocalDate>
+    - initPanels()
+    - adjustYearLabel()
+    - updateLabels()
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class "CalendarPanel.MonthTableModel" as MonthTableModel {
+    - dates : List<LocalDate>
+    - columnNames : List<String>
+    + MonthTableModel(dates : List<LocalDate>)
+    + getDateAt(rowIndex : int, colIndex : int) : LocalDate
+    + getRowCount() : int
+    + getColumnCount() : int
+    + getValueAt(rowIndex : int, columnIndex : int) : Object
+    + getColumnName(col : int) : String
+    + getColumnClass(columnIndex : int) : Class
+  }
+  class "CalendarPanel.DayTableCellRenderer" as DayTableCellRenderer {
+    - renderer : TableCellRenderer
+    + DayTableCellRenderer(defRenderer : TableCellRenderer)
+    + getTableCellRendererComponent(table : JTable, value : Object, isSelected : boolean, hasFocus : boolean, row : int, column : int) : Component
+  }
+  interface "CalendarPanel.CalendarDateListener" as CalendarDateListener {
+    + onCalendarDateClicked(date : LocalDate)
+  }
+  class CalendarPopup {
+    - popup : JPopupMenu
+    - calendarPanel : CalendarPanel
+    + CalendarPopup(date : LocalDate, calendarDateListener : CalendarDateListener)
+    + CalendarPopup(calendarDateListener : CalendarDateListener)
+    + showPopupBelow(invoker : Component)
+  }
+}
+
+' ------------------------------------------------------------
+'  main.gui.panels.sidebar
+' ------------------------------------------------------------
+package main.gui.panels.sidebar {
+  class SideBarPanel {
+    ~ window : Window
+    ~ buttonPanel : ButtonPanel
+    ~ chosenPanel : MainPanels
+    - panelSize : Dimension
+    + SideBarPanel(window : Window)
+    + getChosenPanel() : MainPanels
+    + setChosenPanel(panel : MainPanels)
+    + refreshColors()
+    - initializeButtons()
+    + getPreferredSize() : Dimension
+    + getMinimumSize() : Dimension
+    + getMaximumSize() : Dimension
+  }
+  class ButtonPanel {
+    ~ preferredSize : Dimension
+    - buttons : List<SideBarButton>
+    + ButtonPanel(window : Window, preferredSize : Dimension)
+    + addButtons(paths : List<File>, onClickFunctions : List<Runnable>)
+    + refreshColors()
+    + getPreferredSize() : Dimension
+  }
+  class SideBarButton {
+    - iconFile : File
+    - buttonSize : int
+    + SideBarButton(iconFile : File, onClickFunction : Runnable, buttonSize : int)
+    + refreshColors()
+    - addClickFunction(onClickFunction : Runnable)
+  }
+}
+
+' ------------------------------------------------------------
+'  main.gui.panels.main
+' ------------------------------------------------------------
+package main.gui.panels.main {
+  class MainPanelContainer {
+    - mainPanels : List<JPanel>
+    - menuPanel : MenuPanel
+    - mapPanel : MapPanel
+    + MainPanelContainer()
+    + setMenuPanelEnumValue(sideMenu : MenuSideMenus)
+    + switchPanel(panelID : MainPanels)
+    + refreshColors()
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.map {
+  class Canvas
+  class MapCanvas {
+    - circleRad : int
+    - borderStrokeWidth : int
+    - boundCoordinates : Rectangle
+    - screenSize : Dimension
+    - lastMousePos : Point
+    - exactX : double
+    - exactY : double
+    - exactWidth : double
+    - exactHeight : double
+    - {static} ZOOM_FACTOR : double
+    - popup : StopNamePopup
+    - stopPopupListener : MouseMotionListener
+    + MapCanvas()
+    - initDrivers()
+    - updateBounds()
+    # paintComponent(g : Graphics)
+    + paintStops(g : Graphics)
+    + paintBorder(g : Graphics)
+    - hideStopPopup()
+    - createStopPopup(center : Point, r : int, stopName : String)
+    + {static} inCircle(center : Point, r : int, point : Point) : boolean
+    + {static} inRectangle(rect : Rectangle, point : Point) : boolean
+    + {static} map2ScreenCoordinate(boundCoordinates : Rectangle, screenSize : Dimension, mapCoordinates : Point) : Point
+  }
+  class "MapCanvas.StopNamePopup" as StopNamePopup {
+    + StopNamePopup(stopName : String)
+    + show(invoker : Component, center : Point, r : int)
+    - calculatePosition(center : Point, r : int) : Point
+    - getStopNamePanel(stopName : String) : JPanel
+  }
+  class MapPanel {
+    - mapCanvas : MapCanvas
+    + MapPanel()
+    + refreshColors()
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.menu {
+  enum MenuSideMenus {
+    USER
+    SETTINGS
+    ABOUT
+  }
+  class MenuPanel {
+    ~ sideMenu : MenuSideMenus
+    ~ configPanel : MenuConfigPanel
+    ~ sidePanelContainer : SidePanelContainer<MenuSideMenus>
+    + MenuPanel()
+    + setEnumValue(sideMenu : MenuSideMenus)
+    - updateSideMenu()
+    + refreshColors()
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.menu.config {
+  class MenuConfigPanel {
+    + MenuConfigPanel(onChooseFunction : Runnable)
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.menu.sidepanels.about {
+  class AboutSidePanel {
+    - labelPanel : JPanel
+    - infoPanel : JPanel
+    + AboutSidePanel()
+    + initializePanels()
+    + addLabels()
+    + refreshColors()
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.menu.sidepanels.settings {
+  class SideMenu {
+    - menuSize : Dimension
+    - textLabel : JLabel
+    - arrowLabel : JLabel
+    + SideMenu(label : String)
+    + refreshColors()
+    # getPopupMenuOrigin() : Point
+  }
+  abstract class SettingsMenu {
+    - menuItems : List<MenuItem>
+    - fileMap : Map<String, File>
+    + SettingsMenu(text : String)
+    + {abstract} addMenuItems()
+    + {abstract} createActionListener() : AbstractMenuItemActionListener
+    + addMenuItems(folder : File)
+    + refreshColors()
+    + refreshLanguage()
+    - loadFiles(folder : File)
+    - getFileName(file : File) : String
+  }
+  abstract class "SettingsMenu.AbstractMenuItemActionListener" as AbstractMenuItemActionListener {
+    # file : File
+    + setFile(file : File)
+  }
+  class "SettingsMenu.MenuItem" as MenuItem {
+    + MenuItem(text : String, menuItemSize : Dimension, font : Font)
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class SettingsLanguageMenu {
+    - folder : File
+    + SettingsLanguageMenu(text : String)
+    + addMenuItems()
+    + createActionListener() : AbstractMenuItemActionListener
+  }
+  class "SettingsLanguageMenu.MenuItemActionListener" as LanguageMenuItemActionListener {
+    + actionPerformed(e : ActionEvent)
+  }
+  class SettingsThemeMenu {
+    - themesFolder : File
+    + SettingsThemeMenu(text : String)
+    + addMenuItems()
+    + createActionListener() : AbstractMenuItemActionListener
+  }
+  class "SettingsThemeMenu.MenuItemActionListener" as ThemeMenuItemActionListener {
+    + actionPerformed(e : ActionEvent)
+  }
+  class SettingsMenuPanel {
+    ~ buttonPanel : JPanel
+    ~ menuBar : JMenuBar
+    ~ menus : List<JMenu>
+    ~ settingsThemeMenu : SettingsThemeMenu
+    ~ settingsLanguageMenu : SettingsLanguageMenu
+    + SettingsMenuPanel()
+    + refreshColors()
+    - initializeButtonPanel()
+    - initializeMenuBar()
+    - addMenus(menuLabels : List<String>, menusItemLabels : List<List<String>>)
+  }
+}
+
+package main.gui.panels.main.menu.sidepanels.user {
+  class UserMenuPanel {
+    - loggedIn : boolean
+    - loggedInPanel : LoggedInUserMenuPanel
+    - loggedOutPanel : LoggedOutUserMenuPanel
+    + UserMenuPanel()
+    + switchPanel(newLoggedIn : boolean)
+    + reInitPanel()
+    + initLoggedIn()
+    + initLoggedOut()
+    - contains(component : Component) : boolean
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class LoggedInUserMenuPanel {
+    - containPanel : JPanel
+    - labelPanel : JPanel
+    - infoPanel : JPanel
+    - buttonPanel : JPanel
+    - iconLabel : JLabel
+    - newPasswordPanel : NewPasswordPanel
+    - deleteProfileButton : JButton
+    - logoutButton : JButton
+    - onLogoutFunction : Runnable
+    + LoggedInUserMenuPanel(onLogoutFunction : Runnable)
+    + initializePanels()
+    - addLabels()
+    - addIcon()
+    - addButtons()
+    + initDeleteButton(buttonSize : Dimension)
+    + initLogoutButton(buttonSize : Dimension)
+    - sendDeleteRequest() : UserDeleteAnswer
+    + refreshLanguage()
+  }
+  class LoggedOutUserMenuPanel {
+    - buttonPanel : JPanel
+    - dataPanel : JPanel
+    - loginPanel : JPanel
+    - signupPanel : JPanel
+    - buttonSize : Dimension
+    - loginButton : JButton
+    - signupButton : JButton
+    - loginPanelChosen : boolean
+    - onLoginFunction : Runnable
+    + LoggedOutUserMenuPanel(onLoginFunction : Runnable)
+    - addPanels()
+    - addButtonPanel()
+    - initLoginButton(buttonSize : Dimension)
+    - initSignupButton(buttonSize : Dimension)
+    - addDataPanel()
+    - initLoginPanel()
+    - initSignupPanel()
+    + refreshLanguage()
+  }
+  class LoginPanel {
+    - loginButton : JButton
+    - usernameField : TextField
+    - passwordField : TextField
+    - wrongLabel : JLabel
+    - buttonPanel : JPanel
+    - onLoginFunction : Runnable
+    + LoginPanel(onLoginFunction : Runnable)
+    - initButtonPanel()
+    - addListener()
+    - handleError(e : LoginException)
+    - handleError(e : EmptyFieldException)
+    - handleLogin()
+    - sendRequest() : UserAuthAnswer
+  }
+  class "LoginPanel.LoginException" as LoginException
+  class "LoginPanel.EmptyFieldException" as LoginEmptyFieldException
+  class NewPasswordPanel {
+    - passwordButton : JButton
+    - passwordTextfield : TextField
+    - wrongLabel : JLabel
+    - pressed : boolean
+    + NewPasswordPanel(buttonSize : Dimension)
+    - updatePasswordTextfield()
+    - addListener()
+    - handleError(e : EmptyFieldException)
+    - handleError(e : SamePasswordException)
+    - handleChangePassword()
+    - sendRequest() : UserChangePasswordAnswer
+    + refreshColors()
+    + refreshLanguage()
+  }
+  class "NewPasswordPanel.SamePasswordException" as SamePasswordException
+  class "NewPasswordPanel.EmptyFieldException" as NewPasswordEmptyFieldException
+  class SignupPanel {
+    - loginButton : JButton
+    - usernameField : TextField
+    - passwordField : TextField
+    - dateLabel : VisibleJLabel
+    - dateButton : DateChoiceButton
+    - IDField : TextField
+    - addressField : TextField
+    - wrongLabel : JLabel
+    - buttonPanel : JPanel
+    - onSignupFunction : Runnable
+    + SignupPanel(onSignupFunction : Runnable)
+    - setupTextField(textField : TextField, textFieldSize : Dimension, placeholderText : String)
+    - initButtonPanel()
+    - addListener()
+    - handleError(e : UserExistsException)
+    - handleError(e : EmptyFieldException)
+    - handleSignup()
+    - sendRequest() : UserRegistAnswer
+  }
+  class "SignupPanel.UserExistsException" as UserExistsException
+  class "SignupPanel.EmptyFieldException" as SignupEmptyFieldException
+}
+
+package main.gui.panels.main.tickets {
+  enum TicketsSidePanels {
+    SEARCHRESULT
+    PURCHASE
+    VALID
+    INVALID
+  }
+  class TicketsPanel {
+    - sidePanel : TicketsSidePanels
+    - configPanel : TicketsConfigPanel
+    - sidePanelContainer : SidePanelContainer<TicketsSidePanels>
+    - ticketListPanel : TicketListPanel
+    - ticketSearchPanel : TicketSearchPanel
+    - ticketValidPanel : TicketValidPanel
+    - ticketInvalidPanel : TicketInvalidPanel
+    + TicketsPanel()
+    + updateSidePanels()
+    + changeToSearchPanel()
+    + changeSearchResultPanel()
+    + refreshColors()
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.tickets.config {
+  class TicketsConfigPanel {
+    + TicketsConfigPanel(onChooseFunction : Runnable)
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.tickets.sidepanels.product_panels {
+  abstract class ProductDataPanel
+  class FareDataPanel {
+    - size : Dimension
+    - refreshables : List<Refreshable>
+    - shadowSize : int
+    - cornerRad : int
+    + FareDataPanel(area : String, validityStart : LocalDate, validityLength : FareValidityLength, price : int)
+    + refreshColors()
+    # paintComponent(g : Graphics)
+    + refreshLanguage()
+  }
+  class TicketDataPanel {
+    - size : Dimension
+    - refreshables : List<Refreshable>
+    - shadowSize : int
+    - cornerRad : int
+    - dataPanel : JPanel
+    - stopNamePanel : JPanel
+    - timePanel : JPanel
+    ~ firstPad : int
+    ~ secondPad : int
+    ~ thirdPad : int
+    + TicketDataPanel(trainID : String, departureStopName : String, arrivalStopName : String, departureTime : LocalDateTime, arrivalTime : LocalDateTime, price : int)
+    + refreshColors()
+    # paintComponent(g : Graphics)
+    + refreshLanguage()
+  }
+}
+
+package main.gui.panels.main.tickets.sidepanels.ticket_config {
+  class TicketSearchPanel {
+    - stopNames : List<String>
+    - refreshables : List<Refreshable>
+    - startStopField : TextField
+    - destStopField : TextField
+    - timeField : TimeField
+    - timeButton : DateChoiceButton
+    - peopleField : TextField
+    - ticketWrongLabel : JLabel
+    - areaStrings : String[]
+    - validLengthStrings : String[]
+    - areaBox : VisibleJComboBox
+    - validTimeButton : DateChoiceButton
+    - validLengthBox : VisibleJComboBox
+    - priceLabel : VisibleJLabel
+    - fareWrongLabel : JLabel
+    - switchPanel : JPanel
+    - ticketButton : TextButton
+    - fareButton : TextButton
+    - searchData : SearchData
+    - onSearchRunnable : Runnable
+    + TicketSearchPanel(onSearchRunnable : Runnable)
+    + getSearchData() : SearchData
+    + refreshColors()
+    - initPanels()
+    - addFarePanel()
+    - addTicketPanel()
+    - getFareValidityLengthMap() : Map<String, FareValidityLength>
+    - handleFarePurchase()
+    - updateFarePrice()
+    - handleSearch()
+  }
+  class "TicketSearchPanel.SearchData" as SearchData {
+    + startStopName : String
+    + destStopName : String
+    + startTime : LocalDateTime
+    + peopleNum : int
+    + SearchData(startStopName : String, destStopName : String, startTime : LocalDateTime, peopleNum : int)
+  }
+  class "TicketSearchPanel.StopSearchDocumentListener" as StopSearchDocumentListener {
+    - textField : TextField
+    - popup : JPopupMenu
+    - ignoreNextUpdate : boolean
+    + StopSearchDocumentListener(textField : TextField)
+    + insertUpdate(e : DocumentEvent)
+    + removeUpdate(e : DocumentEvent)
+    + changedUpdate(e : DocumentEvent)
+    - onTextChanged()
+  }
+  enum "TicketSearchPanel.TicketType" as TicketType {
+    TICKET
+    FARE
+  }
+  class "TicketSearchPanel.NoUsernameException" as SearchNoUsernameException
+  class "TicketSearchPanel.EmptyFieldException" as SearchEmptyFieldException
+  class "TicketSearchPanel.StopNameInvalidException" as StopNameInvalidException
+  class "TicketSearchPanel.PeopleFieldNotIntegerException" as PeopleFieldNotIntegerException
+}
+
+package main.gui.panels.main.tickets.sidepanels.ticket_valid {
+  class TicketValidPanel {
+    + addDataPanels(username : String)
+    - addTicketDataPanel(ticketData : TicketData)
+    - addFareDataPanel(fareData : FareData)
+  }
+}
+package main.gui.panels.main.tickets.sidepanels.ticket_invalid {
+  class TicketInvalidPanel {
+    + addDataPanels(username : String)
+    - addTicketDataPanel(ticketData : TicketData)
+    - addFareDataPanel(fareData : FareData)
+  }
+}
+package main.gui.panels.main.tickets.sidepanels.ticket_list {
+  class TicketListPanel {
+    - buttons : List<TextButton>
+    - labels : List<JLabel>
+    ~ returnButton : TextButton
+    - onReturnButtonRunnable : Runnable
+    + TicketListPanel(onReturnButtonRunnable : Runnable)
+    + addDataPanels(startStopName : String, destStopName : String, startTime : LocalDateTime, peopleNum : int)
+    - handlePurchase(ticketData : TicketData)
+    + refreshColors()
+  }
+  class "TicketListPanel.NoUsernameException" as ListNoUsernameException
+}
+
+' ============================================================
+'  RELATIONSHIPS
+' ============================================================
+
+' ---- application start-up ----
+MAVApplication ..> Program : creates
+Program --> GUI
+Program --> Backend
+Program ..> Window
+Program ..> ContinousBackend
+
+' ---- backend ----
+Backend <|.. ContinousBackend
+ContinousBackend --> RequestHandler
+ContinousBackend --> DataBaseManager
+ContinousBackend --> MapModel
+ContinousBackend --> ViewData
+ContinousBackend ..> MapLoader
+ContinousBackend ..> ViewDataLoader
+Backend ..> Request
+Backend ..> Answer
+
+RequestHandler ..> ContinousBackend
+RequestHandler ..> DataBaseManager
+RequestHandler ..> Database
+RequestHandler ..> RouteCalculator
+RequestHandler ..> FareCalculator
+RequestHandler ..> Request
+RequestHandler ..> Answer
+RequestHandler ..> TicketData
+RequestHandler ..> FareData
+
+' ---- databases ----
+Database <|.. AbstractDatabase
+Serializable <|.. AbstractDatabase
+AbstractDatabase <|-- FareDatabase
+AbstractDatabase <|-- TicketDatabase
+AbstractDatabase <|-- UserDatabase
+Database +-- KeyExistsException
+Database +-- KeyNotExistsException
+Exception <|-- KeyExistsException
+Exception <|-- KeyNotExistsException
+DataBaseManager "1" o-- "*" Database : databases
+DataBaseManager ..> UserDatabase
+DataBaseManager ..> TicketDatabase
+DataBaseManager ..> FareDatabase
+
+' ---- map data ----
+BorderData ..> GeoJsonReader
+ViewData "1" o-- "*" BorderData
+ViewDataLoader ..> BorderData
+ViewDataLoader ..> ViewData
+MapView --> MapModel
+MapView --> ViewData
+
+' ---- map model ----
+MapModel "1" o-- "*" Stop : stations
+MapModel "1" o-- "*" Trip : lines
+MapModel "1" o-- "*" TrainRoute
+Stop --> Coord
+Stop "1" o-- "*" StopTime
+StopTime --> Stop
+StopTime --> Trip
+Trip --> Service
+Trip --> TrainRoute
+Trip "1" o-- "*" StopTime
+TrainRoute "1" o-- "*" Trip
+
+' ---- loader / parser ----
+MapLoader ..> MapModel
+MapLoader ..> CSVParser
+MapLoader ..> Container
+MapLoader ..> Stop
+MapLoader ..> Trip
+MapLoader ..> TrainRoute
+MapLoader ..> Service
+MapLoader ..> StopTime
+MapLoader ..> Coord
+CSVParser ..> Container
+
+' ---- search ----
+RouteCalculator ..> MapModel
+RouteCalculator ..> SearchRoute
+RouteCalculator ..> SearchTrip
+SearchRoute "1" o-- "*" Stop
+SearchRoute "1" o-- "*" SearchTrip
+SearchTrip --> Trip
+FareCalculator +-- FareValidityLength
+FareCalculator ..> FareValidityLength
+
+' ---- communication: requests ----
+Request <|.. MapPointsRequest
+MapPointsRequest <|-- MapBorderPointsRequest
+MapPointsRequest <|-- MapStopDataRequest
+Request <|.. StopNameRequest
+Request <|.. TicketAddFareRequest
+Request <|.. TicketAddTicketRequest
+Request <|.. TicketInvalidListRequest
+Request <|.. TicketValidListRequest
+Request <|.. TicketListRequest
+Request <|.. UserAuthRequest
+Request <|.. UserChangePasswordRequest
+Request <|.. UserDataRequest
+Request <|.. UserDeleteRequest
+Request <|.. UserRegistRequest
+Request ..> RequestHandler : accept(handler)
+Request ..> Answer
+TicketAddFareRequest --> FareData
+TicketAddTicketRequest --> TicketData
+
+' ---- communication: answers ----
+Answer <|.. MapPointsAnswer
+MapPointsAnswer <|-- MapBorderPointsAnswer
+MapPointsAnswer <|-- MapStopDataAnswer
+Answer <|.. StopNameAnswer
+Answer <|.. TicketAddFareAnswer
+Answer <|.. TicketAddTicketAnswer
+Answer <|.. TicketInvalidListAnswer
+Answer <|.. TicketValidListAnswer
+Answer <|.. TicketListAnswer
+Answer <|.. UserAuthAnswer
+Answer <|.. UserChangePasswordAnswer
+Answer <|.. UserDataAnswer
+Answer <|.. UserDeleteAnswer
+Answer <|.. UserRegistAnswer
+TicketListAnswer "1" o-- "*" TicketData
+TicketValidListAnswer "1" o-- "*" TicketData
+TicketValidListAnswer "1" o-- "*" FareData
+TicketInvalidListAnswer "1" o-- "*" TicketData
+TicketInvalidListAnswer "1" o-- "*" FareData
+
+' ---- products ----
+ProductData <|.. FareData
+ProductData <|.. TicketData
+
+' ---- gui core ----
+GUI <|.. Window
+Refreshable <|.. Window
+Window --> Config
+Window --> SideBarPanel
+Window --> MainPanelContainer
+Window --> MainPanels
+Window --> JFrame
+Window ..> RequestSender
+RequestSender --> Backend
+Config --> Theme
+Config --> Language
+Serializable <|.. Config
+Serializable <|.. Language
+Serializable <|.. Theme
+
+' ---- gui: swing inheritance ----
+JPanel <|-- InvisibleJPanel
+JPanel <|-- VisibleJPanel
+JPanel <|-- ProductDataPanel
+JPanel <|-- CalendarPanel
+JPanel <|-- CalendarPopup
+JPanel <|-- LoginPanel
+JPanel <|-- SignupPanel
+JPanel <|-- MapCanvas
+JButton <|-- TextButton
+JButton <|-- SideBarButton
+JButton <|-- SwitchConfigButton
+JLabel <|-- VisibleJLabel
+JTextField <|-- TextField
+JComboBox <|-- VisibleJComboBox
+JScrollPane <|-- VisibleJScrollPane
+JPopupMenu <|-- SearchPopup
+JPopupMenu <|-- StopNamePopup
+JMenu <|-- SideMenu
+JMenuItem <|-- MenuItem
+AbstractAction <|-- AbstractMenuItemActionListener
+AbstractTableModel <|-- MonthTableModel
+JLabel <|-- DayTableCellRenderer
+TableCellRenderer <|.. DayTableCellRenderer
+DocumentListener <|.. StopSearchDocumentListener
+Exception <|-- LoginException
+Exception <|-- LoginEmptyFieldException
+Exception <|-- SamePasswordException
+Exception <|-- NewPasswordEmptyFieldException
+Exception <|-- UserExistsException
+Exception <|-- SignupEmptyFieldException
+Exception <|-- SearchNoUsernameException
+Exception <|-- SearchEmptyFieldException
+Exception <|-- StopNameInvalidException
+Exception <|-- PeopleFieldNotIntegerException
+Exception <|-- ListNoUsernameException
+
+' ---- gui: util hierarchy ----
+InvisibleJPanel <|-- MainPanelContainer
+InvisibleJPanel <|-- MapPanel
+InvisibleJPanel <|-- MenuPanel
+InvisibleJPanel <|-- NewPasswordPanel
+InvisibleJPanel <|-- TicketsPanel
+InvisibleJPanel <|-- UserMenuPanel
+InvisibleJPanel <|-- ButtonPanel
+InvisibleJPanel <|-- SidePanelContainer
+VisibleJPanel <|-- AboutSidePanel
+VisibleJPanel <|-- SettingsMenuPanel
+VisibleJPanel <|-- LoggedInUserMenuPanel
+VisibleJPanel <|-- LoggedOutUserMenuPanel
+VisibleJPanel <|-- TicketSearchPanel
+VisibleJPanel <|-- ProductListPanel
+VisibleJPanel <|-- SideBarPanel
+VisibleJPanel <|-- SwitchConfigPanel
+VisibleJPanel <|-- TempMainPanel
+SwitchConfigPanel <|-- MenuConfigPanel
+SwitchConfigPanel <|-- TicketsConfigPanel
+ProductListPanel <|-- TicketValidPanel
+ProductListPanel <|-- TicketInvalidPanel
+ProductListPanel <|-- TicketListPanel
+ProductDataPanel <|-- FareDataPanel
+ProductDataPanel <|-- TicketDataPanel
+TextButton <|-- DateChoiceButton
+VisibleJLabel <|-- WrongLabel
+TextField <|-- TimeField
+SideMenu <|-- SettingsMenu
+SettingsMenu <|-- SettingsLanguageMenu
+SettingsMenu <|-- SettingsThemeMenu
+AbstractMenuItemActionListener <|-- LanguageMenuItemActionListener
+AbstractMenuItemActionListener <|-- ThemeMenuItemActionListener
+
+' ---- gui: Refreshable realisations ----
+Refreshable <|.. VisibleJPanel
+Refreshable <|.. ProductDataPanel
+Refreshable <|.. CalendarPanel
+Refreshable <|.. TextButton
+Refreshable <|.. SwitchConfigButton
+Refreshable <|.. VisibleJLabel
+Refreshable <|.. TextField
+Refreshable <|.. VisibleJComboBox
+Refreshable <|.. VisibleJScrollPane
+Refreshable <|.. SearchPopup
+Refreshable <|.. SidePanelContainer
+Refreshable <|.. MenuItem
+Refreshable <|.. MainPanelContainer
+Refreshable <|.. MapPanel
+Refreshable <|.. MenuPanel
+Refreshable <|.. NewPasswordPanel
+Refreshable <|.. TicketsPanel
+Refreshable <|.. UserMenuPanel
+Refreshable <|.. AboutSidePanel
+Refreshable <|.. SettingsMenuPanel
+Refreshable <|.. SettingsMenu
+Refreshable <|.. ProductListPanel
+Refreshable <|.. TempMainPanel
+Refreshable <|.. FareDataPanel
+Refreshable <|.. TicketDataPanel
+
+' ---- gui: nested classes ----
+CalendarPanel +-- MonthTableModel
+CalendarPanel +-- DayTableCellRenderer
+CalendarPanel +-- CalendarDateListener
+MapCanvas +-- StopNamePopup
+SettingsMenu +-- AbstractMenuItemActionListener
+SettingsMenu +-- MenuItem
+SettingsLanguageMenu +-- LanguageMenuItemActionListener
+SettingsThemeMenu +-- ThemeMenuItemActionListener
+LoginPanel +-- LoginException
+LoginPanel +-- LoginEmptyFieldException
+NewPasswordPanel +-- SamePasswordException
+NewPasswordPanel +-- NewPasswordEmptyFieldException
+SignupPanel +-- UserExistsException
+SignupPanel +-- SignupEmptyFieldException
+TicketSearchPanel +-- SearchData
+TicketSearchPanel +-- StopSearchDocumentListener
+TicketSearchPanel +-- TicketType
+TicketSearchPanel +-- SearchNoUsernameException
+TicketSearchPanel +-- SearchEmptyFieldException
+TicketSearchPanel +-- StopNameInvalidException
+TicketSearchPanel +-- PeopleFieldNotIntegerException
+TicketListPanel +-- ListNoUsernameException
+
+' ---- gui: composition / usage ----
+SideBarPanel --> Window
+SideBarPanel --> ButtonPanel
+SideBarPanel --> MainPanels
+ButtonPanel "1" o-- "*" SideBarButton
+ButtonPanel --> Window
+MainPanelContainer --> MenuPanel
+MainPanelContainer --> MapPanel
+MainPanelContainer ..> TicketsPanel
+MainPanelContainer ..> MainPanels
+MainPanelContainer ..> MenuSideMenus
+MapPanel --> MapCanvas
+MapCanvas ..> RequestSender
+MapCanvas ..> MapStopDataRequest
+MapCanvas ..> MapBorderPointsRequest
+MenuPanel --> MenuConfigPanel
+MenuPanel --> SidePanelContainer
+MenuPanel ..> UserMenuPanel
+MenuPanel ..> SettingsMenuPanel
+MenuPanel ..> AboutSidePanel
+MenuPanel --> MenuSideMenus
+MenuConfigPanel ..> MenuSideMenus
+SwitchConfigPanel "1" o-- "*" SwitchConfigButton
+SidePanelContainer "1" o-- "*" JPanel
+SettingsMenuPanel --> SettingsThemeMenu
+SettingsMenuPanel --> SettingsLanguageMenu
+SettingsMenu "1" o-- "*" MenuItem
+SettingsLanguageMenu ..> Language
+SettingsThemeMenu ..> Theme
+UserMenuPanel --> LoggedInUserMenuPanel
+UserMenuPanel --> LoggedOutUserMenuPanel
+LoggedOutUserMenuPanel --> LoginPanel
+LoggedOutUserMenuPanel --> SignupPanel
+LoggedInUserMenuPanel --> NewPasswordPanel
+LoggedInUserMenuPanel ..> RequestSender
+LoggedInUserMenuPanel ..> UserDataRequest
+LoggedInUserMenuPanel ..> UserDeleteRequest
+LoginPanel --> TextField
+LoginPanel ..> RequestSender
+LoginPanel ..> UserAuthRequest
+NewPasswordPanel --> TextField
+NewPasswordPanel ..> RequestSender
+NewPasswordPanel ..> UserChangePasswordRequest
+SignupPanel --> TextField
+SignupPanel --> DateChoiceButton
+SignupPanel ..> RequestSender
+SignupPanel ..> UserRegistRequest
+TicketsPanel --> TicketsConfigPanel
+TicketsPanel --> SidePanelContainer
+TicketsPanel --> TicketListPanel
+TicketsPanel --> TicketSearchPanel
+TicketsPanel --> TicketValidPanel
+TicketsPanel --> TicketInvalidPanel
+TicketsPanel --> TicketsSidePanels
+TicketsConfigPanel ..> TicketsSidePanels
+TicketSearchPanel --> TextField
+TicketSearchPanel --> TimeField
+TicketSearchPanel --> DateChoiceButton
+TicketSearchPanel --> VisibleJComboBox
+TicketSearchPanel --> TextButton
+TicketSearchPanel --> SearchData
+TicketSearchPanel ..> StopNameSearch
+TicketSearchPanel ..> FareCalculator
+TicketSearchPanel ..> FareData
+TicketSearchPanel ..> RequestSender
+TicketSearchPanel ..> StopNameRequest
+TicketSearchPanel ..> TicketAddFareRequest
+ProductListPanel "1" o-- "*" ProductDataPanel
+ProductListPanel --> VisibleJScrollPane
+TicketValidPanel ..> TicketValidListRequest
+TicketInvalidPanel ..> TicketInvalidListRequest
+TicketListPanel ..> TicketListRequest
+TicketListPanel ..> TicketAddTicketRequest
+TicketListPanel --> TextButton
+TicketValidPanel ..> TicketDataPanel
+TicketValidPanel ..> FareDataPanel
+TicketInvalidPanel ..> TicketDataPanel
+TicketInvalidPanel ..> FareDataPanel
+TicketValidPanel ..> RequestSender
+TicketInvalidPanel ..> RequestSender
+TicketListPanel ..> RequestSender
+FareDataPanel ..> FareCalculator
+FareDataPanel ..> FareValidityLength
+CalendarPopup --> CalendarPanel
+CalendarPanel --> CalendarDateListener
+CalendarPanel ..> MonthTableModel
+CalendarPanel ..> DayTableCellRenderer
+DateChoiceButton ..> CalendarPopup
+SideBarButton ..> Theme
+SwitchConfigButton ..> Theme
+
+note as N1
+  Every Refreshable UI class reads its colours and texts from
+  Window.getConfig().theme / .language (not drawn to keep the
+  diagram readable).
+end note
+@enduml

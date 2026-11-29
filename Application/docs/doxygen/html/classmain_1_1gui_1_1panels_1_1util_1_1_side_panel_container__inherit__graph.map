@@ -1,0 +1,9 @@
+<map id="main.gui.panels.util.SidePanelContainer&lt; E extends Enum&lt; E &gt; &gt;" name="main.gui.panels.util.SidePanelContainer&lt; E extends Enum&lt; E &gt; &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="111,261,282,427"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1gui_1_1panels_1_1util_1_1_invisible_j_panel.html" title=" " alt="" coords="5,125,180,211"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,221,151,261,145,262,125,226"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="67,5,118,75"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,87,95,126,90,125,92,92"/>
+<area shape="rect" id="Node000004" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="204,123,400,213"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="269,224,248,263,244,260,266,228"/>
+</map>

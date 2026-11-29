@@ -58,7 +58,7 @@ public class StopTime {
 		LocalDate dayCorrectedTime = baseDay.minusDays(days);
 		
 		Service service = trip.getService();
-		if (!service.isDayOfWeek(dayCorrectedTime.getDayOfWeek())) {
+		if (!service.isDayOfWeek(dayCorrectedTime.getDayOfWeek()) || service.getStartDate().isAfter(baseDay) || service.getEndDate().isBefore(baseDay)) {
 			return null;
 		}
 		
@@ -74,7 +74,8 @@ public class StopTime {
 	/**
 	 * Calculates the date and time of the departure.
 	 * @param baseDay the day of the departure
-	 * @return the date and time of the departure, null if the service does not run on the day the trip started or it is not valid on the given day
+	 * @return the date and time of the departure, 
+	 * null if the service does not run on the day the trip started or it is not valid on the given day
 	 */
 	public LocalDateTime calculateDepartureTime(LocalDate baseDay) {
 		int days = (int)((int)(departureTime / 3600) / 24);

@@ -1,0 +1,22 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$interfacemain_1_1backend_1_1continuos_1_1dbm_1_1_database.html" title=" " alt="" coords="5,21,201,64"/>
+<area shape="rect" id="Node000001" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_abstract_database.html" title=" " alt="" coords="250,51,445,93"/>
+<area shape="poly" id="edge20_Node000000_Node000001" title=" " alt="" coords="215,54,251,59,247,61,217,59"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_fare_database.html" title=" " alt="" coords="494,5,689,48"/>
+<area shape="poly" id="edge24_Node000000_Node000002" title=" " alt="" coords="216,36,495,28,492,32,217,42"/>
+<area shape="poly" id="edge21_Node000001_Node000002" title=" " alt="" coords="460,49,496,44,491,46,461,54"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_ticket_database.html" title=" " alt="" coords="494,232,689,275"/>
+<area shape="poly" id="edge22_Node000001_Node000003" title=" " alt="" coords="391,101,564,231,558,232,389,106"/>
+<area shape="rect" id="Node000005" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_user_database.html" title=" " alt="" coords="494,84,689,127"/>
+<area shape="poly" id="edge23_Node000001_Node000005" title=" " alt="" coords="460,85,496,91,491,92,461,90"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="59,193,147,220"/>
+<area shape="poly" id="edge25_Node000004_Node000001" title=" " alt="" coords="133,182,186,146,247,110,290,92,285,95,250,114,189,151,137,186"/>
+<area shape="poly" id="edge26_Node000004_Node000003" title=" " alt="" coords="130,229,182,271,215,291,250,305,303,319,346,321,390,316,445,305,497,291,543,276,548,275,499,296,447,311,391,321,346,326,302,324,248,311,212,296,179,275,128,234"/>
+<area shape="poly" id="edge27_Node000004_Node000005" title=" " alt="" coords="151,185,248,153,375,128,496,114,491,116,376,133,249,159,153,190"/>
+<area shape="rect" id="Node000006" href="$classmain_1_1gui_1_1config_1_1_config.html" title=" " alt="" coords="272,269,423,296"/>
+<area shape="poly" id="edge28_Node000004_Node000006" title=" " alt="" coords="156,223,249,255,292,269,286,269,248,260,155,228"/>
+<area shape="rect" id="Node000007" href="$classmain_1_1gui_1_1config_1_1lang_1_1_language.html" title=" " alt="" coords="249,168,446,195"/>
+<area shape="poly" id="edge29_Node000004_Node000007" title=" " alt="" coords="162,198,250,190,246,193,163,203"/>
+<area shape="rect" id="Node000008" href="$classmain_1_1gui_1_1config_1_1theme_1_1_theme.html" title=" " alt="" coords="251,219,444,245"/>
+<area shape="poly" id="edge30_Node000004_Node000008" title=" " alt="" coords="162,210,252,221,248,223,163,215"/>
+</map>

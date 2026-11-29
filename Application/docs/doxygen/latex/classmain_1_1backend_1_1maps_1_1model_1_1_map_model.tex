@@ -1,0 +1,159 @@
+\doxysection{main.\+backend.\+maps.\+model.\+Map\+Model Class Reference}
+\hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model}{}\label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+
+
+Collaboration diagram for main.\+backend.\+maps.\+model.\+Map\+Model:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a60bcc0cfd4b6aa5c054ac6a29209fcd8}{Map\+Model}} (List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ stations, List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ lines, List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ train\+Routes)
+\item 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4fd98f2901f30a434f18bb870619219f}{get\+Stop\+From\+Name}} (String stop\+Name)
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_adf3f3dcb703bf79e43a4346d0754d654}{get\+Lines}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4a71704bf24b2cc5b6b0761bff72caaf}{set\+Lines}} (List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ lines)
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_af38c8f5b971f7983456d3ab0d8f39f1b}{get\+Stations}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_aab7b755011d1f62d9fd3e1dec4732a91}{set\+Stations}} (List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ stations)
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4e81f527de970214eb1a4aa9abd73ba1}{get\+Train\+Routes}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a7d0db3ec99acece9d60a509fdda86065}{set\+Train\+Routes}} (List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ train\+Routes)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_ada552bb42b6de10596f20effe6060153}{stations}}
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_aa48a0bb779450b2a087d53cce8732512}{lines}}
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a5cba3193a6d49dd729a987dd80e582fd}{train\+Routes}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Model of the map. Holds the stops, the trips and the train routes. 
+
+\label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_doc-constructors}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a60bcc0cfd4b6aa5c054ac6a29209fcd8}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!MapModel@{MapModel}}
+\index{MapModel@{MapModel}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{MapModel()}{MapModel()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a60bcc0cfd4b6aa5c054ac6a29209fcd8} 
+main.\+backend.\+maps.\+model.\+Map\+Model.\+Map\+Model (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$}]{stations}{, }\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$}]{lines}{, }\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$}]{train\+Routes}{}\end{DoxyParamCaption})}
+
+Creates a map model. 
+\begin{DoxyParams}{Parameters}
+{\em stations} & the stops of the map \\
+\hline
+{\em lines} & the trips of the map \\
+\hline
+{\em train\+Routes} & the train routes of the map \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_doc-func-members}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_adf3f3dcb703bf79e43a4346d0754d654}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!getLines@{getLines}}
+\index{getLines@{getLines}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{getLines()}{getLines()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_adf3f3dcb703bf79e43a4346d0754d654} 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ main.\+backend.\+maps.\+model.\+Map\+Model.\+get\+Lines (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+lines attribute of the object 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_af38c8f5b971f7983456d3ab0d8f39f1b}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!getStations@{getStations}}
+\index{getStations@{getStations}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{getStations()}{getStations()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_af38c8f5b971f7983456d3ab0d8f39f1b} 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ main.\+backend.\+maps.\+model.\+Map\+Model.\+get\+Stations (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+stations attribute of the object 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4fd98f2901f30a434f18bb870619219f}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!getStopFromName@{getStopFromName}}
+\index{getStopFromName@{getStopFromName}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{getStopFromName()}{getStopFromName()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4fd98f2901f30a434f18bb870619219f} 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} main.\+backend.\+maps.\+model.\+Map\+Model.\+get\+Stop\+From\+Name (\begin{DoxyParamCaption}\item[{String}]{stop\+Name}{}\end{DoxyParamCaption})}
+
+Finds a stop by its name. 
+\begin{DoxyParams}{Parameters}
+{\em stop\+Name} & name of the stop \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the stop, null if there is no stop with that name 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4e81f527de970214eb1a4aa9abd73ba1}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!getTrainRoutes@{getTrainRoutes}}
+\index{getTrainRoutes@{getTrainRoutes}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{getTrainRoutes()}{getTrainRoutes()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4e81f527de970214eb1a4aa9abd73ba1} 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ main.\+backend.\+maps.\+model.\+Map\+Model.\+get\+Train\+Routes (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+train\+Routes attribute of the object 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4a71704bf24b2cc5b6b0761bff72caaf}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!setLines@{setLines}}
+\index{setLines@{setLines}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{setLines()}{setLines()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a4a71704bf24b2cc5b6b0761bff72caaf} 
+void main.\+backend.\+maps.\+model.\+Map\+Model.\+set\+Lines (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$}]{lines}{}\end{DoxyParamCaption})}
+
+Sets the lines attribute of the object 
+\begin{DoxyParams}{Parameters}
+{\em lines} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_aab7b755011d1f62d9fd3e1dec4732a91}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!setStations@{setStations}}
+\index{setStations@{setStations}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{setStations()}{setStations()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_aab7b755011d1f62d9fd3e1dec4732a91} 
+void main.\+backend.\+maps.\+model.\+Map\+Model.\+set\+Stations (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$}]{stations}{}\end{DoxyParamCaption})}
+
+Sets the stations attribute of the object 
+\begin{DoxyParams}{Parameters}
+{\em stations} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a7d0db3ec99acece9d60a509fdda86065}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!setTrainRoutes@{setTrainRoutes}}
+\index{setTrainRoutes@{setTrainRoutes}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{setTrainRoutes()}{setTrainRoutes()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a7d0db3ec99acece9d60a509fdda86065} 
+void main.\+backend.\+maps.\+model.\+Map\+Model.\+set\+Train\+Routes (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$}]{train\+Routes}{}\end{DoxyParamCaption})}
+
+Sets the train\+Routes attribute of the object 
+\begin{DoxyParams}{Parameters}
+{\em train\+Routes} & \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_doc-variable-members}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_aa48a0bb779450b2a087d53cce8732512}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!lines@{lines}}
+\index{lines@{lines}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{lines}{lines}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_aa48a0bb779450b2a087d53cce8732512} 
+List$<$\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}}$>$ main.\+backend.\+maps.\+model.\+Map\+Model.\+lines\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_ada552bb42b6de10596f20effe6060153}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!stations@{stations}}
+\index{stations@{stations}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{stations}{stations}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_ada552bb42b6de10596f20effe6060153} 
+List$<$\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}}$>$ main.\+backend.\+maps.\+model.\+Map\+Model.\+stations\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a5cba3193a6d49dd729a987dd80e582fd}\index{main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}!trainRoutes@{trainRoutes}}
+\index{trainRoutes@{trainRoutes}!main.backend.maps.model.MapModel@{main.backend.maps.model.MapModel}}
+\doxysubsubsection{\texorpdfstring{trainRoutes}{trainRoutes}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1model_1_1_map_model_a5cba3193a6d49dd729a987dd80e582fd} 
+List$<$\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}}$>$ main.\+backend.\+maps.\+model.\+Map\+Model.\+train\+Routes\hspace{0.3cm}{\ttfamily [private]}}
+

@@ -1,0 +1,80 @@
+\doxysection{main.\+gui.\+config.\+Config Class Reference}
+\hypertarget{classmain_1_1gui_1_1config_1_1_config}{}\label{classmain_1_1gui_1_1config_1_1_config}\index{main.gui.config.Config@{main.gui.config.Config}}
+
+
+Inheritance diagram for main.\+gui.\+config.\+Config:
+% FIG 0
+
+
+Collaboration diagram for main.\+gui.\+config.\+Config:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_aa0d8b9b2cf75d632d39f8cc99c0e7d22}{Config}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{Theme}} \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_adb02b86517facd92fe037a3c5c8323c5}{theme}}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language}{Language}} \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a2911018c8a6cdc869a85855d44d449fd}{language}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static final File \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a2fc0a5ef65d99e9fca36b01663632725}{data\+Folder}} = new File("{}data"{})
+\item 
+static final File \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a6e2b9addfc9da3fa2376e7f94108e9da}{config\+Folder}} = new File(\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a2fc0a5ef65d99e9fca36b01663632725}{data\+Folder}}, "{}configs"{})
+\item 
+static final File \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_acd140caaeff564da1b57b40c7b023012}{config\+File}} = new File(\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a6e2b9addfc9da3fa2376e7f94108e9da}{config\+Folder}}, "{}config.\+dat"{})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Holds the configuration of the application: the theme and the language. It is saved when the application closes. 
+
+\label{classmain_1_1gui_1_1config_1_1_config_doc-constructors}
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_aa0d8b9b2cf75d632d39f8cc99c0e7d22}\index{main.gui.config.Config@{main.gui.config.Config}!Config@{Config}}
+\index{Config@{Config}!main.gui.config.Config@{main.gui.config.Config}}
+\doxysubsubsection{\texorpdfstring{Config()}{Config()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1_config_aa0d8b9b2cf75d632d39f8cc99c0e7d22} 
+main.\+gui.\+config.\+Config.\+Config (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Creates the default configuration. Loads the dark theme and the Hungarian language, creates the data folders if they do not exist. 
+
+\label{classmain_1_1gui_1_1config_1_1_config_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_acd140caaeff564da1b57b40c7b023012}\index{main.gui.config.Config@{main.gui.config.Config}!configFile@{configFile}}
+\index{configFile@{configFile}!main.gui.config.Config@{main.gui.config.Config}}
+\doxysubsubsection{\texorpdfstring{configFile}{configFile}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1_config_acd140caaeff564da1b57b40c7b023012} 
+final File main.\+gui.\+config.\+Config.\+config\+File = new File(\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a6e2b9addfc9da3fa2376e7f94108e9da}{config\+Folder}}, "{}config.\+dat"{})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_a6e2b9addfc9da3fa2376e7f94108e9da}\index{main.gui.config.Config@{main.gui.config.Config}!configFolder@{configFolder}}
+\index{configFolder@{configFolder}!main.gui.config.Config@{main.gui.config.Config}}
+\doxysubsubsection{\texorpdfstring{configFolder}{configFolder}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1_config_a6e2b9addfc9da3fa2376e7f94108e9da} 
+final File main.\+gui.\+config.\+Config.\+config\+Folder = new File(\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config_a2fc0a5ef65d99e9fca36b01663632725}{data\+Folder}}, "{}configs"{})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_a2fc0a5ef65d99e9fca36b01663632725}\index{main.gui.config.Config@{main.gui.config.Config}!dataFolder@{dataFolder}}
+\index{dataFolder@{dataFolder}!main.gui.config.Config@{main.gui.config.Config}}
+\doxysubsubsection{\texorpdfstring{dataFolder}{dataFolder}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1_config_a2fc0a5ef65d99e9fca36b01663632725} 
+final File main.\+gui.\+config.\+Config.\+data\+Folder = new File("{}data"{})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_a2911018c8a6cdc869a85855d44d449fd}\index{main.gui.config.Config@{main.gui.config.Config}!language@{language}}
+\index{language@{language}!main.gui.config.Config@{main.gui.config.Config}}
+\doxysubsubsection{\texorpdfstring{language}{language}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1_config_a2911018c8a6cdc869a85855d44d449fd} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1lang_1_1_language}{Language}} main.\+gui.\+config.\+Config.\+language}
+
+\Hypertarget{classmain_1_1gui_1_1config_1_1_config_adb02b86517facd92fe037a3c5c8323c5}\index{main.gui.config.Config@{main.gui.config.Config}!theme@{theme}}
+\index{theme@{theme}!main.gui.config.Config@{main.gui.config.Config}}
+\doxysubsubsection{\texorpdfstring{theme}{theme}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1config_1_1_config_adb02b86517facd92fe037a3c5c8323c5} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1theme_1_1_theme}{Theme}} main.\+gui.\+config.\+Config.\+theme}
+

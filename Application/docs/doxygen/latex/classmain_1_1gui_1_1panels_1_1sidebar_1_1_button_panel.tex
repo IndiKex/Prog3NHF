@@ -1,0 +1,101 @@
+\doxysection{main.\+gui.\+panels.\+sidebar.\+Button\+Panel Class Reference}
+\hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel}{}\label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel}\index{main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}}
+
+
+Inheritance diagram for main.\+gui.\+panels.\+sidebar.\+Button\+Panel:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for main.\+gui.\+panels.\+sidebar.\+Button\+Panel:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_abdab5f05f4f73ef7be2449ac1ff42af1}{Button\+Panel}} (\doxymbox{\hyperlink{classmain_1_1gui_1_1_window}{Window}} window, Dimension preferred\+Size)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a991c31d2b374d525784a132590b1c855}{refresh\+Colors}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a00d3fa2a92ff7a0a757b1a2f7ff0777a}{add\+Buttons}} (List$<$ File $>$ paths, List$<$ Runnable $>$ on\+Click\+Functions)
+\item 
+Dimension \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a79e91876ad0765fdfdd6f9ae0dfb69ff}{get\+Preferred\+Size}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_invisible_j_panel}{main.\+gui.\+panels.\+util.\+Invisible\+JPanel}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_invisible_j_panel_a3acb28c89e1a99a1c5e68c1eafe77c60}{Invisible\+JPanel}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_side_bar_button}{Side\+Bar\+Button}} $>$ \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a4394a5d2e50bfd783aace25bc96eb636}{buttons}} = new Array\+List$<$$>$()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Panel that holds the buttons of the sidebar. 
+
+\label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_doc-constructors}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_abdab5f05f4f73ef7be2449ac1ff42af1}\index{main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}!ButtonPanel@{ButtonPanel}}
+\index{ButtonPanel@{ButtonPanel}!main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}}
+\doxysubsubsection{\texorpdfstring{ButtonPanel()}{ButtonPanel()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_abdab5f05f4f73ef7be2449ac1ff42af1} 
+main.\+gui.\+panels.\+sidebar.\+Button\+Panel.\+Button\+Panel (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmain_1_1gui_1_1_window}{Window}}}]{window}{, }\item[{Dimension}]{preferred\+Size}{}\end{DoxyParamCaption})}
+
+Creates the panel. 
+\begin{DoxyParams}{Parameters}
+{\em window} & the window of the sidebar \\
+\hline
+{\em preferred\+Size} & the preferred size of the panel \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_doc-func-members}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a00d3fa2a92ff7a0a757b1a2f7ff0777a}\index{main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}!addButtons@{addButtons}}
+\index{addButtons@{addButtons}!main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}}
+\doxysubsubsection{\texorpdfstring{addButtons()}{addButtons()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a00d3fa2a92ff7a0a757b1a2f7ff0777a} 
+void main.\+gui.\+panels.\+sidebar.\+Button\+Panel.\+add\+Buttons (\begin{DoxyParamCaption}\item[{List$<$ File $>$}]{paths}{, }\item[{List$<$ Runnable $>$}]{on\+Click\+Functions}{}\end{DoxyParamCaption})}
+
+Adds buttons to the panel, evenly spread. 
+\begin{DoxyParams}{Parameters}
+{\em paths} & the files of the icons of the buttons \\
+\hline
+{\em on\+Click\+Functions} & what functions to run when the buttons are clicked \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a79e91876ad0765fdfdd6f9ae0dfb69ff}\index{main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}!getPreferredSize@{getPreferredSize}}
+\index{getPreferredSize@{getPreferredSize}!main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}}
+\doxysubsubsection{\texorpdfstring{getPreferredSize()}{getPreferredSize()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a79e91876ad0765fdfdd6f9ae0dfb69ff} 
+Dimension main.\+gui.\+panels.\+sidebar.\+Button\+Panel.\+get\+Preferred\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+the preferred size of the panel 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a991c31d2b374d525784a132590b1c855}\index{main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}!refreshColors@{refreshColors}}
+\index{refreshColors@{refreshColors}!main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}}
+\doxysubsubsection{\texorpdfstring{refreshColors()}{refreshColors()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a991c31d2b374d525784a132590b1c855} 
+void main.\+gui.\+panels.\+sidebar.\+Button\+Panel.\+refresh\+Colors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Colors method, refreshes the colors of the buttons. 
+
+\label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a4394a5d2e50bfd783aace25bc96eb636}\index{main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}!buttons@{buttons}}
+\index{buttons@{buttons}!main.gui.panels.sidebar.ButtonPanel@{main.gui.panels.sidebar.ButtonPanel}}
+\doxysubsubsection{\texorpdfstring{buttons}{buttons}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1sidebar_1_1_button_panel_a4394a5d2e50bfd783aace25bc96eb636} 
+List$<$\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_side_bar_button}{Side\+Bar\+Button}}$>$ main.\+gui.\+panels.\+sidebar.\+Button\+Panel.\+buttons = new Array\+List$<$$>$()\hspace{0.3cm}{\ttfamily [private]}}
+

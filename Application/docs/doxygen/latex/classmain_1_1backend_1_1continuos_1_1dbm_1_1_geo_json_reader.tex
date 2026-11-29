@@ -1,0 +1,62 @@
+\doxysection{main.\+backend.\+continuos.\+dbm.\+Geo\+Json\+Reader Class Reference}
+\hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader}{}\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader}\index{main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}}
+
+
+Collaboration diagram for main.\+backend.\+continuos.\+dbm.\+Geo\+Json\+Reader:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a0976e6570480146bde28f33134c62655}{Geo\+Json\+Reader}} (File source\+File)
+\item 
+List$<$ Point $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a2bae38f21dff438ce91b910093421de4}{read\+Points}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+File \doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a70f01620e1e7f9ca0247a5855bbf7f85}{source\+File}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Reads data from Geo\+JSON files. 
+
+\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_doc-constructors}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a0976e6570480146bde28f33134c62655}\index{main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}!GeoJsonReader@{GeoJsonReader}}
+\index{GeoJsonReader@{GeoJsonReader}!main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}}
+\doxysubsubsection{\texorpdfstring{GeoJsonReader()}{GeoJsonReader()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a0976e6570480146bde28f33134c62655} 
+main.\+backend.\+continuos.\+dbm.\+Geo\+Json\+Reader.\+Geo\+Json\+Reader (\begin{DoxyParamCaption}\item[{File}]{source\+File}{}\end{DoxyParamCaption})}
+
+Creates a reader. 
+\begin{DoxyParams}{Parameters}
+{\em source\+File} & the Geo\+JSON file to read \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_doc-func-members}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a2bae38f21dff438ce91b910093421de4}\index{main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}!readPoints@{readPoints}}
+\index{readPoints@{readPoints}!main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}}
+\doxysubsubsection{\texorpdfstring{readPoints()}{readPoints()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a2bae38f21dff438ce91b910093421de4} 
+List$<$ Point $>$ main.\+backend.\+continuos.\+dbm.\+Geo\+Json\+Reader.\+read\+Points (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Reads the points of the first shape in the file. The coordinates are scaled by 10000 and truncated to integers. \begin{DoxyReturn}{Returns}
+the list of points, may be empty or incomplete if the file cannot be read 
+\end{DoxyReturn}
+
+
+\label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_doc-variable-members}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a70f01620e1e7f9ca0247a5855bbf7f85}\index{main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}!sourceFile@{sourceFile}}
+\index{sourceFile@{sourceFile}!main.backend.continuos.dbm.GeoJsonReader@{main.backend.continuos.dbm.GeoJsonReader}}
+\doxysubsubsection{\texorpdfstring{sourceFile}{sourceFile}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1continuos_1_1dbm_1_1_geo_json_reader_a70f01620e1e7f9ca0247a5855bbf7f85} 
+File main.\+backend.\+continuos.\+dbm.\+Geo\+Json\+Reader.\+source\+File\hspace{0.3cm}{\ttfamily [private]}}
+

@@ -17,6 +17,7 @@ public class DataBaseManager {
 	private Map<String, Database> databases = new HashMap<>();
 	
 	/**
+	 * Gets the only instance of the class in the program
 	 * @return the only instance of the class that can exist in the program
 	 */
 	public static DataBaseManager get_instance() {

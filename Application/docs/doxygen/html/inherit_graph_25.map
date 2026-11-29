@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$interfacemain_1_1comm_1_1products_1_1_product_data.html" title=" " alt="" coords="5,31,226,57"/>
+<area shape="rect" id="Node000001" href="$classmain_1_1comm_1_1products_1_1_fare_data.html" title=" " alt="" coords="279,5,480,32"/>
+<area shape="poly" id="edge45_Node000000_Node000001" title=" " alt="" coords="241,29,281,28,276,29,242,35"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1comm_1_1products_1_1_ticket_data.html" title=" " alt="" coords="274,56,485,83"/>
+<area shape="poly" id="edge46_Node000000_Node000002" title=" " alt="" coords="241,53,276,59,271,59,241,59"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="main.gui.panels.util.CalendarPanel.DayTableCellRenderer" name="main.gui.panels.util.CalendarPanel.DayTableCellRenderer">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,123,229,229"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="40,5,88,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,86,99,123,94,123,82,91"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="112,5,230,75"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,87,140,125,136,122,150,91"/>
+</map>

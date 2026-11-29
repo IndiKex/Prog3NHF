@@ -1,0 +1,31 @@
+<map id="main.comm.request.Request" name="main.comm.request.Request">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1220,5,1399,75"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1comm_1_1request_1_1_map_points_request.html" title=" " alt="" coords="111,176,303,261"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1203,42,996,48,737,60,608,71,490,85,390,103,316,125,277,149,244,178,240,175,274,144,314,120,389,97,489,79,608,65,737,55,995,43,1208,41"/>
+<area shape="rect" id="Node000005" href="$classmain_1_1comm_1_1request_1_1_stop_name_request.html" title=" " alt="" coords="327,176,519,261"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1203,45,1040,55,844,69,661,92,587,107,532,125,493,149,460,178,457,174,490,144,530,120,586,102,660,87,844,64,1039,50,1208,44"/>
+<area shape="rect" id="Node000006" href="$classmain_1_1comm_1_1request_1_1_ticket_add_fare_request.html" title=" " alt="" coords="543,155,709,283"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1203,48,1080,61,940,76,811,98,760,111,722,125,699,139,678,157,675,153,696,135,719,120,758,105,810,92,939,71,1080,55,1208,47"/>
+<area shape="rect" id="Node000007" href="$classmain_1_1comm_1_1request_1_1_ticket_add_ticket_request.html" title=" " alt="" coords="732,155,908,283"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1203,48,1140,59,1067,73,992,95,922,125,877,157,875,152,919,120,990,90,1065,68,1139,54,1208,47"/>
+<area shape="rect" id="Node000008" href="$classmain_1_1comm_1_1request_1_1_ticket_invalid_list_request.html" title=" " alt="" coords="932,165,1108,272"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1209,77,1164,101,1122,125,1070,168,1067,163,1119,120,1161,96,1204,79"/>
+<area shape="rect" id="Node000009" href="$classmain_1_1comm_1_1request_1_1_ticket_list_request.html" title=" " alt="" coords="1132,133,1298,304"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1287,86,1262,136,1258,131,1283,89"/>
+<area shape="rect" id="Node000010" href="$classmain_1_1comm_1_1request_1_1_ticket_valid_list_request.html" title=" " alt="" coords="1321,165,1487,272"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1336,85,1379,166,1374,164,1333,90"/>
+<area shape="rect" id="Node000011" href="$classmain_1_1comm_1_1request_1_1_user_auth_request.html" title=" " alt="" coords="1512,155,1697,283"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1413,76,1458,96,1500,120,1544,155,1539,154,1498,125,1456,101,1413,81"/>
+<area shape="rect" id="Node000012" href="$classmain_1_1comm_1_1request_1_1_user_change_password_request.html" title=" " alt="" coords="1721,155,1933,283"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1414,46,1482,56,1558,70,1635,91,1710,120,1762,155,1757,154,1707,125,1634,96,1556,76,1481,61,1414,52"/>
+<area shape="rect" id="Node000013" href="$classmain_1_1comm_1_1request_1_1_user_data_request.html" title=" " alt="" coords="1957,165,2142,272"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1413,44,1550,54,1704,70,1846,92,1903,105,1947,120,1979,140,2008,166,2002,165,1976,144,1945,125,1902,110,1845,97,1703,75,1549,60,1414,50"/>
+<area shape="rect" id="Node000014" href="$classmain_1_1comm_1_1request_1_1_user_delete_request.html" title=" " alt="" coords="2166,165,2362,272"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1413,41,1594,48,1809,61,1915,72,2012,85,2094,101,2156,120,2190,139,2220,166,2215,165,2187,144,2154,125,2093,106,2011,90,1914,77,1808,67,1593,53,1414,46"/>
+<area shape="rect" id="Node000015" href="$classmain_1_1comm_1_1request_1_1_user_regist_request.html" title=" " alt="" coords="2386,123,2582,315"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1414,38,1638,42,1917,53,2056,63,2184,77,2293,96,2375,120,2389,129,2384,128,2373,125,2292,101,2184,83,2056,69,1917,58,1638,47,1414,44"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1comm_1_1request_1_1_map_border_points_request.html" title=" " alt="" coords="5,363,198,469"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,273,132,364,128,361,175,276"/>
+<area shape="rect" id="Node000004" href="$classmain_1_1comm_1_1request_1_1_map_stop_data_request.html" title=" " alt="" coords="222,363,403,469"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="238,272,287,363,282,363,235,277"/>
+</map>

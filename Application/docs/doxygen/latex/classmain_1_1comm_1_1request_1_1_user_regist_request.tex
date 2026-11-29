@@ -1,0 +1,120 @@
+\doxysection{main.\+comm.\+request.\+User\+Regist\+Request Class Reference}
+\hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request}{}\label{classmain_1_1comm_1_1request_1_1_user_regist_request}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+
+
+Inheritance diagram for main.\+comm.\+request.\+User\+Regist\+Request:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{classmain_1_1comm_1_1request_1_1_user_regist_request__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for main.\+comm.\+request.\+User\+Regist\+Request:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_ade0d0dbd223d80b781fd098f79baf71e}{User\+Regist\+Request}} (String username, String password, String date\+Of\+Birth, String IDNumber, String address)
+\item 
+\doxymbox{\hyperlink{interfacemain_1_1comm_1_1asnwer_1_1_answer}{Answer}} \doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_aa4292e6b820e79b5a2dd88a1b63e99cd}{accept}} (\doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1_request_handler}{Request\+Handler}} handler)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+String \doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_a586f900e48d6750c447a8905f163974e}{username}}
+\item 
+String \doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_a6607c56af436384ef12946323d0718b5}{password}}
+\item 
+String \doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_ab7917e5291ff92ad6960e94ce5f5e6c8}{date\+Of\+Birth}}
+\item 
+String \doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_ad657c2f82e26a71f8ca0921d2d38c33f}{IDNumber}}
+\item 
+String \doxymbox{\hyperlink{classmain_1_1comm_1_1request_1_1_user_regist_request_a225f9c0be43f945e6588661302dde8f2}{address}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{interfacemain_1_1comm_1_1request_1_1_request}{Request} for registering a new user. 
+
+\label{classmain_1_1comm_1_1request_1_1_user_regist_request_doc-constructors}
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_ade0d0dbd223d80b781fd098f79baf71e}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!UserRegistRequest@{UserRegistRequest}}
+\index{UserRegistRequest@{UserRegistRequest}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{UserRegistRequest()}{UserRegistRequest()}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_ade0d0dbd223d80b781fd098f79baf71e} 
+main.\+comm.\+request.\+User\+Regist\+Request.\+User\+Regist\+Request (\begin{DoxyParamCaption}\item[{String}]{username}{, }\item[{String}]{password}{, }\item[{String}]{date\+Of\+Birth}{, }\item[{String}]{IDNumber}{, }\item[{String}]{address}{}\end{DoxyParamCaption})}
+
+Creates the request. 
+\begin{DoxyParams}{Parameters}
+{\em username} & the username of the new user \\
+\hline
+{\em password} & the password of the new user \\
+\hline
+{\em date\+Of\+Birth} & the date of birth of the new user \\
+\hline
+{\em IDNumber} & the ID number of the new user \\
+\hline
+{\em address} & the address of the new user \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1comm_1_1request_1_1_user_regist_request_doc-func-members}
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_aa4292e6b820e79b5a2dd88a1b63e99cd}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!accept@{accept}}
+\index{accept@{accept}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{accept()}{accept()}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_aa4292e6b820e79b5a2dd88a1b63e99cd} 
+\doxymbox{\hyperlink{interfacemain_1_1comm_1_1asnwer_1_1_answer}{Answer}} main.\+comm.\+request.\+User\+Regist\+Request.\+accept (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmain_1_1backend_1_1continuos_1_1_request_handler}{Request\+Handler}}}]{handler}{}\end{DoxyParamCaption})}
+
+Lets the handler execute the request. 
+\begin{DoxyParams}{Parameters}
+{\em handler} & the handler that executes the request \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the answer of the handler 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1comm_1_1request_1_1_request_aa4e97de27caeb9b18b12a1bc3c36f180}{main.\+comm.\+request.\+Request}}.
+
+
+
+\label{classmain_1_1comm_1_1request_1_1_user_regist_request_doc-variable-members}
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_a225f9c0be43f945e6588661302dde8f2}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!address@{address}}
+\index{address@{address}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{address}{address}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_a225f9c0be43f945e6588661302dde8f2} 
+String main.\+comm.\+request.\+User\+Regist\+Request.\+address}
+
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_ab7917e5291ff92ad6960e94ce5f5e6c8}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!dateOfBirth@{dateOfBirth}}
+\index{dateOfBirth@{dateOfBirth}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{dateOfBirth}{dateOfBirth}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_ab7917e5291ff92ad6960e94ce5f5e6c8} 
+String main.\+comm.\+request.\+User\+Regist\+Request.\+date\+Of\+Birth}
+
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_ad657c2f82e26a71f8ca0921d2d38c33f}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!IDNumber@{IDNumber}}
+\index{IDNumber@{IDNumber}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{IDNumber}{IDNumber}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_ad657c2f82e26a71f8ca0921d2d38c33f} 
+String main.\+comm.\+request.\+User\+Regist\+Request.\+IDNumber}
+
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_a6607c56af436384ef12946323d0718b5}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!password@{password}}
+\index{password@{password}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{password}{password}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_a6607c56af436384ef12946323d0718b5} 
+String main.\+comm.\+request.\+User\+Regist\+Request.\+password}
+
+\Hypertarget{classmain_1_1comm_1_1request_1_1_user_regist_request_a586f900e48d6750c447a8905f163974e}\index{main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}!username@{username}}
+\index{username@{username}!main.comm.request.UserRegistRequest@{main.comm.request.UserRegistRequest}}
+\doxysubsubsection{\texorpdfstring{username}{username}}
+{\footnotesize\ttfamily \label{classmain_1_1comm_1_1request_1_1_user_regist_request_a586f900e48d6750c447a8905f163974e} 
+String main.\+comm.\+request.\+User\+Regist\+Request.\+username}
+

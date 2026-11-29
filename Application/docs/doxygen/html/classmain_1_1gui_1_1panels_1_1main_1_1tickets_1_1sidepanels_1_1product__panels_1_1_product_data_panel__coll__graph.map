@@ -1,0 +1,7 @@
+<map id="main.gui.panels.main.tickets.sidepanels.product_panels.ProductDataPanel" name="main.gui.panels.main.tickets.sidepanels.product_panels.ProductDataPanel">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,144,295,229"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="52,16,102,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,96,130,144,125,145,101,101"/>
+<area shape="rect" id="Node000003" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="126,5,323,96"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,107,175,146,171,143,191,111"/>
+</map>

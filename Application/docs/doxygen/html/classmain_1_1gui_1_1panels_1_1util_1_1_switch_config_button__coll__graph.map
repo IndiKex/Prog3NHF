@@ -1,0 +1,7 @@
+<map id="main.gui.panels.util.SwitchConfigButton" name="main.gui.panels.util.SwitchConfigButton">
+<area shape="rect" id="Node000001" title=" " alt="" coords="24,144,191,443"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,16,61,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,97,65,144,59,145,48,102"/>
+<area shape="rect" id="Node000003" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="86,5,282,96"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,107,157,145,152,143,164,112"/>
+</map>

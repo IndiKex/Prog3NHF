@@ -1,0 +1,13 @@
+<map id="main.gui.panels.util.SwitchConfigPanel&lt; E extends Enum&lt; E &gt; &gt;" name="main.gui.panels.util.SwitchConfigPanel&lt; E extends Enum&lt; E &gt; &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="140,341,375,747"/>
+<area shape="rect" id="Node000005" href="$classmain_1_1gui_1_1panels_1_1main_1_1menu_1_1config_1_1_menu_config_panel.html" title=" " alt="" coords="5,795,240,901"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="163,758,148,797,143,794,160,762"/>
+<area shape="rect" id="Node000006" href="$classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1config_1_1_tickets_config_panel.html" title=" " alt="" coords="264,795,520,901"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="355,758,372,796,366,794,352,763"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1gui_1_1panels_1_1util_1_1_visible_j_panel.html" title=" " alt="" coords="174,144,340,293"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,306,260,342,255,341,257,311"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="159,16,209,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,96,227,144,222,144,205,102"/>
+<area shape="rect" id="Node000004" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="234,5,430,96"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="305,112,293,145,288,143,307,107"/>
+</map>

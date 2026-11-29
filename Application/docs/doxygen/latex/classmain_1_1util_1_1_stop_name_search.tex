@@ -1,0 +1,58 @@
+\doxysection{main.\+util.\+Stop\+Name\+Search Class Reference}
+\hypertarget{classmain_1_1util_1_1_stop_name_search}{}\label{classmain_1_1util_1_1_stop_name_search}\index{main.util.StopNameSearch@{main.util.StopNameSearch}}
+
+
+Collaboration diagram for main.\+util.\+Stop\+Name\+Search:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{classmain_1_1util_1_1_stop_name_search__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static List$<$ String $>$ \doxymbox{\hyperlink{classmain_1_1util_1_1_stop_name_search_a2c62cf38ec1e0faeecb50262beda682b}{search}} (String current\+Name, List$<$ String $>$ stop\+Names)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int \doxymbox{\hyperlink{classmain_1_1util_1_1_stop_name_search_a0d8a260488e624fbdb4c754ef43bfe1a}{count\+Matching\+Letters}} (String base, String compare)
+\end{DoxyCompactItemize}
+
+
+\label{classmain_1_1util_1_1_stop_name_search_doc-func-members}
+\Hypertarget{classmain_1_1util_1_1_stop_name_search_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1util_1_1_stop_name_search_a0d8a260488e624fbdb4c754ef43bfe1a}\index{main.util.StopNameSearch@{main.util.StopNameSearch}!countMatchingLetters@{countMatchingLetters}}
+\index{countMatchingLetters@{countMatchingLetters}!main.util.StopNameSearch@{main.util.StopNameSearch}}
+\doxysubsubsection{\texorpdfstring{countMatchingLetters()}{countMatchingLetters()}}
+{\footnotesize\ttfamily \label{classmain_1_1util_1_1_stop_name_search_a0d8a260488e624fbdb4c754ef43bfe1a} 
+int main.\+util.\+Stop\+Name\+Search.\+count\+Matching\+Letters (\begin{DoxyParamCaption}\item[{String}]{base}{, }\item[{String}]{compare}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Calculates the number of matching letters the comparing string can take away from the base string. 
+\begin{DoxyParams}{Parameters}
+{\em base} & the base String of the operation \\
+\hline
+{\em compare} & the String that gets compared to the base \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+number of letters the comparing string can take away from the base string 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1util_1_1_stop_name_search_a2c62cf38ec1e0faeecb50262beda682b}\index{main.util.StopNameSearch@{main.util.StopNameSearch}!search@{search}}
+\index{search@{search}!main.util.StopNameSearch@{main.util.StopNameSearch}}
+\doxysubsubsection{\texorpdfstring{search()}{search()}}
+{\footnotesize\ttfamily \label{classmain_1_1util_1_1_stop_name_search_a2c62cf38ec1e0faeecb50262beda682b} 
+List$<$ String $>$ main.\+util.\+Stop\+Name\+Search.\+search (\begin{DoxyParamCaption}\item[{String}]{current\+Name}{, }\item[{List$<$ String $>$}]{stop\+Names}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Returns a sorted copy of the given list based on how close is the given String to each element with a non disclosed algorithm. 
+\begin{DoxyParams}{Parameters}
+{\em current\+Name} & the name we want to sort by -\/ search by \\
+\hline
+{\em stop\+Names} & the list of elements we want to sort \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+sorted copy of the given list 
+\end{DoxyReturn}

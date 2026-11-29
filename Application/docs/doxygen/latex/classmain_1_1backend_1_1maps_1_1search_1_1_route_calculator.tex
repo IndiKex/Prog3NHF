@@ -1,0 +1,60 @@
+\doxysection{main.\+backend.\+maps.\+search.\+Route\+Calculator Class Reference}
+\hypertarget{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator}{}\label{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator}\index{main.backend.maps.search.RouteCalculator@{main.backend.maps.search.RouteCalculator}}
+
+
+Collaboration diagram for main.\+backend.\+maps.\+search.\+Route\+Calculator:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=243pt]{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1search_1_1_search_route}{Search\+Route}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_ac0bca1c9b95df698a031d8bedc990acc}{calculate\+Route}} (\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model}{Map\+Model}} map\+Model, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} first\+Stop, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} last\+Stop, Local\+Date\+Time start\+Time)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_a61a2b23a660857b4a0785697b86722e9}{order\+Search\+Routes\+By\+Departure}} (List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1search_1_1_search_route}{Search\+Route}} $>$ search\+Routes)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Static class for calculating routes between stops. 
+
+\label{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_doc-func-members}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_ac0bca1c9b95df698a031d8bedc990acc}\index{main.backend.maps.search.RouteCalculator@{main.backend.maps.search.RouteCalculator}!calculateRoute@{calculateRoute}}
+\index{calculateRoute@{calculateRoute}!main.backend.maps.search.RouteCalculator@{main.backend.maps.search.RouteCalculator}}
+\doxysubsubsection{\texorpdfstring{calculateRoute()}{calculateRoute()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_ac0bca1c9b95df698a031d8bedc990acc} 
+List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1search_1_1_search_route}{Search\+Route}} $>$ main.\+backend.\+maps.\+search.\+Route\+Calculator.\+calculate\+Route (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model}{Map\+Model}}}]{map\+Model}{, }\item[{\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}}}]{first\+Stop}{, }\item[{\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}}}]{last\+Stop}{, }\item[{Local\+Date\+Time}]{start\+Time}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Searches the trips that go from a stop to another and depart after the given time. 
+\begin{DoxyParams}{Parameters}
+{\em map\+Model} & the map to search in \\
+\hline
+{\em first\+Stop} & the stop to start from \\
+\hline
+{\em last\+Stop} & the stop to arrive to \\
+\hline
+{\em start\+Time} & the earliest time of departure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the found routes ordered by their departure 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_a61a2b23a660857b4a0785697b86722e9}\index{main.backend.maps.search.RouteCalculator@{main.backend.maps.search.RouteCalculator}!orderSearchRoutesByDeparture@{orderSearchRoutesByDeparture}}
+\index{orderSearchRoutesByDeparture@{orderSearchRoutesByDeparture}!main.backend.maps.search.RouteCalculator@{main.backend.maps.search.RouteCalculator}}
+\doxysubsubsection{\texorpdfstring{orderSearchRoutesByDeparture()}{orderSearchRoutesByDeparture()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1search_1_1_route_calculator_a61a2b23a660857b4a0785697b86722e9} 
+void main.\+backend.\+maps.\+search.\+Route\+Calculator.\+order\+Search\+Routes\+By\+Departure (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1search_1_1_search_route}{Search\+Route}} $>$}]{search\+Routes}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Orders the routes by their departure, the earliest first. 
+\begin{DoxyParams}{Parameters}
+{\em search\+Routes} & the list to order \\
+\hline
+\end{DoxyParams}

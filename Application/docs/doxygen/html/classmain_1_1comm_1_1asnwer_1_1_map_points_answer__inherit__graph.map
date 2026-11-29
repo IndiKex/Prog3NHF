@@ -1,0 +1,9 @@
+<map id="main.comm.asnwer.MapPointsAnswer" name="main.comm.asnwer.MapPointsAnswer">
+<area shape="rect" id="Node000001" title=" " alt="" coords="111,123,302,251"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1comm_1_1asnwer_1_1_map_border_points_answer.html" title=" " alt="" coords="5,299,197,384"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,261,132,301,128,297,153,264"/>
+<area shape="rect" id="Node000004" href="$classmain_1_1comm_1_1asnwer_1_1_map_stop_data_answer.html" title=" " alt="" coords="222,299,402,384"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="259,260,286,299,281,298,257,265"/>
+<area shape="rect" id="Node000002" href="$interfacemain_1_1comm_1_1asnwer_1_1_answer.html" title=" " alt="" coords="120,5,293,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,87,209,124,204,122,206,92"/>
+</map>

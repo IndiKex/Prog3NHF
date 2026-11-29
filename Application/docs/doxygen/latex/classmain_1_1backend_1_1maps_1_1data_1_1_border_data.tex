@@ -1,0 +1,196 @@
+\doxysection{main.\+backend.\+maps.\+data.\+Border\+Data Class Reference}
+\hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data}{}\label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+
+
+Collaboration diagram for main.\+backend.\+maps.\+data.\+Border\+Data:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ Point $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a1dc95047632fb2fb491724038b51b4dc}{optimize\+Points}} (Rectangle bounding\+Box)
+\item 
+List$<$ Point $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a04dd5cfffbb25063d881ff2b063909e1}{get\+Points}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_acea3c32054fb4a9f969274fb9de50c54}{set\+Points}} (List$<$ Point $>$ points)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_acfbae7e8dd30a58e6d01fb6044822c22}{calculate\+Bounds}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a20d0a43b054ffdd0abe3cf5ab46d60cc}{Border\+Data}} \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_ae894a9d4b0dd93a636d00921069aa8ed}{load}} (File file)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a20d0a43b054ffdd0abe3cf5ab46d60cc}{Border\+Data}} ()
+\item 
+boolean \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_ae40120bda66ab4ed12bbcf69cb4c4275}{contains}} (Rectangle rect, Point point)
+\item 
+boolean \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_aeb5623ca0aa6395c18dfda4c84e2ebe4}{intersects}} (Rectangle rect1, Rectangle rect2)
+\item 
+boolean \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a37b7f93bcc9e41d784e15437144dfc1a}{intersectsX}} (Rectangle rect1, Rectangle rect2)
+\item 
+boolean \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a6fb8726d2e7e5bed52bb57e0b21b9dba}{intersectsY}} (Rectangle rect1, Rectangle rect2)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List$<$ Point $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_abf62bc1039b41ba648151f1891d3d94f}{points}}
+\item 
+Rectangle \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_afb1cad5ca7231f1d6911460b0e5f2df1}{bounds}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Holds the points of a border of an area, and can reduce them for drawing. 
+
+\label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_doc-constructors}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a20d0a43b054ffdd0abe3cf5ab46d60cc}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!BorderData@{BorderData}}
+\index{BorderData@{BorderData}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{BorderData()}{BorderData()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a20d0a43b054ffdd0abe3cf5ab46d60cc} 
+main.\+backend.\+maps.\+data.\+Border\+Data.\+Border\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Hides the constructor from the outside, so the objects can only be created by loading them. 
+
+\label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_doc-func-members}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_acfbae7e8dd30a58e6d01fb6044822c22}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!calculateBounds@{calculateBounds}}
+\index{calculateBounds@{calculateBounds}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{calculateBounds()}{calculateBounds()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_acfbae7e8dd30a58e6d01fb6044822c22} 
+void main.\+backend.\+maps.\+data.\+Border\+Data.\+calculate\+Bounds (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Calculates the smallest rectangle that contains every point of the border. The y of the rectangle is its top. \Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_ae40120bda66ab4ed12bbcf69cb4c4275}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!contains@{contains}}
+\index{contains@{contains}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_ae40120bda66ab4ed12bbcf69cb4c4275} 
+boolean main.\+backend.\+maps.\+data.\+Border\+Data.\+contains (\begin{DoxyParamCaption}\item[{Rectangle}]{rect}{, }\item[{Point}]{point}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Checks if a point is inside a rectangle. 
+\begin{DoxyParams}{Parameters}
+{\em rect} & \\
+\hline
+{\em point} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the point is inside the rectangle 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a04dd5cfffbb25063d881ff2b063909e1}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!getPoints@{getPoints}}
+\index{getPoints@{getPoints}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{getPoints()}{getPoints()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a04dd5cfffbb25063d881ff2b063909e1} 
+List$<$ Point $>$ main.\+backend.\+maps.\+data.\+Border\+Data.\+get\+Points (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+points attribute of the object 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_aeb5623ca0aa6395c18dfda4c84e2ebe4}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!intersects@{intersects}}
+\index{intersects@{intersects}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{intersects()}{intersects()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_aeb5623ca0aa6395c18dfda4c84e2ebe4} 
+boolean main.\+backend.\+maps.\+data.\+Border\+Data.\+intersects (\begin{DoxyParamCaption}\item[{Rectangle}]{rect1}{, }\item[{Rectangle}]{rect2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Checks if two rectangles overlap. 
+\begin{DoxyParams}{Parameters}
+{\em rect1} & \\
+\hline
+{\em rect2} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the rectangles overlap 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a37b7f93bcc9e41d784e15437144dfc1a}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!intersectsX@{intersectsX}}
+\index{intersectsX@{intersectsX}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{intersectsX()}{intersectsX()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a37b7f93bcc9e41d784e15437144dfc1a} 
+boolean main.\+backend.\+maps.\+data.\+Border\+Data.\+intersectsX (\begin{DoxyParamCaption}\item[{Rectangle}]{rect1}{, }\item[{Rectangle}]{rect2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Checks if two rectangles overlap on the x axis. 
+\begin{DoxyParams}{Parameters}
+{\em rect1} & \\
+\hline
+{\em rect2} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the rectangles overlap on the x axis 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a6fb8726d2e7e5bed52bb57e0b21b9dba}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!intersectsY@{intersectsY}}
+\index{intersectsY@{intersectsY}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{intersectsY()}{intersectsY()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a6fb8726d2e7e5bed52bb57e0b21b9dba} 
+boolean main.\+backend.\+maps.\+data.\+Border\+Data.\+intersectsY (\begin{DoxyParamCaption}\item[{Rectangle}]{rect1}{, }\item[{Rectangle}]{rect2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Checks if two rectangles overlap on the y axis. 
+\begin{DoxyParams}{Parameters}
+{\em rect1} & \\
+\hline
+{\em rect2} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the rectangles overlap on the y axis 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_ae894a9d4b0dd93a636d00921069aa8ed}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!load@{load}}
+\index{load@{load}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_ae894a9d4b0dd93a636d00921069aa8ed} 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a20d0a43b054ffdd0abe3cf5ab46d60cc}{Border\+Data}} main.\+backend.\+maps.\+data.\+Border\+Data.\+load (\begin{DoxyParamCaption}\item[{File}]{file}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Loads the border data from a Geo\+JSON file. 
+\begin{DoxyParams}{Parameters}
+{\em file} & the file to load from \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the loaded border data 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a1dc95047632fb2fb491724038b51b4dc}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!optimizePoints@{optimizePoints}}
+\index{optimizePoints@{optimizePoints}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{optimizePoints()}{optimizePoints()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_a1dc95047632fb2fb491724038b51b4dc} 
+List$<$ Point $>$ main.\+backend.\+maps.\+data.\+Border\+Data.\+optimize\+Points (\begin{DoxyParamCaption}\item[{Rectangle}]{bounding\+Box}{}\end{DoxyParamCaption})}
+
+Creates a reduced list of the border points for drawing. Points far from the bounding box are thinned out more than the ones inside it. 
+\begin{DoxyParams}{Parameters}
+{\em bounding\+Box} & the part of the map that is visible \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the reduced list of points, empty if the border is not in the bounding box 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_acea3c32054fb4a9f969274fb9de50c54}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!setPoints@{setPoints}}
+\index{setPoints@{setPoints}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{setPoints()}{setPoints()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_acea3c32054fb4a9f969274fb9de50c54} 
+void main.\+backend.\+maps.\+data.\+Border\+Data.\+set\+Points (\begin{DoxyParamCaption}\item[{List$<$ Point $>$}]{points}{}\end{DoxyParamCaption})}
+
+Sets the points attribute of the object and recalculates the bounds. 
+\begin{DoxyParams}{Parameters}
+{\em points} & \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_doc-variable-members}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_afb1cad5ca7231f1d6911460b0e5f2df1}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!bounds@{bounds}}
+\index{bounds@{bounds}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{bounds}{bounds}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_afb1cad5ca7231f1d6911460b0e5f2df1} 
+Rectangle main.\+backend.\+maps.\+data.\+Border\+Data.\+bounds\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_abf62bc1039b41ba648151f1891d3d94f}\index{main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}!points@{points}}
+\index{points@{points}!main.backend.maps.data.BorderData@{main.backend.maps.data.BorderData}}
+\doxysubsubsection{\texorpdfstring{points}{points}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1data_1_1_border_data_abf62bc1039b41ba648151f1891d3d94f} 
+List$<$Point$>$ main.\+backend.\+maps.\+data.\+Border\+Data.\+points\hspace{0.3cm}{\ttfamily [private]}}
+

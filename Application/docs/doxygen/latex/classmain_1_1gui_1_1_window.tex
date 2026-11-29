@@ -1,0 +1,226 @@
+\doxysection{main.\+gui.\+Window Class Reference}
+\hypertarget{classmain_1_1gui_1_1_window}{}\label{classmain_1_1gui_1_1_window}\index{main.gui.Window@{main.gui.Window}}
+
+
+Inheritance diagram for main.\+gui.\+Window:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classmain_1_1gui_1_1_window__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for main.\+gui.\+Window:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a8c45a6906febf8a63653b9a590e36a3d}{refresh\+Colors}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_adb1a4501957e973fe8fbdb6315b0b710}{refresh\+Language}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_afac152ff2c8643931f642332d0dc2baa}{initialize}} (\doxymbox{\hyperlink{interfacemain_1_1backend_1_1_backend}{Backend}} backend, Runnable on\+Exit\+Function)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a416456ba8bcb010c6d7c7b9aea69e16c}{start}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_af9d17066abc79fe7e2831fd33bb8aa1b}{close}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a2b2b6f6727e300e977eb4bdca7559aae}{update\+Main\+Panels}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config}{Config}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a7af8727202b96e1530ae9f32eefc5466}{get\+Config}} ()
+\item 
+static \doxymbox{\hyperlink{classmain_1_1gui_1_1_window}{Window}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_ae10d08f7b8cf52c543524a1b7e8159d3}{get\+\_\+instance}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a01a23f091aab12c71715171337207cdb}{add\+Function\+To\+Close}} (Runnable on\+Exit\+Function)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a7da882e1a6fd831af9ea14753abb9ef0}{initialize\+Panels}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a317fa30a1c9c02341b9bb279f49371f0}{initialize\+Side\+Bar\+Panel}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a790c9c7d138c01aa16f2cf323b9c2215}{initialize\+Main\+Panels}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{enummain_1_1gui_1_1enums_1_1_main_panels}{Main\+Panels}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_ad3a611992e5ab351ecfe84bacd3efa5f}{current\+Main\+Panel\+ID}} = \doxymbox{\hyperlink{enummain_1_1gui_1_1enums_1_1_main_panels_aedd4c87811d5ab6fce98ee51a6b590c6}{Main\+Panels.\+MAP}}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_side_bar_panel}{Side\+Bar\+Panel}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a99a4861a3d0f285857e8875c6617c3bc}{side\+Bar\+Panel}}
+\item 
+JPanel \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_af4ce973cc26f5a762541de9d789e4e10}{main\+Panel\+Container\+Holder}}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1_main_panel_container}{Main\+Panel\+Container}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a4e219fcc1ff99e9f0e074aebe26f07c8}{main\+Panel\+Container}}
+\item 
+JFrame \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_ad308c0233eb60a823ca688d0af7ea4ae}{main\+Frame}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1gui_1_1_window}{Window}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a0d968bfc831e7602516b9478c57333c3}{\+\_\+instance}}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config}{Config}} \doxymbox{\hyperlink{classmain_1_1gui_1_1_window_a6d24c276adb7c06d7c959649f5017203}{config}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class that implements the \doxylink{interfacemain_1_1gui_1_1_g_u_i}{GUI} interface. 
+
+\label{classmain_1_1gui_1_1_window_doc-func-members}
+\Hypertarget{classmain_1_1gui_1_1_window_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1gui_1_1_window_a01a23f091aab12c71715171337207cdb}\index{main.gui.Window@{main.gui.Window}!addFunctionToClose@{addFunctionToClose}}
+\index{addFunctionToClose@{addFunctionToClose}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{addFunctionToClose()}{addFunctionToClose()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a01a23f091aab12c71715171337207cdb} 
+void main.\+gui.\+Window.\+add\+Function\+To\+Close (\begin{DoxyParamCaption}\item[{Runnable}]{on\+Exit\+Function}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Sets the given function to run when the window closes. 
+\begin{DoxyParams}{Parameters}
+{\em on\+Exit\+Function} & the function to run \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1gui_1_1_window_af9d17066abc79fe7e2831fd33bb8aa1b}\index{main.gui.Window@{main.gui.Window}!close@{close}}
+\index{close@{close}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_af9d17066abc79fe7e2831fd33bb8aa1b} 
+void main.\+gui.\+Window.\+close (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Closes the program, saves config file. 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1_g_u_i_ac26d508d97d2b8f9f7a1f6123160f02d}{main.\+gui.\+GUI}}.
+
+\Hypertarget{classmain_1_1gui_1_1_window_ae10d08f7b8cf52c543524a1b7e8159d3}\index{main.gui.Window@{main.gui.Window}!get\_instance@{get\_instance}}
+\index{get\_instance@{get\_instance}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{get\_instance()}{get\_instance()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_ae10d08f7b8cf52c543524a1b7e8159d3} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1_window}{Window}} main.\+gui.\+Window.\+get\+\_\+instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyReturn}{Returns}
+the only working window in the whole a program 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1_window_a7af8727202b96e1530ae9f32eefc5466}\index{main.gui.Window@{main.gui.Window}!getConfig@{getConfig}}
+\index{getConfig@{getConfig}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{getConfig()}{getConfig()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a7af8727202b96e1530ae9f32eefc5466} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config}{Config}} main.\+gui.\+Window.\+get\+Config (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyReturn}{Returns}
+currently active \doxylink{classmain_1_1gui_1_1config_1_1_config}{Config} class of the \doxylink{classmain_1_1gui_1_1_window}{Window} class 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1_window_afac152ff2c8643931f642332d0dc2baa}\index{main.gui.Window@{main.gui.Window}!initialize@{initialize}}
+\index{initialize@{initialize}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_afac152ff2c8643931f642332d0dc2baa} 
+void main.\+gui.\+Window.\+initialize (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{interfacemain_1_1backend_1_1_backend}{Backend}}}]{backend}{, }\item[{Runnable}]{on\+Exit\+Function}{}\end{DoxyParamCaption})}
+
+Initializes the window, reads the config file and initializes panels. 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1_g_u_i_aa4d4e23660a52b8b3c038b39f7316df4}{main.\+gui.\+GUI}}.
+
+\Hypertarget{classmain_1_1gui_1_1_window_a790c9c7d138c01aa16f2cf323b9c2215}\index{main.gui.Window@{main.gui.Window}!initializeMainPanels@{initializeMainPanels}}
+\index{initializeMainPanels@{initializeMainPanels}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{initializeMainPanels()}{initializeMainPanels()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a790c9c7d138c01aa16f2cf323b9c2215} 
+void main.\+gui.\+Window.\+initialize\+Main\+Panels (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Initializes the main panel container. \Hypertarget{classmain_1_1gui_1_1_window_a7da882e1a6fd831af9ea14753abb9ef0}\index{main.gui.Window@{main.gui.Window}!initializePanels@{initializePanels}}
+\index{initializePanels@{initializePanels}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{initializePanels()}{initializePanels()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a7da882e1a6fd831af9ea14753abb9ef0} 
+void main.\+gui.\+Window.\+initialize\+Panels (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Initializes the panels recirsively. Sidebar panel, then main panels. \Hypertarget{classmain_1_1gui_1_1_window_a317fa30a1c9c02341b9bb279f49371f0}\index{main.gui.Window@{main.gui.Window}!initializeSideBarPanel@{initializeSideBarPanel}}
+\index{initializeSideBarPanel@{initializeSideBarPanel}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{initializeSideBarPanel()}{initializeSideBarPanel()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a317fa30a1c9c02341b9bb279f49371f0} 
+void main.\+gui.\+Window.\+initialize\+Side\+Bar\+Panel (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Initializes the sidebar panel. \Hypertarget{classmain_1_1gui_1_1_window_a8c45a6906febf8a63653b9a590e36a3d}\index{main.gui.Window@{main.gui.Window}!refreshColors@{refreshColors}}
+\index{refreshColors@{refreshColors}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{refreshColors()}{refreshColors()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a8c45a6906febf8a63653b9a590e36a3d} 
+void main.\+gui.\+Window.\+refresh\+Colors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Colors method 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable_aad000ea0f539439febed672b2883d990}{main.\+gui.\+panels.\+util.\+Refreshable}}.
+
+\Hypertarget{classmain_1_1gui_1_1_window_adb1a4501957e973fe8fbdb6315b0b710}\index{main.gui.Window@{main.gui.Window}!refreshLanguage@{refreshLanguage}}
+\index{refreshLanguage@{refreshLanguage}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{refreshLanguage()}{refreshLanguage()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_adb1a4501957e973fe8fbdb6315b0b710} 
+void main.\+gui.\+Window.\+refresh\+Language (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Language method 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable_a71f42a0f03bbb07d37f5ebbd3754f548}{main.\+gui.\+panels.\+util.\+Refreshable}}.
+
+\Hypertarget{classmain_1_1gui_1_1_window_a416456ba8bcb010c6d7c7b9aea69e16c}\index{main.gui.Window@{main.gui.Window}!start@{start}}
+\index{start@{start}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a416456ba8bcb010c6d7c7b9aea69e16c} 
+void main.\+gui.\+Window.\+start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Starts the window, shows the frame 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1_g_u_i_aa96c65da1fb1f98f5365b8b127cb8f04}{main.\+gui.\+GUI}}.
+
+\Hypertarget{classmain_1_1gui_1_1_window_a2b2b6f6727e300e977eb4bdca7559aae}\index{main.gui.Window@{main.gui.Window}!updateMainPanels@{updateMainPanels}}
+\index{updateMainPanels@{updateMainPanels}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{updateMainPanels()}{updateMainPanels()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a2b2b6f6727e300e977eb4bdca7559aae} 
+void main.\+gui.\+Window.\+update\+Main\+Panels (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Switches the main panel to the chosen one. 
+
+\label{classmain_1_1gui_1_1_window_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1_window_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1_window_a0d968bfc831e7602516b9478c57333c3}\index{main.gui.Window@{main.gui.Window}!\_instance@{\_instance}}
+\index{\_instance@{\_instance}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{\_instance}{\_instance}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a0d968bfc831e7602516b9478c57333c3} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1_window}{Window}} main.\+gui.\+Window.\+\_\+instance\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1_window_a6d24c276adb7c06d7c959649f5017203}\index{main.gui.Window@{main.gui.Window}!config@{config}}
+\index{config@{config}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{config}{config}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a6d24c276adb7c06d7c959649f5017203} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1config_1_1_config}{Config}} main.\+gui.\+Window.\+config\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1_window_ad3a611992e5ab351ecfe84bacd3efa5f}\index{main.gui.Window@{main.gui.Window}!currentMainPanelID@{currentMainPanelID}}
+\index{currentMainPanelID@{currentMainPanelID}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{currentMainPanelID}{currentMainPanelID}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_ad3a611992e5ab351ecfe84bacd3efa5f} 
+\doxymbox{\hyperlink{enummain_1_1gui_1_1enums_1_1_main_panels}{Main\+Panels}} main.\+gui.\+Window.\+current\+Main\+Panel\+ID = \doxymbox{\hyperlink{enummain_1_1gui_1_1enums_1_1_main_panels_aedd4c87811d5ab6fce98ee51a6b590c6}{Main\+Panels.\+MAP}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1_window_ad308c0233eb60a823ca688d0af7ea4ae}\index{main.gui.Window@{main.gui.Window}!mainFrame@{mainFrame}}
+\index{mainFrame@{mainFrame}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{mainFrame}{mainFrame}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_ad308c0233eb60a823ca688d0af7ea4ae} 
+JFrame main.\+gui.\+Window.\+main\+Frame\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1_window_a4e219fcc1ff99e9f0e074aebe26f07c8}\index{main.gui.Window@{main.gui.Window}!mainPanelContainer@{mainPanelContainer}}
+\index{mainPanelContainer@{mainPanelContainer}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{mainPanelContainer}{mainPanelContainer}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a4e219fcc1ff99e9f0e074aebe26f07c8} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1_main_panel_container}{Main\+Panel\+Container}} main.\+gui.\+Window.\+main\+Panel\+Container\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1_window_af4ce973cc26f5a762541de9d789e4e10}\index{main.gui.Window@{main.gui.Window}!mainPanelContainerHolder@{mainPanelContainerHolder}}
+\index{mainPanelContainerHolder@{mainPanelContainerHolder}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{mainPanelContainerHolder}{mainPanelContainerHolder}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_af4ce973cc26f5a762541de9d789e4e10} 
+JPanel main.\+gui.\+Window.\+main\+Panel\+Container\+Holder\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1_window_a99a4861a3d0f285857e8875c6617c3bc}\index{main.gui.Window@{main.gui.Window}!sideBarPanel@{sideBarPanel}}
+\index{sideBarPanel@{sideBarPanel}!main.gui.Window@{main.gui.Window}}
+\doxysubsubsection{\texorpdfstring{sideBarPanel}{sideBarPanel}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1_window_a99a4861a3d0f285857e8875c6617c3bc} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1sidebar_1_1_side_bar_panel}{Side\+Bar\+Panel}} main.\+gui.\+Window.\+side\+Bar\+Panel\hspace{0.3cm}{\ttfamily [private]}}
+

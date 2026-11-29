@@ -1,0 +1,13 @@
+<map id="main.backend.continuos.dbm.AbstractDatabase" name="main.backend.continuos.dbm.AbstractDatabase">
+<area shape="rect" id="Node000001" title=" " alt="" coords="215,267,399,587"/>
+<area shape="rect" id="Node000004" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_fare_database.html" title=" " alt="" coords="5,645,190,731"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="208,552,133,648,129,644,203,555"/>
+<area shape="rect" id="Node000005" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_ticket_database.html" title=" " alt="" coords="215,635,399,741"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="309,600,309,637,305,634,305,604"/>
+<area shape="rect" id="Node000006" href="$classmain_1_1backend_1_1continuos_1_1dbm_1_1_user_database.html" title=" " alt="" coords="424,635,609,741"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="410,551,477,635,472,634,408,556"/>
+<area shape="rect" id="Node000002" href="$interfacemain_1_1backend_1_1continuos_1_1dbm_1_1_database.html" title=" " alt="" coords="137,5,322,219"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,231,270,267,265,267,259,236"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="346,77,423,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="374,158,349,268,344,266,371,163"/>
+</map>

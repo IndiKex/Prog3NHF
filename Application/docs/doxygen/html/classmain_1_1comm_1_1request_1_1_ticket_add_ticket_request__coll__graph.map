@@ -1,0 +1,9 @@
+<map id="main.comm.request.TicketAddTicketRequest" name="main.comm.request.TicketAddTicketRequest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="71,393,247,500"/>
+<area shape="rect" id="Node000002" href="$interfacemain_1_1comm_1_1request_1_1_request.html" title=" " alt="" coords="5,188,184,257"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,270,146,393,141,394,107,274"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1comm_1_1products_1_1_ticket_data.html" title=" " alt="" coords="208,124,408,321"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,319,205,381,201,378,240,323"/>
+<area shape="rect" id="Node000004" href="$interfacemain_1_1comm_1_1products_1_1_product_data.html" title=" " alt="" coords="203,5,413,75"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="309,87,311,125,305,123,307,92"/>
+</map>

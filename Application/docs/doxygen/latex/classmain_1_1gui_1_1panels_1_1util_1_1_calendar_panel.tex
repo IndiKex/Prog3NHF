@@ -1,0 +1,186 @@
+\doxysection{main.\+gui.\+panels.\+util.\+Calendar\+Panel Class Reference}
+\hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel}{}\label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+
+
+Inheritance diagram for main.\+gui.\+panels.\+util.\+Calendar\+Panel:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=284pt]{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for main.\+gui.\+panels.\+util.\+Calendar\+Panel:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_month_table_model}{Month\+Table\+Model}}
+\item 
+class \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_day_table_cell_renderer}{Day\+Table\+Cell\+Renderer}}
+\item 
+interface \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a7d847cbb3e0bd244ae56503d27a412b1}{Calendar\+Panel}} (Local\+Date current\+Date, \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}} calendar\+Date\+Listener)
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ac822ff7977d888039b6adc7d17d9b00b}{Calendar\+Panel}} (\doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}} calendar\+Date\+Listener)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_af5bff33162589772e8e76dd8000488c0}{refresh\+Colors}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_aa7009ded627489fc9bafe9a568a71255}{refresh\+Language}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a43849533cc8d0aa87899758e3dae5f63}{init\+Table}} ()
+\item 
+List$<$ Local\+Date $>$ \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ac7e467b862a05f018c6e3bb6ed3679ce}{calculate\+Month\+Dates}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a339b59ac7ef810b271c3519138cb02f6}{init\+Panels}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_aaeea560f844fa0a8760ba4979eaa1dfb}{adjust\+Year\+Label}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a5114a9a779e11320d446aad1dbe06df0}{update\+Labels}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+JPanel \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_af6dcd68e9f2d5b2505fa7cd47afdf3d5}{lower\+Panel}}
+\item 
+Local\+Date \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a4286bae9c770f6ed2f5d9259fcee1c3f}{current\+Date}}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_text_field}{Text\+Field}} \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a939d447e6d71ef3d8149213ec2b85044}{year\+Label}}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_visible_j_label}{Visible\+JLabel}} \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a97c3c4bb9f5a6c72bdd01590746c5d23}{month\+Label}}
+\item 
+\doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}} \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ab7efe0291779738a11f6d110fd62c789}{calendar\+Date\+Listener}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Panel that shows a month of a calendar. The user can choose a day, and change the month and the year. 
+
+\label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_doc-constructors}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a7d847cbb3e0bd244ae56503d27a412b1}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!CalendarPanel@{CalendarPanel}}
+\index{CalendarPanel@{CalendarPanel}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{CalendarPanel()}{CalendarPanel()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a7d847cbb3e0bd244ae56503d27a412b1} 
+main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+Calendar\+Panel (\begin{DoxyParamCaption}\item[{Local\+Date}]{current\+Date}{, }\item[{\doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}}}]{calendar\+Date\+Listener}{}\end{DoxyParamCaption})}
+
+Creates the calendar. 
+\begin{DoxyParams}{Parameters}
+{\em current\+Date} & a day of the month to show \\
+\hline
+{\em calendar\+Date\+Listener} & what to do when a day is clicked \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ac822ff7977d888039b6adc7d17d9b00b}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!CalendarPanel@{CalendarPanel}}
+\index{CalendarPanel@{CalendarPanel}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{CalendarPanel()}{CalendarPanel()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ac822ff7977d888039b6adc7d17d9b00b} 
+main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+Calendar\+Panel (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}}}]{calendar\+Date\+Listener}{}\end{DoxyParamCaption})}
+
+Creates a calendar that shows the current month. 
+\begin{DoxyParams}{Parameters}
+{\em calendar\+Date\+Listener} & what to do when a day is clicked \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_doc-func-members}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_aaeea560f844fa0a8760ba4979eaa1dfb}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!adjustYearLabel@{adjustYearLabel}}
+\index{adjustYearLabel@{adjustYearLabel}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{adjustYearLabel()}{adjustYearLabel()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_aaeea560f844fa0a8760ba4979eaa1dfb} 
+void main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+adjust\+Year\+Label (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Sets the year to the one typed in the year field. Keeps the year if the text is not a number. \Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ac7e467b862a05f018c6e3bb6ed3679ce}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!calculateMonthDates@{calculateMonthDates}}
+\index{calculateMonthDates@{calculateMonthDates}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{calculateMonthDates()}{calculateMonthDates()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ac7e467b862a05f018c6e3bb6ed3679ce} 
+List$<$ Local\+Date $>$ main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+calculate\+Month\+Dates (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Calculates the days to show: the days of the month, with the days of the neighbouring months that fill the weeks. The weeks start with Monday. \begin{DoxyReturn}{Returns}
+the list of days 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a339b59ac7ef810b271c3519138cb02f6}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!initPanels@{initPanels}}
+\index{initPanels@{initPanels}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{initPanels()}{initPanels()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a339b59ac7ef810b271c3519138cb02f6} 
+void main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+init\+Panels (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Initializes the panels of the buttons, the year and the month. \Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a43849533cc8d0aa87899758e3dae5f63}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!initTable@{initTable}}
+\index{initTable@{initTable}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{initTable()}{initTable()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a43849533cc8d0aa87899758e3dae5f63} 
+void main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+init\+Table (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Initializes the table of the days of the month. \Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_af5bff33162589772e8e76dd8000488c0}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!refreshColors@{refreshColors}}
+\index{refreshColors@{refreshColors}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{refreshColors()}{refreshColors()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_af5bff33162589772e8e76dd8000488c0} 
+void main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+refresh\+Colors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Colors method, there is nothing to refresh. 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable_aad000ea0f539439febed672b2883d990}{main.\+gui.\+panels.\+util.\+Refreshable}}.
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_aa7009ded627489fc9bafe9a568a71255}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!refreshLanguage@{refreshLanguage}}
+\index{refreshLanguage@{refreshLanguage}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{refreshLanguage()}{refreshLanguage()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_aa7009ded627489fc9bafe9a568a71255} 
+void main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+refresh\+Language (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Language method, there is nothing to refresh. 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable_a71f42a0f03bbb07d37f5ebbd3754f548}{main.\+gui.\+panels.\+util.\+Refreshable}}.
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a5114a9a779e11320d446aad1dbe06df0}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!updateLabels@{updateLabels}}
+\index{updateLabels@{updateLabels}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{updateLabels()}{updateLabels()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a5114a9a779e11320d446aad1dbe06df0} 
+void main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+update\+Labels (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Updates the labels of the year and the month. 
+
+\label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ab7efe0291779738a11f6d110fd62c789}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!calendarDateListener@{calendarDateListener}}
+\index{calendarDateListener@{calendarDateListener}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{calendarDateListener}{calendarDateListener}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_ab7efe0291779738a11f6d110fd62c789} 
+\doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_1_1_calendar_date_listener}{Calendar\+Date\+Listener}} main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+calendar\+Date\+Listener\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a4286bae9c770f6ed2f5d9259fcee1c3f}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!currentDate@{currentDate}}
+\index{currentDate@{currentDate}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{currentDate}{currentDate}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a4286bae9c770f6ed2f5d9259fcee1c3f} 
+Local\+Date main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+current\+Date\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_af6dcd68e9f2d5b2505fa7cd47afdf3d5}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!lowerPanel@{lowerPanel}}
+\index{lowerPanel@{lowerPanel}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{lowerPanel}{lowerPanel}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_af6dcd68e9f2d5b2505fa7cd47afdf3d5} 
+JPanel main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+lower\+Panel\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a97c3c4bb9f5a6c72bdd01590746c5d23}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!monthLabel@{monthLabel}}
+\index{monthLabel@{monthLabel}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{monthLabel}{monthLabel}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a97c3c4bb9f5a6c72bdd01590746c5d23} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_visible_j_label}{Visible\+JLabel}} main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+month\+Label\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a939d447e6d71ef3d8149213ec2b85044}\index{main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}!yearLabel@{yearLabel}}
+\index{yearLabel@{yearLabel}!main.gui.panels.util.CalendarPanel@{main.gui.panels.util.CalendarPanel}}
+\doxysubsubsection{\texorpdfstring{yearLabel}{yearLabel}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1util_1_1_calendar_panel_a939d447e6d71ef3d8149213ec2b85044} 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1util_1_1_text_field}{Text\+Field}} main.\+gui.\+panels.\+util.\+Calendar\+Panel.\+year\+Label\hspace{0.3cm}{\ttfamily [private]}}
+

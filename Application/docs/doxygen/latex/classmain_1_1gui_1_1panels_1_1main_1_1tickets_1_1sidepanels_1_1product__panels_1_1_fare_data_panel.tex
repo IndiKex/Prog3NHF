@@ -1,0 +1,130 @@
+\doxysection{main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel Class Reference}
+\hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel}{}\label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+
+
+Inheritance diagram for main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a55898527b1fab83e6acf29131e518f4b}{Fare\+Data\+Panel}} (String area, Local\+Date validity\+Start, \doxymbox{\hyperlink{enummain_1_1util_1_1_fare_calculator_1_1_fare_validity_length}{Fare\+Validity\+Length}} validity\+Length, int price)
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a70b74d1a370bc5cc911295085b381071}{refresh\+Colors}} ()
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a111777b4b5b9a3ead83d16b048ea1d68}{refresh\+Language}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_af8ca4874203be109e4e9d4fa2711a121}{paint\+Component}} (Graphics g)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dimension \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a59c78ba69da34f338e8eac814d9a8d98}{size}} = new Dimension(400, 200)
+\item 
+List$<$ \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable}} $>$ \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a40502e1db1a7942f9a28a6fc1696e6f8}{refreshables}} = new Array\+List$<$$>$()
+\item 
+int \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a72c7bd243f00049192a7e87850181660}{shadow\+Size}} = 20
+\item 
+int \doxymbox{\hyperlink{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a123b334607a893a1df1804788061b10a}{corner\+Rad}} = 20
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Panel that shows the data of a fare as a card. 
+
+\label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_doc-constructors}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a55898527b1fab83e6acf29131e518f4b}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!FareDataPanel@{FareDataPanel}}
+\index{FareDataPanel@{FareDataPanel}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{FareDataPanel()}{FareDataPanel()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a55898527b1fab83e6acf29131e518f4b} 
+main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+Fare\+Data\+Panel (\begin{DoxyParamCaption}\item[{String}]{area}{, }\item[{Local\+Date}]{validity\+Start}{, }\item[{\doxymbox{\hyperlink{enummain_1_1util_1_1_fare_calculator_1_1_fare_validity_length}{Fare\+Validity\+Length}}}]{validity\+Length}{, }\item[{int}]{price}{}\end{DoxyParamCaption})}
+
+Creates the panel. 
+\begin{DoxyParams}{Parameters}
+{\em area} & the area the fare is valid in \\
+\hline
+{\em validity\+Start} & the day the validity starts on \\
+\hline
+{\em validity\+Length} & the length of the validity \\
+\hline
+{\em price} & the price of the fare, it is not shown if it is negative \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_doc-func-members}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_af8ca4874203be109e4e9d4fa2711a121}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!paintComponent@{paintComponent}}
+\index{paintComponent@{paintComponent}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{paintComponent()}{paintComponent()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_af8ca4874203be109e4e9d4fa2711a121} 
+void main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+paint\+Component (\begin{DoxyParamCaption}\item[{Graphics}]{g}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+Paints the card of the panel: the shadow, the body and the border. 
+\begin{DoxyParams}{Parameters}
+{\em g} & graphics object \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a70b74d1a370bc5cc911295085b381071}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!refreshColors@{refreshColors}}
+\index{refreshColors@{refreshColors}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{refreshColors()}{refreshColors()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a70b74d1a370bc5cc911295085b381071} 
+void main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+refresh\+Colors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Colors method, refreshes the colors of the labels. 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable_aad000ea0f539439febed672b2883d990}{main.\+gui.\+panels.\+util.\+Refreshable}}.
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a111777b4b5b9a3ead83d16b048ea1d68}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!refreshLanguage@{refreshLanguage}}
+\index{refreshLanguage@{refreshLanguage}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{refreshLanguage()}{refreshLanguage()}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a111777b4b5b9a3ead83d16b048ea1d68} 
+void main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+refresh\+Language (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Implements the \doxylink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable} refresh\+Language method, there is nothing to refresh. 
+
+Implements \doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable_a71f42a0f03bbb07d37f5ebbd3754f548}{main.\+gui.\+panels.\+util.\+Refreshable}}.
+
+
+
+\label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_doc-variable-members}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a123b334607a893a1df1804788061b10a}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!cornerRad@{cornerRad}}
+\index{cornerRad@{cornerRad}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{cornerRad}{cornerRad}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a123b334607a893a1df1804788061b10a} 
+int main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+corner\+Rad = 20\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a40502e1db1a7942f9a28a6fc1696e6f8}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!refreshables@{refreshables}}
+\index{refreshables@{refreshables}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{refreshables}{refreshables}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a40502e1db1a7942f9a28a6fc1696e6f8} 
+List$<$\doxymbox{\hyperlink{interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable}{Refreshable}}$>$ main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+refreshables = new Array\+List$<$$>$()\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a72c7bd243f00049192a7e87850181660}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!shadowSize@{shadowSize}}
+\index{shadowSize@{shadowSize}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{shadowSize}{shadowSize}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a72c7bd243f00049192a7e87850181660} 
+int main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+shadow\+Size = 20\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a59c78ba69da34f338e8eac814d9a8d98}\index{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}!size@{size}}
+\index{size@{size}!main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel@{main.gui.panels.main.tickets.sidepanels.product\_panels.FareDataPanel}}
+\doxysubsubsection{\texorpdfstring{size}{size}}
+{\footnotesize\ttfamily \label{classmain_1_1gui_1_1panels_1_1main_1_1tickets_1_1sidepanels_1_1product__panels_1_1_fare_data_panel_a59c78ba69da34f338e8eac814d9a8d98} 
+Dimension main.\+gui.\+panels.\+main.\+tickets.\+sidepanels.\+product\+\_\+panels.\+Fare\+Data\+Panel.\+size = new Dimension(400, 200)\hspace{0.3cm}{\ttfamily [private]}}
+

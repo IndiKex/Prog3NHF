@@ -1,0 +1,164 @@
+\doxysection{main.\+backend.\+maps.\+loader.\+Map\+Loader Class Reference}
+\hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader}{}\label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+
+
+Collaboration diagram for main.\+backend.\+maps.\+loader.\+Map\+Loader:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model}{Map\+Model}} \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_aab8e1e4d1c851181c6af79861a7c25c3}{load\+Map}} (File data\+Folder)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static boolean \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_ae82ffbdf0c8e5140cc911649c006df4d}{parse\+Boolean}} (String s)
+\item 
+static Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_service}{Service}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_abe8ca19a2f1b8b774ccb905c478cf250}{load\+Services}} (File data\+Folder)
+\item 
+static void \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_abd1b78524966423ad60b2cb0dec29ea0}{load\+Stop\+Times}} (File data\+Folder, Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ stop\+Map, Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ trip\+Map)
+\item 
+static Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_af13ca13179e888edb1e7b6e22ecdf040}{load\+Stops}} (File data\+Folder, List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ stops)
+\item 
+static Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a0ef5e76084a0e4560a51e766726dfa40}{load\+Trips}} (File data\+Folder, List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ trips, Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ train\+Routes, Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_service}{Service}} $>$ service\+Map)
+\item 
+static Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a5b2b94783068e54fd4ef26431ffd1f49}{load\+Train\+Routes}} (File data\+Folder, List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ train\+Routes)
+\item 
+static Color \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a8c428e7aae93ea245a19ff87bd8586c8}{parse\+Color}} (String color\+Hex)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Static class for loading the map model from GTFS files. 
+
+\label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_doc-func-members}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_aab8e1e4d1c851181c6af79861a7c25c3}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!loadMap@{loadMap}}
+\index{loadMap@{loadMap}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{loadMap()}{loadMap()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_aab8e1e4d1c851181c6af79861a7c25c3} 
+\doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_map_model}{Map\+Model}} main.\+backend.\+maps.\+loader.\+Map\+Loader.\+load\+Map (\begin{DoxyParamCaption}\item[{File}]{data\+Folder}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Loads the map model from the GTFS files of a folder. Reads the stops, the train routes, the services, the trips and the stop times. 
+\begin{DoxyParams}{Parameters}
+{\em data\+Folder} & the folder of the GTFS files \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the loaded map model 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_abe8ca19a2f1b8b774ccb905c478cf250}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!loadServices@{loadServices}}
+\index{loadServices@{loadServices}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{loadServices()}{loadServices()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_abe8ca19a2f1b8b774ccb905c478cf250} 
+Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_service}{Service}} $>$ main.\+backend.\+maps.\+loader.\+Map\+Loader.\+load\+Services (\begin{DoxyParamCaption}\item[{File}]{data\+Folder}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Loads the services from the calendar file. 
+\begin{DoxyParams}{Parameters}
+{\em data\+Folder} & the folder of the GTFS files \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the services by their IDs 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_af13ca13179e888edb1e7b6e22ecdf040}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!loadStops@{loadStops}}
+\index{loadStops@{loadStops}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{loadStops()}{loadStops()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_af13ca13179e888edb1e7b6e22ecdf040} 
+Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$ main.\+backend.\+maps.\+loader.\+Map\+Loader.\+load\+Stops (\begin{DoxyParamCaption}\item[{File}]{data\+Folder}{, }\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$}]{stops}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Loads the stops from the stops file. 
+\begin{DoxyParams}{Parameters}
+{\em data\+Folder} & the folder of the GTFS files \\
+\hline
+{\em stops} & the list the loaded stops are added to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the stops by their IDs 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_abd1b78524966423ad60b2cb0dec29ea0}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!loadStopTimes@{loadStopTimes}}
+\index{loadStopTimes@{loadStopTimes}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{loadStopTimes()}{loadStopTimes()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_abd1b78524966423ad60b2cb0dec29ea0} 
+void main.\+backend.\+maps.\+loader.\+Map\+Loader.\+load\+Stop\+Times (\begin{DoxyParamCaption}\item[{File}]{data\+Folder}{, }\item[{Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_stop}{Stop}} $>$}]{stop\+Map}{, }\item[{Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$}]{trip\+Map}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Loads the stop times from the stop times file and adds them to their stops and trips. 
+\begin{DoxyParams}{Parameters}
+{\em data\+Folder} & the folder of the GTFS files \\
+\hline
+{\em stop\+Map} & the stops by their IDs \\
+\hline
+{\em trip\+Map} & the trips by their IDs \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a5b2b94783068e54fd4ef26431ffd1f49}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!loadTrainRoutes@{loadTrainRoutes}}
+\index{loadTrainRoutes@{loadTrainRoutes}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{loadTrainRoutes()}{loadTrainRoutes()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a5b2b94783068e54fd4ef26431ffd1f49} 
+Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$ main.\+backend.\+maps.\+loader.\+Map\+Loader.\+load\+Train\+Routes (\begin{DoxyParamCaption}\item[{File}]{data\+Folder}{, }\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$}]{train\+Routes}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Loads the train routes from the routes file. 
+\begin{DoxyParams}{Parameters}
+{\em data\+Folder} & the folder of the GTFS files \\
+\hline
+{\em train\+Routes} & the list the loaded train routes are added to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the train routes by their IDs 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a0ef5e76084a0e4560a51e766726dfa40}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!loadTrips@{loadTrips}}
+\index{loadTrips@{loadTrips}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{loadTrips()}{loadTrips()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a0ef5e76084a0e4560a51e766726dfa40} 
+Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$ main.\+backend.\+maps.\+loader.\+Map\+Loader.\+load\+Trips (\begin{DoxyParamCaption}\item[{File}]{data\+Folder}{, }\item[{List$<$ \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_trip}{Trip}} $>$}]{trips}{, }\item[{Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_train_route}{Train\+Route}} $>$}]{train\+Routes}{, }\item[{Map$<$ String, \doxymbox{\hyperlink{classmain_1_1backend_1_1maps_1_1model_1_1_service}{Service}} $>$}]{service\+Map}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Loads the trips from the trips file and adds them to their train routes. 
+\begin{DoxyParams}{Parameters}
+{\em data\+Folder} & the folder of the GTFS files \\
+\hline
+{\em trips} & the list the loaded trips are added to \\
+\hline
+{\em train\+Routes} & the train routes by their IDs \\
+\hline
+{\em service\+Map} & the services by their IDs \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the trips by their IDs 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_ae82ffbdf0c8e5140cc911649c006df4d}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!parseBoolean@{parseBoolean}}
+\index{parseBoolean@{parseBoolean}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{parseBoolean()}{parseBoolean()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_ae82ffbdf0c8e5140cc911649c006df4d} 
+boolean main.\+backend.\+maps.\+loader.\+Map\+Loader.\+parse\+Boolean (\begin{DoxyParamCaption}\item[{String}]{s}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Parses a boolean from GTFS data. 
+\begin{DoxyParams}{Parameters}
+{\em s} & the text to parse \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the text is 1, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a8c428e7aae93ea245a19ff87bd8586c8}\index{main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}!parseColor@{parseColor}}
+\index{parseColor@{parseColor}!main.backend.maps.loader.MapLoader@{main.backend.maps.loader.MapLoader}}
+\doxysubsubsection{\texorpdfstring{parseColor()}{parseColor()}}
+{\footnotesize\ttfamily \label{classmain_1_1backend_1_1maps_1_1loader_1_1_map_loader_a8c428e7aae93ea245a19ff87bd8586c8} 
+Color main.\+backend.\+maps.\+loader.\+Map\+Loader.\+parse\+Color (\begin{DoxyParamCaption}\item[{String}]{color\+Hex}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Parses a color from a hexadecimal text. 
+\begin{DoxyParams}{Parameters}
+{\em color\+Hex} & six digit hexadecimal color code \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the color, null if the text is not six characters long 
+\end{DoxyReturn}

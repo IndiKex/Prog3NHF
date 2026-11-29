@@ -1,0 +1,21 @@
+<map id="main.gui.panels.main.tickets.sidepanels.ticket_valid.TicketValidPanel" name="main.gui.panels.main.tickets.sidepanels.ticket_valid.TicketValidPanel">
+<area shape="rect" id="Node000001" title=" " alt="" coords="234,1261,513,1389"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1gui_1_1panels_1_1util_1_1_product_list_panel.html" title=" " alt="" coords="288,913,459,1212"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="375,1225,376,1263,371,1260,372,1229"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1gui_1_1panels_1_1util_1_1_visible_j_panel.html" title=" " alt="" coords="124,692,290,841"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,852,292,913,287,914,256,857"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,337,56,407"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="30,419,35,465,41,516,53,569,72,619,96,658,126,694,121,696,92,661,67,621,48,570,36,517,29,466,30,424"/>
+<area shape="rect" id="Node000005" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="287,327,484,417"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="386,430,379,914,373,913,382,434"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="360,433,278,621,244,693,240,691,274,619,361,428"/>
+<area shape="rect" id="Node000008" href="$classmain_1_1gui_1_1panels_1_1util_1_1_visible_j_label.html" title=" " alt="" coords="410,703,576,831"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="402,429,479,703,473,703,401,434"/>
+<area shape="rect" id="Node000006" href="$classmain_1_1gui_1_1config_1_1theme_1_1_theme.html" title=" " alt="" coords="81,124,263,620"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="194,617,201,675,196,675,194,623"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="133,5,211,75"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="172,87,175,124,169,124,172,92"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="469,828,442,899,438,897,466,833"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="508,337,556,407"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="528,419,502,704,497,702,526,424"/>
+</map>

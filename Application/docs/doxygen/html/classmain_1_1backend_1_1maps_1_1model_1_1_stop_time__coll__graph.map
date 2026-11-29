@@ -1,0 +1,13 @@
+<map id="main.backend.maps.model.StopTime" name="main.backend.maps.model.StopTime">
+<area shape="rect" id="Node000001" title=" " alt="" coords="127,1072,298,1477"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1backend_1_1maps_1_1model_1_1_stop.html" title=" " alt="" coords="5,749,203,989"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,987,156,1055,151,1056,136,992"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1backend_1_1maps_1_1model_1_1_coord.html" title=" " alt="" coords="19,251,190,421"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,418,107,732,102,732,104,423"/>
+<area shape="rect" id="Node000004" href="$classmain_1_1backend_1_1maps_1_1model_1_1_trip.html" title=" " alt="" coords="226,739,419,1000"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="288,997,275,1056,270,1054,286,1002"/>
+<area shape="rect" id="Node000005" href="$classmain_1_1backend_1_1maps_1_1model_1_1_service.html" title=" " alt="" coords="226,5,396,667"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="319,664,322,722,317,721,318,669"/>
+<area shape="rect" id="Node000006" href="$classmain_1_1backend_1_1maps_1_1model_1_1_train_route.html" title=" " alt="" coords="420,176,591,496"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="464,494,411,668,389,724,384,722,406,666,462,498"/>
+</map>

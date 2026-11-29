@@ -1,0 +1,7 @@
+<map id="main.backend.maps.model.Trip" name="main.backend.maps.model.Trip">
+<area shape="rect" id="Node000001" title=" " alt="" coords="92,739,284,1000"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1backend_1_1maps_1_1model_1_1_service.html" title=" " alt="" coords="5,5,176,667"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,664,164,723,159,722,150,669"/>
+<area shape="rect" id="Node000003" href="$classmain_1_1backend_1_1maps_1_1model_1_1_train_route.html" title=" " alt="" coords="200,176,371,496"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="260,494,221,715,220,723,215,721,216,714,256,498"/>
+</map>

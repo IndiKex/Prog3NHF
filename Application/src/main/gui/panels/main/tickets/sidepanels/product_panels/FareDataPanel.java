@@ -104,7 +104,7 @@ public class FareDataPanel extends ProductDataPanel implements Refreshable {
 	
 	/**
 	 * Paints the card of the panel: the shadow, the body and the border.
-	 * @param g
+	 * @param g graphics object
 	 */
 	@Override
 	protected void paintComponent(Graphics g) {

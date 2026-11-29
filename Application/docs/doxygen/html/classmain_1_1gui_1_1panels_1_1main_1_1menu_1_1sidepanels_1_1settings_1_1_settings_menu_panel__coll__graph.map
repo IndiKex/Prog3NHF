@@ -1,0 +1,28 @@
+<map id="main.gui.panels.main.menu.sidepanels.settings.SettingsMenuPanel" name="main.gui.panels.main.menu.sidepanels.settings.SettingsMenuPanel">
+<area shape="rect" id="Node000001" title=" " alt="" coords="155,1197,445,1411"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1gui_1_1panels_1_1util_1_1_visible_j_panel.html" title=" " alt="" coords="76,745,242,895"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,907,263,1173,270,1198,265,1197,257,1174,182,911"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,337,56,407"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="34,419,49,514,72,619,95,684,123,745,117,746,90,686,67,621,44,515,34,424"/>
+<area shape="rect" id="Node000004" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="306,327,502,417"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="393,430,349,678,325,837,307,998,301,1100,300,1198,295,1197,296,1100,301,997,319,836,343,677,391,435"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="376,433,333,522,278,621,262,645,202,747,197,744,258,643,274,619,329,519,378,428"/>
+<area shape="rect" id="Node000007" href="$classmain_1_1gui_1_1panels_1_1main_1_1menu_1_1sidepanels_1_1settings_1_1_settings_theme_menu.html" title=" " alt="" coords="630,997,920,1125"/>
+<area shape="poly" id="edge12_Node000007_Node000004" title=" " alt="" coords="453,426,542,519,647,618,676,637,701,649,725,664,746,691,764,729,777,769,790,852,792,931,787,999,782,996,787,931,785,852,772,770,759,730,742,693,721,668,699,654,673,642,644,622,538,522,453,431"/>
+<area shape="rect" id="Node000008" href="$classmain_1_1gui_1_1panels_1_1main_1_1menu_1_1sidepanels_1_1settings_1_1_settings_menu.html" title=" " alt="" coords="442,692,732,948"/>
+<area shape="poly" id="edge11_Node000008_Node000004" title=" " alt="" coords="429,429,537,692,532,692,427,434"/>
+<area shape="rect" id="Node000011" href="$classmain_1_1gui_1_1panels_1_1main_1_1menu_1_1sidepanels_1_1settings_1_1_settings_language_menu.html" title=" " alt="" coords="316,997,606,1125"/>
+<area shape="poly" id="edge15_Node000011_Node000004" title=" " alt="" coords="403,430,404,531,406,660,415,803,432,948,443,998,438,997,427,948,409,804,401,660,398,531,401,435"/>
+<area shape="rect" id="Node000005" href="$classmain_1_1gui_1_1config_1_1theme_1_1_theme.html" title=" " alt="" coords="81,124,263,620"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="165,617,164,729,159,728,164,622"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="133,5,211,75"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="172,87,175,124,169,124,172,92"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="654,1124,461,1224,459,1219,649,1126"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="696,957,728,998,723,998,695,962"/>
+<area shape="poly" id="edge14_Node000011_Node000008" title=" " alt="" coords="515,959,496,1000,492,996,512,963"/>
+<area shape="rect" id="Node000009" href="$classmain_1_1gui_1_1panels_1_1main_1_1menu_1_1sidepanels_1_1settings_1_1_side_menu.html" title=" " alt="" coords="658,287,948,457"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="757,469,650,694,646,691,754,473"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="778,5,828,75"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="804,87,805,287,800,286,802,92"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="421,1123,382,1186,378,1182,417,1127"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="main.comm.request.MapStopDataRequest" name="main.comm.request.MapStopDataRequest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="10,256,192,363"/>
+<area shape="rect" id="Node000002" href="$classmain_1_1comm_1_1request_1_1_map_points_request.html" title=" " alt="" coords="5,123,197,208"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,221,104,257,99,256,100,225"/>
+<area shape="rect" id="Node000003" href="$interfacemain_1_1comm_1_1request_1_1_request.html" title=" " alt="" coords="12,5,190,75"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,87,104,123,99,122,101,92"/>
+</map>

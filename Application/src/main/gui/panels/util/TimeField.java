@@ -36,8 +36,14 @@ public class TimeField extends TextField {
 					} catch (Exception err) {}
 				} else if (textSplit.length >= 2) {
 					try {
-						hour = Integer.parseInt(textSplit[0]);
-						minute = Integer.parseInt(textSplit[1]);
+						int hourWannabee = Integer.parseInt(textSplit[0]);
+						if (0 <= hourWannabee && hourWannabee <= 23) {
+							hour = hourWannabee;
+						}
+						int minuteWannabee = Integer.parseInt(textSplit[1]);
+						if (0 <= minuteWannabee && minuteWannabee <= 59) {
+							minute = minuteWannabee;
+						}
 					} catch (Exception err) {}
 				}
 				
