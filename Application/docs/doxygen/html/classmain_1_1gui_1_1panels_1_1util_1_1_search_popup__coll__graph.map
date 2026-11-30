@@ -1,7 +1,0 @@
-<map id="main.gui.panels.util.SearchPopup" name="main.gui.panels.util.SearchPopup">
-<area shape="rect" id="Node000001" title=" " alt="" coords="48,144,215,293"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,16,92,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,96,97,144,92,144,71,101"/>
-<area shape="rect" id="Node000003" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="116,5,312,96"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,107,170,146,166,143,184,111"/>
-</map>

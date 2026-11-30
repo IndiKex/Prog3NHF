@@ -1,9 +1,0 @@
-<map id="main.comm.request.MapPointsRequest" name="main.comm.request.MapPointsRequest">
-<area shape="rect" id="Node000001" title=" " alt="" coords="111,123,303,208"/>
-<area shape="rect" id="Node000003" href="$classmain_1_1comm_1_1request_1_1_map_border_points_request.html" title=" " alt="" coords="5,256,198,363"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,218,142,258,138,255,165,222"/>
-<area shape="rect" id="Node000004" href="$classmain_1_1comm_1_1request_1_1_map_stop_data_request.html" title=" " alt="" coords="222,256,403,363"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="248,218,277,257,271,256,246,223"/>
-<area shape="rect" id="Node000002" href="$interfacemain_1_1comm_1_1request_1_1_request.html" title=" " alt="" coords="118,5,296,75"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,87,210,123,204,122,206,92"/>
-</map>

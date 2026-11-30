@@ -1,9 +1,0 @@
-<map id="main.gui.panels.util.TimeField" name="main.gui.panels.util.TimeField">
-<area shape="rect" id="Node000001" title=" " alt="" coords="42,512,197,619"/>
-<area shape="rect" id="Node000002" href="$classmain_1_1gui_1_1panels_1_1util_1_1_text_field.html" title=" " alt="" coords="32,144,206,464"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,477,122,513,117,512,118,482"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,16,76,85"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="56,97,72,144,67,144,56,103"/>
-<area shape="rect" id="Node000004" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="100,5,296,96"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="181,107,172,145,167,143,179,113"/>
-</map>

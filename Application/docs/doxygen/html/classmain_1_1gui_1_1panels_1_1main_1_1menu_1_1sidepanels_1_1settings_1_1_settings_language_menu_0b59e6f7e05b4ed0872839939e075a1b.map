@@ -1,7 +1,0 @@
-<map id="main.gui.panels.main.menu.sidepanels.settings.SettingsLanguageMenu.MenuItemActionListener" name="main.gui.panels.main.menu.sidepanels.settings.SettingsLanguageMenu.MenuItemActionListener">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,256,297,341"/>
-<area shape="rect" id="Node000002" href="$classmain_1_1gui_1_1panels_1_1main_1_1menu_1_1sidepanels_1_1settings_1_1_settings_menu_1_1_abstract_menu_item_action_listener.html" title=" " alt="" coords="6,123,296,208"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,221,154,257,149,255,150,225"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="103,5,200,75"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="152,87,154,123,149,122,150,92"/>
-</map>

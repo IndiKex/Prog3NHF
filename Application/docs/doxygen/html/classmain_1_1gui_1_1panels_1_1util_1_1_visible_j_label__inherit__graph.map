@@ -1,9 +1,0 @@
-<map id="main.gui.panels.util.VisibleJLabel" name="main.gui.panels.util.VisibleJLabel">
-<area shape="rect" id="Node000001" title=" " alt="" coords="20,144,186,272"/>
-<area shape="rect" id="Node000004" href="$classmain_1_1gui_1_1panels_1_1util_1_1_wrong_label.html" title=" " alt="" coords="21,320,185,405"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="104,284,106,321,100,319,102,289"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,16,54,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="52,96,76,144,71,145,52,101"/>
-<area shape="rect" id="Node000003" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="78,5,275,96"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,107,135,145,130,143,148,112"/>
-</map>

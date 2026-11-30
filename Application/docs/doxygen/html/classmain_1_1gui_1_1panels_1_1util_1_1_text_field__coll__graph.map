@@ -1,7 +1,0 @@
-<map id="main.gui.panels.util.TextField" name="main.gui.panels.util.TextField">
-<area shape="rect" id="Node000001" title=" " alt="" coords="32,144,206,464"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,16,76,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,97,72,144,67,144,56,103"/>
-<area shape="rect" id="Node000003" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="100,5,296,96"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,108,172,145,167,143,179,112"/>
-</map>

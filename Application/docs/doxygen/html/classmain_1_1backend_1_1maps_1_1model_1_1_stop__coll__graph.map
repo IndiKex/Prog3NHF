@@ -1,5 +1,0 @@
-<map id="main.backend.maps.model.Stop" name="main.backend.maps.model.Stop">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,248,203,488"/>
-<area shape="rect" id="Node000002" href="$classmain_1_1backend_1_1maps_1_1model_1_1_coord.html" title=" " alt="" coords="19,5,190,176"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,173,107,231,102,231,104,178"/>
-</map>

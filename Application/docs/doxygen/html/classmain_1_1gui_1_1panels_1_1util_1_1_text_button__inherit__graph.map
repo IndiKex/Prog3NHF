@@ -1,9 +1,0 @@
-<map id="main.gui.panels.util.TextButton" name="main.gui.panels.util.TextButton">
-<area shape="rect" id="Node000001" title=" " alt="" coords="32,144,184,272"/>
-<area shape="rect" id="Node000004" href="$classmain_1_1gui_1_1panels_1_1util_1_1_date_choice_button.html" title=" " alt="" coords="30,320,185,427"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="109,285,110,321,105,319,107,289"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,16,61,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,96,80,144,75,145,56,101"/>
-<area shape="rect" id="Node000003" href="$interfacemain_1_1gui_1_1panels_1_1util_1_1_refreshable.html" title=" " alt="" coords="86,5,282,96"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,112,141,145,136,143,157,107"/>
-</map>
